@@ -1,0 +1,1593 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Praxis-Quick-Check – Raum St. Ingbert</title>
+  <style>
+    :root {
+      --petrol: #0f4c5c;
+      --petrol-dark: #0a3642;
+      --petrol-light: #e6f2f5;
+      --slate-900: #0f172a;
+      --slate-800: #1e293b;
+      --slate-600: #475569;
+      --slate-500: #64748b;
+      --slate-300: #cbd5e1;
+      --slate-200: #e2e8f0;
+      --slate-100: #f1f5f9;
+      --bg: #f8fafc;
+      --white: #ffffff;
+      --green: #10b981;
+      --green-dark: #059669;
+      --green-bg: #ecfdf5;
+      --red: #ef4444;
+      --red-dark: #dc2626;
+      --red-bg: #fef2f2;
+      --amber: #f59e0b;
+      --amber-dark: #d97706;
+      --amber-bg: #fffbeb;
+      --radius: 14px;
+      --shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      padding: 0 0 100px 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--slate-800);
+      line-height: 1.45;
+    }
+
+    /* Header & Tabs */
+    .app-header {
+      background: linear-gradient(135deg, var(--slate-800), var(--petrol));
+      color: var(--white);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.12);
+    }
+
+    .header-inner {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 14px 16px 0 16px;
+    }
+
+    .header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .brand-kicker {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #99d5e0;
+      font-weight: 700;
+    }
+
+    .brand-title {
+      font-size: 20px;
+      font-weight: 800;
+      margin: 2px 0 0 0;
+      letter-spacing: -0.02em;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 8px;
+    }
+
+    .tab-btn {
+      flex: 1;
+      background: rgba(255, 255, 255, 0.1);
+      color: rgba(255, 255, 255, 0.8);
+      border: none;
+      border-radius: 10px 10px 0 0;
+      padding: 12px 10px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .tab-btn.active {
+      background: var(--bg);
+      color: var(--petrol);
+    }
+
+    .tab-badge {
+      background: var(--petrol);
+      color: var(--white);
+      font-size: 11px;
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-weight: 700;
+    }
+
+    .tab-btn:not(.active) .tab-badge {
+      background: rgba(255, 255, 255, 0.2);
+      color: var(--white);
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* Cards */
+    .card {
+      background: var(--white);
+      border-radius: var(--radius);
+      border: 1px solid var(--slate-200);
+      box-shadow: var(--shadow);
+      padding: 18px;
+      margin-bottom: 16px;
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      gap: 8px;
+    }
+
+    .card-title {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--slate-900);
+      margin: 0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .title-accent {
+      width: 4px;
+      height: 18px;
+      background: var(--petrol);
+      border-radius: 4px;
+      display: inline-block;
+    }
+
+    /* Minimal Text Input */
+    .input-group {
+      margin-bottom: 14px;
+    }
+
+    .input-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--slate-600);
+      margin-bottom: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .text-input {
+      width: 100%;
+      height: 48px;
+      padding: 0 14px;
+      border: 1.5px solid var(--slate-300);
+      border-radius: 10px;
+      font-size: 15px;
+      color: var(--slate-900);
+      background: var(--bg);
+      transition: border-color 0.15s;
+    }
+
+    .text-input:focus {
+      outline: none;
+      border-color: var(--petrol);
+      background: var(--white);
+    }
+
+    /* Type Toggles */
+    .toggle-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .toggle-btn {
+      min-height: 48px;
+      border: 1.5px solid var(--slate-200);
+      background: var(--bg);
+      color: var(--slate-600);
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+      padding: 8px 4px;
+    }
+
+    .toggle-btn.active {
+      background: var(--petrol);
+      color: var(--white);
+      border-color: var(--petrol);
+      box-shadow: 0 2px 6px rgba(15, 76, 92, 0.25);
+    }
+
+    /* Number Steppers */
+    .stepper-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(155px, 1fr));
+      gap: 12px;
+    }
+
+    .stepper-box {
+      background: var(--bg);
+      border: 1px solid var(--slate-200);
+      border-radius: 12px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .stepper-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--slate-800);
+      margin-bottom: 2px;
+    }
+
+    .stepper-sub {
+      font-size: 11px;
+      color: var(--slate-500);
+      margin-bottom: 8px;
+    }
+
+    .stepper-controls {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .step-btn {
+      width: 40px;
+      height: 44px;
+      border: 1px solid var(--slate-300);
+      background: var(--white);
+      color: var(--slate-800);
+      border-radius: 8px;
+      font-size: 20px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      user-select: none;
+    }
+
+    .step-btn:active {
+      background: var(--slate-200);
+      transform: scale(0.96);
+    }
+
+    .step-input {
+      width: 100%;
+      height: 44px;
+      text-align: center;
+      border: 1px solid var(--slate-300);
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--slate-900);
+      background: var(--white);
+      -moz-appearance: textfield;
+    }
+
+    .step-input::-webkit-outer-spin-button,
+    .step-input::-webkit-inner-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+
+    /* Live Room Badge */
+    .room-badge-bar {
+      margin-top: 14px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .badge-green { background: var(--green-bg); color: var(--green-dark); border: 1px solid #a7f3d0; }
+    .badge-amber { background: var(--amber-bg); color: var(--amber-dark); border: 1px solid #fde68a; }
+    .badge-red { background: var(--red-bg); color: var(--red-dark); border: 1px solid #fecaca; }
+
+    /* Progress Bar */
+    .progress-wrap {
+      background: var(--white);
+      border-radius: var(--radius);
+      border: 1px solid var(--slate-200);
+      padding: 12px 16px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .progress-top {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--slate-800);
+      margin-bottom: 8px;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background: var(--slate-200);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--petrol);
+      border-radius: 999px;
+      transition: width 0.25s ease;
+      width: 0%;
+    }
+
+    /* Question Items */
+    .q-item {
+      padding: 14px 0;
+      border-bottom: 1px solid var(--slate-100);
+    }
+
+    .q-item:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .q-text {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--slate-900);
+      margin-bottom: 10px;
+    }
+
+    .q-code {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--petrol);
+      background: var(--petrol-light);
+      padding: 2px 6px;
+      border-radius: 6px;
+      margin-right: 6px;
+      vertical-align: middle;
+    }
+
+    .yn-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .yn-btn {
+      min-height: 50px;
+      border-radius: 12px;
+      border: 2px solid var(--slate-200);
+      background: var(--white);
+      color: var(--slate-600);
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: all 0.12s ease;
+      user-select: none;
+    }
+
+    .yn-btn:active {
+      transform: scale(0.98);
+    }
+
+    .yn-btn.yes-active {
+      background: var(--green);
+      border-color: var(--green);
+      color: var(--white);
+      box-shadow: 0 3px 8px rgba(16, 185, 129, 0.3);
+    }
+
+    .yn-btn.no-active {
+      background: var(--red);
+      border-color: var(--red);
+      color: var(--white);
+      box-shadow: 0 3px 8px rgba(239, 68, 68, 0.3);
+    }
+
+    /* Accordion Note */
+    .accordion-btn {
+      width: 100%;
+      min-height: 48px;
+      background: var(--white);
+      border: 1.5px dashed var(--slate-300);
+      border-radius: var(--radius);
+      color: var(--slate-600);
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      margin-bottom: 16px;
+    }
+
+    .accordion-content {
+      margin-top: -8px;
+      margin-bottom: 16px;
+    }
+
+    .note-textarea {
+      width: 100%;
+      padding: 12px;
+      border: 1.5px solid var(--slate-300);
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 14px;
+      resize: vertical;
+      min-height: 76px;
+    }
+
+    /* Sticky Bottom Bar */
+    .sticky-bottom {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-top: 1px solid var(--slate-200);
+      box-shadow: 0 -4px 16px rgba(15, 23, 42, 0.08);
+      z-index: 50;
+      padding: 12px 16px;
+    }
+
+    .sticky-inner {
+      max-width: 900px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .live-score-box {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .live-score-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--slate-500);
+      text-transform: uppercase;
+    }
+
+    .live-score-val {
+      font-size: 22px;
+      font-weight: 900;
+      color: var(--petrol);
+      line-height: 1.1;
+    }
+
+    .btn-primary {
+      min-height: 50px;
+      padding: 0 20px;
+      background: var(--petrol);
+      color: var(--white);
+      border: none;
+      border-radius: 12px;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 3px 10px rgba(15, 76, 92, 0.3);
+      transition: background 0.15s;
+    }
+
+    .btn-primary:hover {
+      background: var(--petrol-dark);
+    }
+
+    .btn-secondary {
+      min-height: 48px;
+      padding: 0 16px;
+      background: var(--slate-100);
+      color: var(--slate-800);
+      border: 1px solid var(--slate-300);
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* Result View */
+    .gauge-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 10px 0;
+    }
+
+    .gauge-svg {
+      width: 170px;
+      height: 170px;
+    }
+
+    .verdict-pill {
+      display: inline-block;
+      margin-top: 10px;
+      padding: 8px 18px;
+      border-radius: 999px;
+      font-size: 15px;
+      font-weight: 800;
+    }
+
+    .bar-row {
+      margin-bottom: 12px;
+    }
+
+    .bar-row-top {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 5px;
+    }
+
+    .bar-track {
+      width: 100%;
+      height: 12px;
+      background: var(--slate-100);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.4s ease;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 10px;
+    }
+
+    .kpi-card {
+      padding: 12px;
+      border-radius: 12px;
+      border: 1px solid var(--slate-200);
+      background: var(--bg);
+    }
+
+    .kpi-title {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--slate-500);
+    }
+
+    .kpi-val {
+      font-size: 16px;
+      font-weight: 800;
+      margin: 4px 0 2px 0;
+    }
+
+    .kpi-hint {
+      font-size: 12px;
+      color: var(--slate-600);
+    }
+
+    .insight-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .insight-item {
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 13px;
+    }
+
+    .insight-good {
+      background: var(--green-bg);
+      border: 1px solid #a7f3d0;
+      color: #065f46;
+    }
+
+    .insight-risk {
+      background: var(--red-bg);
+      border: 1px solid #fecaca;
+      color: #991b1b;
+    }
+
+    .result-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    /* Comparison View */
+    .compare-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 14px;
+    }
+
+    .compare-card {
+      background: var(--white);
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .compare-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .compare-score {
+      font-size: 22px;
+      font-weight: 900;
+      padding: 4px 10px;
+      border-radius: 10px;
+      flex-shrink: 0;
+    }
+
+    .compare-metrics {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 12px;
+      font-size: 12px;
+    }
+
+    .metric-pill {
+      background: var(--bg);
+      padding: 8px;
+      border-radius: 8px;
+      border: 1px solid var(--slate-200);
+    }
+
+    .metric-pill span {
+      display: block;
+      color: var(--slate-500);
+      font-size: 11px;
+    }
+
+    .metric-pill strong {
+      color: var(--slate-900);
+      font-size: 13px;
+    }
+
+    .compare-risks {
+      font-size: 12px;
+      color: var(--red-dark);
+      background: var(--red-bg);
+      padding: 8px 10px;
+      border-radius: 8px;
+      margin-bottom: 12px;
+    }
+
+    .compare-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .compare-actions button {
+      flex: 1;
+      min-height: 42px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-open {
+      background: var(--petrol-light);
+      color: var(--petrol);
+      border: 1px solid #b8dce5;
+    }
+
+    .btn-del {
+      background: var(--white);
+      color: var(--red-dark);
+      border: 1px solid #fecaca;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      top: 76px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--slate-900);
+      color: var(--white);
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      z-index: 100;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s;
+    }
+
+    .toast.show {
+      opacity: 1;
+    }
+
+    /* Print CSS */
+    @media print {
+      body { background: #fff; padding: 0; }
+      .app-header, .sticky-bottom, .no-print { display: none !important; }
+      .card { box-shadow: none; border: 1px solid #cbd5e1; break-inside: avoid; }
+      .container { max-width: 100%; padding: 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <div id="toast" class="toast">Gespeichert</div>
+
+  <!-- Header -->
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="header-top">
+        <div>
+          <div class="brand-kicker">Raum St. Ingbert · 2-Minuten-Bewertung</div>
+          <h1 class="brand-title">Praxis-Quick-Check</h1>
+        </div>
+      </div>
+      <nav class="tabs">
+        <button id="tabCheck" class="tab-btn active" onclick="switchTab('check')">Neuer Check</button>
+        <button id="tabCompare" class="tab-btn" onclick="switchTab('compare')">
+          Gespeicherte Praxen <span id="savedCountBadge" class="tab-badge">0</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- VIEW 1: QUICK-CHECK FORM -->
+    <div id="viewCheck">
+
+      <!-- Basisdaten -->
+      <section class="card">
+        <div class="card-header">
+          <h2 class="card-title"><span class="title-accent"></span>Basisdaten (minimaler Aufwand)</h2>
+        </div>
+
+        <div class="input-group">
+          <label class="input-label" for="inputName">Praxis-Kürzel / Ort (optional)</label>
+          <input id="inputName" class="text-input" type="text" placeholder="z. B. Praxis #1 (wird automatisch benannt)" />
+        </div>
+
+        <label class="input-label">Art des Vorhabens</label>
+        <div class="toggle-grid">
+          <button type="button" class="toggle-btn active" data-type="Übernahme" onclick="setType('Übernahme')">Übernahme</button>
+          <button type="button" class="toggle-btn" data-type="Neugründung" onclick="setType('Neugründung')">Neugründung</button>
+          <button type="button" class="toggle-btn" data-type="Einstieg" onclick="setType('Einstieg')">Einstieg</button>
+        </div>
+
+        <div class="stepper-grid">
+          <div class="stepper-box">
+            <div>
+              <div class="stepper-label">Behandlungszimmer</div>
+              <div class="stepper-sub">Ziel: 2–3 Zimmer</div>
+            </div>
+            <div class="stepper-controls">
+              <button type="button" class="step-btn" onclick="stepVal('numTreat', -1, 0, 15)">−</button>
+              <input id="numTreat" class="step-input" type="number" min="0" max="15" value="3" oninput="updateLive()" />
+              <button type="button" class="step-btn" onclick="stepVal('numTreat', 1, 0, 15)">+</button>
+            </div>
+          </div>
+
+          <div class="stepper-box">
+            <div>
+              <div class="stepper-label">PZR- / Reservezimmer</div>
+              <div class="stepper-sub">Ziel: 1–2 Zimmer</div>
+            </div>
+            <div class="stepper-controls">
+              <button type="button" class="step-btn" onclick="stepVal('numPzr', -1, 0, 10)">−</button>
+              <input id="numPzr" class="step-input" type="number" min="0" max="10" value="2" oninput="updateLive()" />
+              <button type="button" class="step-btn" onclick="stepVal('numPzr', 1, 0, 10)">+</button>
+            </div>
+          </div>
+
+          <div class="stepper-box">
+            <div>
+              <div class="stepper-label">Praxisfläche (m²)</div>
+              <div class="stepper-sub">Ca.-Angabe</div>
+            </div>
+            <div class="stepper-controls">
+              <button type="button" class="step-btn" onclick="stepVal('numArea', -10, 0, 1000)">−</button>
+              <input id="numArea" class="step-input" type="number" min="0" max="1000" value="160" oninput="updateLive()" />
+              <button type="button" class="step-btn" onclick="stepVal('numArea', 10, 0, 1000)">+</button>
+            </div>
+          </div>
+
+          <div class="stepper-box">
+            <div>
+              <div class="stepper-label">Personal (Köpfe)</div>
+              <div class="stepper-sub">Ziel Start: 3–5</div>
+            </div>
+            <div class="stepper-controls">
+              <button type="button" class="step-btn" onclick="stepVal('numStaff', -1, 0, 50)">−</button>
+              <input id="numStaff" class="step-input" type="number" min="0" max="50" value="4" oninput="updateLive()" />
+              <button type="button" class="step-btn" onclick="stepVal('numStaff', 1, 0, 50)">+</button>
+            </div>
+          </div>
+
+          <div class="stepper-box">
+            <div>
+              <div class="stepper-label">Personalquote (%)</div>
+              <div class="stepper-sub">Optional · Ziel 20–25 %</div>
+            </div>
+            <div class="stepper-controls">
+              <button type="button" class="step-btn" onclick="stepVal('numQuote', -1, 0, 80)">−</button>
+              <input id="numQuote" class="step-input" type="number" min="0" max="80" placeholder="–" oninput="updateLive()" />
+              <button type="button" class="step-btn" onclick="stepVal('numQuote', 1, 0, 80)">+</button>
+            </div>
+          </div>
+
+          <div class="stepper-box">
+            <div>
+              <div class="stepper-label">Kaufpreis / Invest (T€)</div>
+              <div class="stepper-sub">Optional · in Tausend €</div>
+            </div>
+            <div class="stepper-controls">
+              <button type="button" class="step-btn" onclick="stepVal('numPrice', -10, 0, 5000)">−</button>
+              <input id="numPrice" class="step-input" type="number" min="0" max="5000" placeholder="–" oninput="updateLive()" />
+              <button type="button" class="step-btn" onclick="stepVal('numPrice', 10, 0, 5000)">+</button>
+            </div>
+          </div>
+
+          <div class="stepper-box">
+            <div>
+              <div class="stepper-label">Jahresumsatz (T€)</div>
+              <div class="stepper-sub">Optional · in Tausend €</div>
+            </div>
+            <div class="stepper-controls">
+              <button type="button" class="step-btn" onclick="stepVal('numRevenue', -25, 0, 5000)">−</button>
+              <input id="numRevenue" class="step-input" type="number" min="0" max="5000" placeholder="–" oninput="updateLive()" />
+              <button type="button" class="step-btn" onclick="stepVal('numRevenue', 25, 0, 5000)">+</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Live 3+2 Room Check -->
+        <div id="roomCheckBadge" class="room-badge-bar badge-green">
+          <span>3+2 Konzept-Check: Optimal (5 Zimmer gesamt)</span>
+          <span>✓</span>
+        </div>
+      </section>
+
+      <!-- Progress Bar -->
+      <div class="progress-wrap">
+        <div class="progress-top">
+          <span>Schnell-Fragebogen</span>
+          <span id="progressText">0 / 18 beantwortet</span>
+        </div>
+        <div class="progress-track">
+          <div id="progressFill" class="progress-fill"></div>
+        </div>
+      </div>
+
+      <!-- 4 Question Sections -->
+      <div id="sectionsContainer"></div>
+
+      <!-- Optional Accordion Note -->
+      <button type="button" class="accordion-btn" onclick="toggleNoteAccordion()">
+        <span id="noteAccIcon">+</span> Optionale Kurznotiz (nur bei Bedarf)
+      </button>
+      <div id="noteAccordionBody" class="accordion-content hidden">
+        <textarea id="inputNote" class="note-textarea" placeholder="Max. 1–2 Sätze (z. B. Vermieter sehr kooperativ, Renovierung nötig)..."></textarea>
+      </div>
+
+    </div>
+
+    <!-- VIEW 2: RESULT VIEW -->
+    <div id="viewResult" class="hidden">
+      <section class="card">
+        <div class="card-header">
+          <div>
+            <div style="font-size:12px;font-weight:700;color:var(--petrol);text-transform:uppercase;">Ergebnis-Auswertung</div>
+            <h2 id="resTitle" class="card-title" style="font-size:20px;margin-top:2px;">Praxis #1</h2>
+          </div>
+          <span id="resMetaTag" style="font-size:12px;font-weight:700;background:var(--slate-100);padding:6px 10px;border-radius:8px;color:var(--slate-700);">Übernahme</span>
+        </div>
+
+        <div class="gauge-wrap">
+          <svg class="gauge-svg" viewBox="0 0 120 120">
+            <circle cx="60" cy="60" r="50" fill="none" stroke="#e2e8f0" stroke-width="12" />
+            <circle id="gaugeArc" cx="60" cy="60" r="50" fill="none" stroke="#10b981" stroke-width="12"
+              stroke-linecap="round" stroke-dasharray="314.16" stroke-dashoffset="314.16"
+              transform="rotate(-90 60 60)" style="transition: stroke-dashoffset 0.6s ease;" />
+            <text id="gaugeText" x="60" y="64" text-anchor="middle" font-size="26" font-weight="900" fill="#0f172a">0%</text>
+            <text x="60" y="80" text-anchor="middle" font-size="9" font-weight="700" fill="#64748b">KONZEPT-FIT</text>
+          </svg>
+          <div id="resVerdict" class="verdict-pill badge-green">Starker Konzept-Fit</div>
+        </div>
+      </section>
+
+      <!-- 4 Keystones Bar Chart -->
+      <section class="card">
+        <div class="card-header">
+          <h3 class="card-title"><span class="title-accent"></span>Fit nach Keystones</h3>
+        </div>
+        <div id="resBars"></div>
+      </section>
+
+      <!-- Kennzahlen-Bewertung -->
+      <section class="card">
+        <div class="card-header">
+          <h3 class="card-title"><span class="title-accent"></span>Automatische Kennzahlen-Bewertung</h3>
+        </div>
+        <div id="resKpis" class="kpi-grid"></div>
+      </section>
+
+      <!-- Stärken & Handlungsbedarf -->
+      <section class="card">
+        <div class="card-header">
+          <h3 class="card-title"><span class="title-accent"></span>Stärken &amp; Handlungsbedarf</h3>
+        </div>
+        <div style="margin-bottom:14px;">
+          <div style="font-size:12px;font-weight:800;color:var(--red-dark);text-transform:uppercase;margin-bottom:8px;">Handlungsbedarf / Risiken (aus „Nein“-Antworten &amp; Kennzahlen)</div>
+          <ul id="resRisks" class="insight-list"></ul>
+        </div>
+        <div>
+          <div style="font-size:12px;font-weight:800;color:var(--green-dark);text-transform:uppercase;margin-bottom:8px;">Stärken (aus „Ja“-Antworten)</div>
+          <ul id="resStrengths" class="insight-list"></ul>
+        </div>
+        <div id="resNoteBox" class="hidden" style="margin-top:14px;padding:10px 12px;background:var(--bg);border-radius:10px;border:1px solid var(--slate-200);font-size:13px;">
+          <strong>Notiz:</strong> <span id="resNoteText"></span>
+        </div>
+      </section>
+
+      <div class="result-actions no-print">
+        <button type="button" class="btn-secondary" onclick="window.print()">Als Druck / PDF</button>
+        <button type="button" class="btn-primary" onclick="startNewPractice()">+ Neue Praxis erfassen</button>
+      </div>
+      <div style="margin-top:10px;" class="no-print">
+        <button type="button" class="btn-secondary" style="width:100%;" onclick="editCurrentFromResult()">Antworten bearbeiten</button>
+      </div>
+    </div>
+
+    <!-- VIEW 3: COMPARISON TAB -->
+    <div id="viewCompare" class="hidden">
+      <div class="card" style="padding:14px 18px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+        <div>
+          <h2 class="card-title"><span class="title-accent"></span>Gespeicherte Praxen im Vergleich</h2>
+          <div style="font-size:12px;color:var(--slate-500);margin-top:2px;">Tippe auf „Öffnen“, um Details zu sehen oder Werte anzupassen.</div>
+        </div>
+        <button type="button" class="btn-primary" style="min-height:42px;font-size:13px;" onclick="startNewPractice()">+ Neuer Check</button>
+      </div>
+      <div id="compareGrid" class="compare-grid"></div>
+    </div>
+
+  </main>
+
+  <!-- Sticky Bottom Bar (Only in Check View) -->
+  <div id="stickyBar" class="sticky-bottom no-print">
+    <div class="sticky-inner">
+      <div class="live-score-box">
+        <span class="live-score-label">Aktueller Fit</span>
+        <span id="liveScoreVal" class="live-score-val">– %</span>
+      </div>
+      <button type="button" class="btn-primary" onclick="evaluateAndSave()">Auswerten &amp; Speichern</button>
+    </div>
+  </div>
+
+  <script>
+    const SECTIONS = [
+      {
+        id: 'A',
+        title: 'Sektion A: Schlank & Räume (3+2 & Skalierbarkeit)',
+        shortTitle: 'Schlank & Räume',
+        questions: [
+          { id: 'A1', text: 'Raumaufteilung ermöglicht 2-Schichtsystem mit Mittagsüberlappung?', tip: 'Grundriss prüfen: Getrennte Sozial-/Pausenbereiche oder klare Raumtaktung für Schichtwechsel einplanen.' },
+          { id: 'A2', text: 'Perspektive für 2. Behandler (in 2–3 Jahren) räumlich gegeben?', tip: 'Ohne Ausbauoption auf 2 Behandler ist das mittelfristige Wachstum gedeckelt – Mietfläche/Erweiterung prüfen.' },
+          { id: 'A3', text: 'Platz für kleines Eigenlabor (Gips/Polier & später 3D-Druck) vorhanden?', tip: '3D-Druck extern vergeben oder kleinen Technikraum/Umbau für Modell- & Schienen-Workflow einplanen.' },
+          { id: 'A4', text: 'Steri-Raum normgerecht & ausreichend für 2-Zimmer-Taktung?', tip: 'Steri-Engpass droht im 2-Zimmer-Betrieb: RKI-Konformität & Investitionsbedarf für Aufbereitung kalkulieren.' },
+          { id: 'A5', text: 'Gute Erreichbarkeit / Parkplätze (wichtig für Stammpatienten)?', tip: 'Parkplatzsituation und Barrierefreiheit (besonders für ältere ZE-Patienten) im Standort-Vergleich gewichten.' }
+        ]
+      },
+      {
+        id: 'B',
+        title: 'Sektion B: Team & Ausfallsicherheit',
+        shortTitle: 'Team & Ausfallsicherheit',
+        questions: [
+          { id: 'B1', text: 'Team vorhanden & übernahmebereit (bzw. gute Bewerberlage)?', tip: 'Frühzeitig Recruiting-Kampagne im Raum St. Ingbert starten und Einarbeitungszeit einplanen.' },
+          { id: 'B2', text: 'PZR-Kraft (ZMP/ZFA mit Schein, mind. 0,5 VZÄ) ab Tag 1 abdeckbar?', tip: 'PZR ist das laufende Standbein ab Tag 1: Gezielt ZMP rekrutieren oder ZFA kurzfristig fortbilden.' },
+          { id: 'B3', text: 'Abrechnungskompetenz intern vorhanden (sonst extern z. B. DentalOrg)?', tip: 'Externe Abrechnung via DentalOrg ab Tag 1 einplanen, um Honorarverluste zu vermeiden und die Anmeldung zu entlasten.' },
+          { id: 'B4', text: 'Ausfallsicherheit für 2-Zimmer-Betrieb realistisch (Springer/Reserve)?', tip: 'Flexible Minijob-Kraft oder Springer-Lösung aufbauen, damit ein Krankheitsfall die 2-Zimmer-Taktung nicht kippt.' }
+        ]
+      },
+      {
+        id: 'C',
+        title: 'Sektion C: Digital & Prozesse',
+        shortTitle: 'Digital & Prozesse',
+        questions: [
+          { id: 'C1', text: 'IT & Netzwerk bereit für IOS, digitale Aufklärung (Athena/eConsent) & Doctolib?', tip: 'IT-Modernisierung (Netzwerk, Tablets, Schnittstellen) als festes Startbudget in die Finanzierung aufnehmen.' },
+          { id: 'C2', text: 'Intraoralscanner (IOS) vorhanden oder nahtlos integrierbar?', tip: 'IOS-Anschaffung (ca. 15–25 T€) direkt einkalkulieren, um ab Tag 1 konventionelle Abformungen zu vermeiden.' },
+          { id: 'C3', text: 'Digitales Röntgen (inkl. OPG) auf aktuellem Stand?', tip: 'Austausch-/Umrüstungskosten für digitales OPG & Zahnfilm im Kaufpreis gegenrechnen.' },
+          { id: 'C4', text: 'Behandlungseinheiten technisch solide (kein sofortiger Kompletttausch)?', tip: 'Zustand der Einheiten von Techniker prüfen lassen; Ersatzinvestition (ca. 35–50 T€/Stuhl) einpreisen.' },
+          { id: 'C5', text: 'Anmeldung geeignet für zentrale Terminvergabe & hybriden Telefon/KI-Workflow?', tip: 'Empfang akustisch/räumlich optimieren und feste persönliche Rückrufzeiten neben KI-Telefonie definieren.' }
+        ]
+      },
+      {
+        id: 'D',
+        title: 'Sektion D: Ertrag & Positionierung',
+        shortTitle: 'Ertrag & Positionierung',
+        questions: [
+          { id: 'D1', text: 'Solide GKV-Basis mit realistischem Zuzahlungspotenzial?', tip: 'Patientenstruktur über BWA/Scheinzahl prüfen und systematische Aufklärungskonzepte von Beginn an schulen.' },
+          { id: 'D2', text: 'PZR- & Recall-System bereits etabliert oder leicht startbar?', tip: 'Recall-System ab Tag 1 über PVS/Doctolib aktivieren und bei jeder 01-Kontrolle konsequent ansprechen.' },
+          { id: 'D3', text: 'Patientenklientel passt zu Prothetik, Ästhetik & Implantologie?', tip: 'Außenwahrnehmung (Website, Google-Profil, Aufklärungsmaterial) gezielt auf Prothetik & Ästhetik ausrichten.' },
+          { id: 'D4', text: 'Standort attraktiv für Endo-Zuweiser & regionale Labore (z. B. Uniq / Ost)?', tip: 'Persönliche Vorstellung bei umliegenden Kollegen mit klarer Rücküberweisungsgarantie für Endo-Fälle planen.' }
+        ]
+      }
+    ];
+
+    const STORAGE_KEY = 'praxisQuickCheck_stIngbert_v1';
+
+    let currentId = null;
+    let currentType = 'Übernahme';
+    let answers = {}; // { A1: true | false }
+    let savedList = [];
+
+    function initStorage() {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) {
+        try {
+          savedList = JSON.parse(raw);
+        } catch (e) {
+          savedList = [];
+        }
+      } else {
+        // Seed 1 realistic demo practice
+        savedList = [
+          {
+            id: 'demo_st_ingbert_nord',
+            name: 'Demo: Praxis St. Ingbert Nord',
+            type: 'Übernahme',
+            treatRooms: 3,
+            pzrRooms: 1,
+            area: 155,
+            staff: 4,
+            quote: 24,
+            price: 210,
+            revenue: 680,
+            note: 'Sehr gepflegte 4-Zimmer-Praxis mit guter Parkplatzlage, Steri sollte mittelfristig optimiert werden.',
+            answers: {
+              A1: true, A2: true, A3: true, A4: false, A5: true,
+              B1: true, B2: true, B3: false, B4: true,
+              C1: true, C2: false, C3: true, C4: true, C5: true,
+              D1: true, D2: true, D3: true, D4: true
+            },
+            updatedAt: new Date().toLocaleDateString('de-DE')
+          }
+        ];
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(savedList));
+      }
+      updateSavedBadge();
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 2200);
+    }
+
+    function renderSections() {
+      const container = document.getElementById('sectionsContainer');
+      container.innerHTML = '';
+      SECTIONS.forEach(sec => {
+        const card = document.createElement('section');
+        card.className = 'card';
+        const qHtml = sec.questions.map(q => {
+          const val = answers[q.id];
+          return `
+            <div class="q-item">
+              <div class="q-text"><span class="q-code">${q.id}</span>${q.text}</div>
+              <div class="yn-grid">
+                <button type="button" class="yn-btn ${val === true ? 'yes-active' : ''}" onclick="setAnswer('${q.id}', true)">✓ Ja</button>
+                <button type="button" class="yn-btn ${val === false ? 'no-active' : ''}" onclick="setAnswer('${q.id}', false)">✕ Nein</button>
+              </div>
+            </div>
+          `;
+        }).join('');
+        card.innerHTML = `
+          <div class="card-header">
+            <h2 class="card-title"><span class="title-accent"></span>${sec.title}</h2>
+          </div>
+          <div>${qHtml}</div>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    function setType(type) {
+      currentType = type;
+      document.querySelectorAll('.toggle-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.type === type);
+      });
+    }
+
+    function stepVal(id, delta, min, max) {
+      const el = document.getElementById(id);
+      let val = el.value === '' ? (delta > 0 ? 0 : min) : parseInt(el.value, 10);
+      if (isNaN(val)) val = 0;
+      val = Math.max(min, Math.min(max, val + delta));
+      el.value = val;
+      updateLive();
+    }
+
+    function setAnswer(qId, boolVal) {
+      if (answers[qId] === boolVal) {
+        delete answers[qId];
+      } else {
+        answers[qId] = boolVal;
+      }
+      renderSections();
+      updateLive();
+    }
+
+    function toggleNoteAccordion() {
+      const body = document.getElementById('noteAccordionBody');
+      const icon = document.getElementById('noteAccIcon');
+      const isHidden = body.classList.toggle('hidden');
+      icon.textContent = isHidden ? '+' : '−';
+    }
+
+    function getFormData() {
+      const numOrNull = (id) => {
+        const v = document.getElementById(id).value;
+        return v === '' ? null : parseInt(v, 10);
+      };
+      let name = document.getElementById('inputName').value.trim();
+      if (!name) {
+        const nextNum = savedList.length + 1;
+        name = `Praxis #${nextNum}`;
+      }
+      return {
+        id: currentId || ('p_' + Date.now()),
+        name,
+        type: currentType,
+        treatRooms: numOrNull('numTreat') || 0,
+        pzrRooms: numOrNull('numPzr') || 0,
+        area: numOrNull('numArea'),
+        staff: numOrNull('numStaff'),
+        quote: numOrNull('numQuote'),
+        price: numOrNull('numPrice'),
+        revenue: numOrNull('numRevenue'),
+        note: document.getElementById('inputNote').value.trim(),
+        answers: { ...answers },
+        updatedAt: new Date().toLocaleDateString('de-DE')
+      };
+    }
+
+    function calculateMetrics(data) {
+      const totalQ = 18;
+      let answered = 0;
+      let yesCount = 0;
+      const sectionScores = {};
+
+      SECTIONS.forEach(sec => {
+        let sAns = 0;
+        let sYes = 0;
+        sec.questions.forEach(q => {
+          if (data.answers[q.id] !== undefined) {
+            answered++;
+            sAns++;
+            if (data.answers[q.id] === true) {
+              yesCount++;
+              sYes++;
+            }
+          }
+        });
+        sectionScores[sec.id] = sAns > 0 ? Math.round((sYes / sAns) * 100) : 0;
+      });
+
+      const totalRooms = (data.treatRooms || 0) + (data.pzrRooms || 0);
+      let score = answered > 0 ? Math.round((yesCount / answered) * 100) : 0;
+
+      // Subtle room bonus/penalty if answered > 0
+      if (answered > 0) {
+        if (totalRooms <= 3) score = Math.max(0, score - 8);
+        if (data.quote !== null && data.quote > 28) score = Math.max(0, score - 5);
+      }
+
+      return { answered, totalQ, yesCount, score, sectionScores, totalRooms };
+    }
+
+    function updateLive() {
+      const treat = parseInt(document.getElementById('numTreat').value, 10) || 0;
+      const pzr = parseInt(document.getElementById('numPzr').value, 10) || 0;
+      const totalRooms = treat + pzr;
+      const badge = document.getElementById('roomCheckBadge');
+
+      if (totalRooms >= 5 || (treat >= 3 && pzr >= 2)) {
+        badge.className = 'room-badge-bar badge-green';
+        badge.innerHTML = `<span>3+2 Konzept-Check: Optimal (${totalRooms} Zimmer: ${treat} Beh. + ${pzr} PZR)</span><span>✓</span>`;
+      } else if (totalRooms === 4) {
+        badge.className = 'room-badge-bar badge-amber';
+        badge.innerHTML = `<span>3+2 Konzept-Check: Machbar (${totalRooms} Zimmer – Wachstum prüfen)</span><span>!</span>`;
+      } else {
+        badge.className = 'room-badge-bar badge-red';
+        badge.innerHTML = `<span>3+2 Konzept-Check: Zu eng (${totalRooms} Zimmer – unter Zielgröße)</span><span>✕</span>`;
+      }
+
+      const data = {
+        treatRooms: treat,
+        pzrRooms: pzr,
+        quote: document.getElementById('numQuote').value === '' ? null : parseInt(document.getElementById('numQuote').value, 10),
+        answers
+      };
+      const m = calculateMetrics(data);
+      document.getElementById('progressText').textContent = `${m.answered} / ${m.totalQ} beantwortet`;
+      document.getElementById('progressFill').style.width = `${Math.round((m.answered / m.totalQ) * 100)}%`;
+
+      const liveEl = document.getElementById('liveScoreVal');
+      if (m.answered === 0) {
+        liveEl.textContent = '– %';
+        liveEl.style.color = 'var(--slate-500)';
+      } else {
+        liveEl.textContent = `${m.score} %`;
+        liveEl.style.color = m.score >= 75 ? 'var(--green-dark)' : m.score >= 50 ? 'var(--amber-dark)' : 'var(--red-dark)';
+      }
+    }
+
+    function evaluateAndSave() {
+      const data = getFormData();
+      currentId = data.id;
+      const idx = savedList.findIndex(item => item.id === data.id);
+      if (idx >= 0) {
+        savedList[idx] = data;
+      } else {
+        savedList.unshift(data);
+      }
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(savedList));
+      updateSavedBadge();
+      showToast('Praxis gespeichert & ausgewertet');
+      renderResultView(data);
+    }
+
+    function renderResultView(data) {
+      const m = calculateMetrics(data);
+
+      document.getElementById('viewCheck').classList.add('hidden');
+      document.getElementById('viewCompare').classList.add('hidden');
+      document.getElementById('stickyBar').classList.add('hidden');
+      document.getElementById('viewResult').classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+
+      document.getElementById('resTitle').textContent = data.name;
+      document.getElementById('resMetaTag').textContent = `${data.type} · ${data.updatedAt}`;
+
+      // Gauge
+      const circumference = 314.16;
+      const offset = circumference - (m.score / 100) * circumference;
+      const arc = document.getElementById('gaugeArc');
+      arc.style.strokeDashoffset = offset;
+      document.getElementById('gaugeText').textContent = `${m.score}%`;
+
+      const verdictEl = document.getElementById('resVerdict');
+      if (m.score >= 75) {
+        arc.style.stroke = '#10b981';
+        verdictEl.className = 'verdict-pill badge-green';
+        verdictEl.textContent = 'Starker Konzept-Fit';
+      } else if (m.score >= 50) {
+        arc.style.stroke = '#f59e0b';
+        verdictEl.className = 'verdict-pill badge-amber';
+        verdictEl.textContent = 'Machbar mit Anpassungen';
+      } else {
+        arc.style.stroke = '#ef4444';
+        verdictEl.className = 'verdict-pill badge-red';
+        verdictEl.textContent = 'Kritisch – genau prüfen';
+      }
+
+      // 4 Keystone Bars
+      const barsEl = document.getElementById('resBars');
+      barsEl.innerHTML = SECTIONS.map(sec => {
+        const s = m.sectionScores[sec.id];
+        const color = s >= 75 ? 'var(--green)' : s >= 50 ? 'var(--amber)' : 'var(--red)';
+        return `
+          <div class="bar-row">
+            <div class="bar-row-top">
+              <span>${sec.shortTitle}</span>
+              <span>${s} %</span>
+            </div>
+            <div class="bar-track">
+              <div class="bar-fill" style="width:${s}%;background:${color};"></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      // KPI Cards
+      const kpis = [];
+      // 1. Rooms
+      const roomStatus = m.totalRooms >= 5 ? 'Optimal für 3+2 & Wachstum' : m.totalRooms === 4 ? 'Solide, 2. Behandler eng' : 'Unter Zielgröße (3+2)';
+      const roomColor = m.totalRooms >= 5 ? 'var(--green-dark)' : m.totalRooms === 4 ? 'var(--amber-dark)' : 'var(--red-dark)';
+      kpis.push(`
+        <div class="kpi-card">
+          <div class="kpi-title">Zimmer-Fit (3+2)</div>
+          <div class="kpi-val" style="color:${roomColor};">${data.treatRooms} + ${data.pzrRooms} = ${m.totalRooms} Zimmer</div>
+          <div class="kpi-hint">${roomStatus}${data.area ? ` · ${data.area} m²` : ''}</div>
+        </div>
+      `);
+
+      // 2. Personalquote
+      if (data.quote !== null) {
+        const qColor = data.quote <= 25 ? 'var(--green-dark)' : data.quote <= 30 ? 'var(--amber-dark)' : 'var(--red-dark)';
+        const qHint = data.quote <= 25 ? 'Im Zielkorridor (20–25 %)' : 'Über Zielwert – Personalstruktur prüfen';
+        kpis.push(`
+          <div class="kpi-card">
+            <div class="kpi-title">Personalquote</div>
+            <div class="kpi-val" style="color:${qColor};">${data.quote} %</div>
+            <div class="kpi-hint">${qHint}${data.staff ? ` (${data.staff} Köpfe)` : ''}</div>
+          </div>
+        `);
+      } else {
+        kpis.push(`
+          <div class="kpi-card">
+            <div class="kpi-title">Personal</div>
+            <div class="kpi-val">${data.staff !== null ? data.staff + ' Köpfe' : 'Keine Angabe'}</div>
+            <div class="kpi-hint">Quote über BWA nachfordern (Ziel 20–25 %)</div>
+          </div>
+        `);
+      }
+
+      // 3. Kaufpreis / Umsatz
+      if (data.price !== null && data.revenue !== null && data.revenue > 0) {
+        const ratio = Math.round((data.price / data.revenue) * 100);
+        const rColor = ratio <= 45 ? 'var(--green-dark)' : ratio <= 70 ? 'var(--amber-dark)' : 'var(--red-dark)';
+        kpis.push(`
+          <div class="kpi-card">
+            <div class="kpi-title">Kaufpreis / Umsatz</div>
+            <div class="kpi-val" style="color:${rColor};">${ratio} % (${data.price} T€ / ${data.revenue} T€)</div>
+            <div class="kpi-hint">${ratio <= 45 ? 'Attraktive Bewertung' : ratio <= 70 ? 'Marktüblich – Substanz prüfen' : 'Ambitioniert – genau verhandeln'}</div>
+          </div>
+        `);
+      } else if (data.price !== null) {
+        kpis.push(`
+          <div class="kpi-card">
+            <div class="kpi-title">Kaufpreis / Investition</div>
+            <div class="kpi-val">${data.price} T€</div>
+            <div class="kpi-hint">Jahresumsatz für Faktor-Check ergänzen</div>
+          </div>
+        `);
+      }
+      document.getElementById('resKpis').innerHTML = kpis.join('');
+
+      // Risks & Strengths
+      const risks = [];
+      const strengths = [];
+
+      if (data.quote !== null && data.quote > 25) {
+        risks.push(`<strong>Personalquote (${data.quote} %):</strong> Liegt über dem Zielkorridor von 20–25 %. Personalstruktur und Altverträge vor Übernahme genau prüfen.`);
+      }
+      if (m.totalRooms <= 3) {
+        risks.push(`<strong>Zimmeranzahl (${m.totalRooms}):</strong> Zu klein für das 3+2 Konzept. Ausbauoption oder alternative Fläche prüfen.`);
+      }
+
+      SECTIONS.forEach(sec => {
+        sec.questions.forEach(q => {
+          if (data.answers[q.id] === false) {
+            risks.push(`<strong>${q.id} – ${q.text}</strong><br/>→ ${q.tip}`);
+          } else if (data.answers[q.id] === true) {
+            strengths.push(`<strong>${q.id}:</strong> ${q.text}`);
+          }
+        });
+      });
+
+      document.getElementById('resRisks').innerHTML = risks.length
+        ? risks.map(r => `<li class="insight-item insight-risk">${r}</li>`).join('')
+        : '<li class="insight-item insight-good">Keine kritischen „Nein“-Punkte erfasst – sehr rundes Profil!</li>';
+
+      document.getElementById('resStrengths').innerHTML = strengths.length
+        ? strengths.map(s => `<li class="insight-item insight-good">✓ ${s}</li>`).join('')
+        : '<li class="insight-item" style="background:var(--bg);color:var(--slate-500);">Noch keine „Ja“-Antworten erfasst.</li>';
+
+      const noteBox = document.getElementById('resNoteBox');
+      if (data.note) {
+        noteBox.classList.remove('hidden');
+        document.getElementById('resNoteText').textContent = data.note;
+      } else {
+        noteBox.classList.add('hidden');
+      }
+    }
+
+    function editCurrentFromResult() {
+      document.getElementById('viewResult').classList.add('hidden');
+      document.getElementById('viewCheck').classList.remove('hidden');
+      document.getElementById('stickyBar').classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function startNewPractice() {
+      currentId = null;
+      currentType = 'Übernahme';
+      answers = {};
+      document.getElementById('inputName').value = '';
+      document.getElementById('numTreat').value = 3;
+      document.getElementById('numPzr').value = 2;
+      document.getElementById('numArea').value = 160;
+      document.getElementById('numStaff').value = 4;
+      document.getElementById('numQuote').value = '';
+      document.getElementById('numPrice').value = '';
+      document.getElementById('numRevenue').value = '';
+      document.getElementById('inputNote').value = '';
+      document.getElementById('noteAccordionBody').classList.add('hidden');
+      document.getElementById('noteAccIcon').textContent = '+';
+      setType('Übernahme');
+      renderSections();
+      updateLive();
+      switchTab('check');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function switchTab(tab) {
+      document.getElementById('tabCheck').classList.toggle('active', tab === 'check');
+      document.getElementById('tabCompare').classList.toggle('active', tab === 'compare');
+
+      if (tab === 'check') {
+        document.getElementById('viewCheck').classList.remove('hidden');
+        document.getElementById('stickyBar').classList.remove('hidden');
+        document.getElementById('viewResult').classList.add('hidden');
+        document.getElementById('viewCompare').classList.add('hidden');
+      } else {
+        document.getElementById('viewCheck').classList.add('hidden');
+        document.getElementById('stickyBar').classList.add('hidden');
+        document.getElementById('viewResult').classList.add('hidden');
+        document.getElementById('viewCompare').classList.remove('hidden');
+        renderCompareView();
+      }
+    }
+
+    function updateSavedBadge() {
+      document.getElementById('savedCountBadge').textContent = savedList.length;
+    }
+
+    function renderCompareView() {
+      const grid = document.getElementById('compareGrid');
+      if (savedList.length === 0) {
+        grid.innerHTML = '<div class="card" style="grid-column:1/-1;text-align:center;color:var(--slate-500);">Noch keine Praxen gespeichert. Starte einen neuen Quick-Check!</div>';
+        return;
+      }
+
+      grid.innerHTML = savedList.map(p => {
+        const m = calculateMetrics(p);
+        const badgeCls = m.score >= 75 ? 'badge-green' : m.score >= 50 ? 'badge-amber' : 'badge-red';
+
+        const topRisks = [];
+        SECTIONS.forEach(sec => sec.questions.forEach(q => {
+          if (p.answers[q.id] === false) topRisks.push(q.id);
+        }));
+
+        return `
+          <div class="compare-card">
+            <div>
+              <div class="compare-top">
+                <div>
+                  <div style="font-size:15px;font-weight:800;color:var(--slate-900);">${p.name}</div>
+                  <div style="font-size:12px;color:var(--slate-500);">${p.type} · ${p.updatedAt}</div>
+                </div>
+                <div class="compare-score ${badgeCls}">${m.score}%</div>
+              </div>
+
+              <div class="compare-metrics">
+                <div class="metric-pill"><span>Zimmer (3+2)</span><strong>${p.treatRooms}+${p.pzrRooms} (${m.totalRooms})</strong></div>
+                <div class="metric-pill"><span>Fläche</span><strong>${p.area ? p.area + ' m²' : '–'}</strong></div>
+                <div class="metric-pill"><span>Personalquote</span><strong>${p.quote !== null ? p.quote + ' %' : '–'}</strong></div>
+                <div class="metric-pill"><span>Kaufpreis</span><strong>${p.price !== null ? p.price + ' T€' : '–'}</strong></div>
+              </div>
+
+              ${topRisks.length > 0
+                ? `<div class="compare-risks"><strong>Risiken (${topRisks.length}):</strong> ${topRisks.slice(0, 5).join(', ')}${topRisks.length > 5 ? ' …' : ''}</div>`
+                : `<div class="compare-risks" style="background:var(--green-bg);color:var(--green-dark);">Keine „Nein“-Risiken</div>`
+              }
+            </div>
+
+            <div class="compare-actions">
+              <button type="button" class="btn-open" onclick="openSaved('${p.id}')">Öffnen / Bearbeiten</button>
+              <button type="button" class="btn-del" onclick="deleteSaved('${p.id}')">Löschen</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function openSaved(id) {
+      const p = savedList.find(x => x.id === id);
+      if (!p) return;
+      currentId = p.id;
+      currentType = p.type || 'Übernahme';
+      answers = { ...(p.answers || {}) };
+      document.getElementById('inputName').value = p.name || '';
+      document.getElementById('numTreat').value = p.treatRooms ?? 3;
+      document.getElementById('numPzr').value = p.pzrRooms ?? 2;
+      document.getElementById('numArea').value = p.area ?? '';
+      document.getElementById('numStaff').value = p.staff ?? '';
+      document.getElementById('numQuote').value = p.quote ?? '';
+      document.getElementById('numPrice').value = p.price ?? '';
+      document.getElementById('numRevenue').value = p.revenue ?? '';
+      document.getElementById('inputNote').value = p.note || '';
+      setType(currentType);
+      renderSections();
+      updateLive();
+      renderResultView(p);
+    }
+
+    function deleteSaved(id) {
+      savedList = savedList.filter(x => x.id !== id);
+      if (currentId === id) currentId = null;
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(savedList));
+      updateSavedBadge();
+      renderCompareView();
+      showToast('Praxis gelöscht');
+    }
+
+    // Boot
+    initStorage();
+    renderSections();
+    updateLive();
+  </script>
+</body>
+</html>
