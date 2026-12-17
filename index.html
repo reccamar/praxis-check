@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="theme-color" content="#0f4c5c" />
+  <meta name="theme-color" content="#0f172a" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="mobile-web-app-capable" content="yes" />
@@ -11,11 +11,12 @@
   <style>
     :root {
       --navy: #0f172a;
-      --petrol: #0f4c5c;
-      --petrol-dark: #0a3642;
-      --petrol-light: #e6f2f5;
-      --teal: #0d9488;
-      --teal-light: #ccfbf1;
+      --navy-mid: #1e293b;
+      --petrol: #0d9488;
+      --petrol-dark: #0f766e;
+      --petrol-deep: #115e59;
+      --petrol-light: #f0fdfa;
+      --petrol-border: #99f6e4;
       --slate-900: #0f172a;
       --slate-800: #1e293b;
       --slate-700: #334155;
@@ -47,7 +48,7 @@
 
     body {
       margin: 0;
-      padding: 0 0 116px 0;
+      padding: 0 0 118px 0;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       background-color: var(--bg);
       color: var(--slate-800);
@@ -57,16 +58,16 @@
 
     /* Header & Tabs */
     .app-header {
-      background: linear-gradient(135deg, var(--navy), var(--petrol));
+      background: linear-gradient(135deg, var(--navy), #0f4c5c);
       color: var(--white);
       position: sticky;
       top: 0;
       z-index: 40;
-      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.16);
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.18);
     }
 
     .header-inner {
-      max-width: 960px;
+      max-width: 980px;
       margin: 0 auto;
       padding: 12px 14px 0 14px;
     }
@@ -83,12 +84,12 @@
       font-size: 10.5px;
       text-transform: uppercase;
       letter-spacing: 0.08em;
-      color: #99d5e0;
+      color: #99f6e4;
       font-weight: 700;
     }
 
     .brand-title {
-      font-size: 18px;
+      font-size: 17.5px;
       font-weight: 800;
       margin: 2px 0 0 0;
       letter-spacing: -0.02em;
@@ -129,7 +130,7 @@
 
     .tab-btn.active {
       background: var(--bg);
-      color: var(--petrol);
+      color: var(--navy);
     }
 
     .tab-badge {
@@ -148,7 +149,7 @@
 
     /* Main Container */
     .container {
-      max-width: 960px;
+      max-width: 980px;
       margin: 0 auto;
       padding: 14px;
     }
@@ -246,13 +247,13 @@
       background: var(--bg);
       border: 1px solid var(--slate-200);
       border-radius: 10px;
-      padding: 8px 12px;
+      padding: 9px 12px;
     }
 
     .note-details summary {
       font-size: 12.5px;
       font-weight: 700;
-      color: var(--petrol);
+      color: var(--petrol-dark);
       cursor: pointer;
       list-style: none;
       display: flex;
@@ -303,54 +304,26 @@
     }
 
     .toggle-btn.active {
-      background: var(--petrol);
-      border-color: var(--petrol);
+      background: var(--navy);
+      border-color: var(--navy);
       color: var(--white);
-      box-shadow: 0 3px 8px rgba(15, 76, 92, 0.22);
+      box-shadow: 0 3px 8px rgba(15, 23, 42, 0.22);
     }
 
-    .toggle-btn.active small { color: #cce7ed; }
+    .toggle-btn.active small { color: #99f6e4; }
 
     .toggle-btn.mod-modern.active { background: var(--green-dark); border-color: var(--green-dark); }
-    .toggle-btn.mod-solid.active { background: var(--petrol); border-color: var(--petrol); }
+    .toggle-btn.mod-solid.active { background: var(--petrol-dark); border-color: var(--petrol-dark); }
     .toggle-btn.mod-old.active { background: var(--amber-dark); border-color: var(--amber-dark); }
 
-    /* Mode Switch (BWA % vs €) */
-    .mode-switch {
-      display: inline-flex;
-      background: var(--slate-100);
-      border: 1px solid var(--slate-200);
-      border-radius: 10px;
-      padding: 3px;
-      gap: 3px;
-    }
-
-    .mode-btn {
-      border: none;
-      background: transparent;
-      color: var(--slate-600);
-      font-size: 12px;
-      font-weight: 800;
-      padding: 6px 11px;
-      border-radius: 8px;
-      cursor: pointer;
-      transition: all 0.15s ease;
-    }
-
-    .mode-btn.active {
-      background: var(--petrol);
-      color: var(--white);
-      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.15);
-    }
-
-    /* Smart-Rechner & Stepper Boxes */
+    /* Smart-Rechner & Input Boxes */
     .field-grid {
       display: grid;
       grid-template-columns: 1fr;
       gap: 10px;
     }
 
-    @media (min-width: 600px) {
+    @media (min-width: 620px) {
       .field-grid { grid-template-columns: repeat(2, 1fr); }
     }
 
@@ -360,7 +333,7 @@
       gap: 10px;
     }
 
-    @media (min-width: 600px) {
+    @media (min-width: 620px) {
       .field-grid-3 { grid-template-columns: repeat(3, 1fr); }
     }
 
@@ -379,7 +352,7 @@
     .num-top {
       display: flex;
       justify-content: space-between;
-      align-items: center;
+      align-items: flex-start;
       gap: 6px;
       flex-wrap: wrap;
     }
@@ -391,20 +364,20 @@
       display: flex;
       align-items: center;
       gap: 6px;
+      flex-wrap: wrap;
     }
 
     .pm-badge {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      font-size: 10.5px;
+      font-size: 10px;
       font-weight: 800;
-      color: var(--petrol);
+      color: var(--petrol-deep);
       background: var(--petrol-light);
-      border: 1px solid #b8dce5;
+      border: 1px solid var(--petrol-border);
       border-radius: 6px;
       padding: 1px 5px;
-      letter-spacing: 0.02em;
     }
 
     .stepper-row {
@@ -413,15 +386,15 @@
       gap: 6px;
     }
 
-    .step-btn {
-      width: 42px;
+    .op-btn, .step-btn {
+      width: 40px;
       height: 44px;
       flex-shrink: 0;
       border: 1.5px solid var(--slate-300);
       background: var(--white);
       color: var(--slate-800);
       border-radius: 10px;
-      font-size: 20px;
+      font-size: 19px;
       font-weight: 800;
       cursor: pointer;
       display: flex;
@@ -430,10 +403,17 @@
       user-select: none;
     }
 
-    .step-btn:active {
+    .op-btn {
       background: var(--petrol-light);
+      border-color: var(--petrol-border);
+      color: var(--petrol-deep);
+      font-size: 18px;
+    }
+
+    .op-btn:active, .step-btn:active {
+      background: var(--petrol);
       border-color: var(--petrol);
-      color: var(--petrol);
+      color: var(--white);
     }
 
     .input-wrap {
@@ -446,21 +426,20 @@
     .smart-input {
       width: 100%;
       height: 44px;
-      padding: 0 34px 0 11px;
+      padding: 0 32px 0 11px;
       border: 1.5px solid var(--slate-300);
       border-radius: 10px;
-      font-size: 15px;
-      font-weight: 800;
+      font-size: 14.5px;
+      font-weight: 700;
       color: var(--slate-900);
       background: var(--white);
       font-family: inherit;
-      text-align: right;
     }
 
     .smart-input:focus {
       outline: none;
       border-color: var(--petrol);
-      box-shadow: 0 0 0 3px rgba(15, 76, 92, 0.12);
+      box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.14);
     }
 
     .smart-input.pct-input {
@@ -471,56 +450,43 @@
     .unit-suffix {
       position: absolute;
       right: 10px;
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 800;
       color: var(--slate-500);
       pointer-events: none;
     }
 
-    /* Live Smart-Rechner Preview */
-    .calc-bar {
+    /* Live Persistent Formula Result Badge */
+    .live-res-row {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 8px;
-      background: #e0f2fe;
-      border: 1px solid #7dd3fc;
-      color: #0369a1;
-      border-radius: 8px;
-      padding: 5px 9px;
-      font-size: 12px;
-      font-weight: 800;
-    }
-
-    .calc-bar.history {
-      background: var(--slate-100);
-      border-color: var(--slate-200);
-      color: var(--slate-600);
-      font-weight: 600;
-      font-size: 11px;
-    }
-
-    .apply-eq-btn {
-      border: none;
-      background: var(--petrol);
-      color: var(--white);
-      border-radius: 6px;
-      padding: 3px 10px;
-      font-size: 13px;
-      font-weight: 900;
-      cursor: pointer;
-    }
-
-    .apply-eq-btn:active { background: var(--petrol-dark); }
-
-    .num-meta {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 11.5px;
-      color: var(--slate-500);
       gap: 6px;
       flex-wrap: wrap;
+    }
+
+    .res-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 9px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 800;
+      background: var(--slate-100);
+      color: var(--slate-800);
+      border: 1px solid var(--slate-200);
+    }
+
+    .res-pill.is-formula {
+      background: #e0f2fe;
+      color: #0369a1;
+      border-color: #7dd3fc;
+    }
+
+    .num-hint {
+      font-size: 11px;
+      color: var(--slate-500);
     }
 
     /* Quick Chips */
@@ -542,16 +508,16 @@
     }
 
     .chip-btn.active {
-      background: var(--petrol);
-      border-color: var(--petrol);
+      background: var(--navy);
+      border-color: var(--navy);
       color: var(--white);
     }
 
-    /* Badges & Status Bars */
+    /* Badges & Banners */
     .ampel-dot {
       display: inline-flex;
       align-items: center;
-      padding: 2px 8px;
+      padding: 3px 8px;
       border-radius: 999px;
       font-size: 11px;
       font-weight: 800;
@@ -561,7 +527,7 @@
     .badge-green { background: var(--green-bg); color: var(--green-dark); border: 1px solid var(--green-border); }
     .badge-amber { background: var(--amber-bg); color: var(--amber-dark); border: 1px solid var(--amber-border); }
     .badge-red { background: var(--red-bg); color: var(--red-dark); border: 1px solid var(--red-border); }
-    .badge-teal { background: var(--petrol-light); color: var(--petrol-dark); border: 1px solid #b8dce5; }
+    .badge-teal { background: var(--petrol-light); color: var(--petrol-deep); border: 1px solid var(--petrol-border); }
     .badge-neutral { background: var(--slate-100); color: var(--slate-600); border: 1px solid var(--slate-200); }
 
     .status-bar {
@@ -573,17 +539,17 @@
       border-radius: 10px;
       font-size: 12.5px;
       font-weight: 700;
-      margin-top: 10px;
+      margin-top: 8px;
     }
 
-    .calc-tip {
+    .info-banner {
       background: var(--petrol-light);
-      border: 1px solid #b8dce5;
-      color: var(--petrol-dark);
+      border: 1px solid var(--petrol-border);
+      color: var(--petrol-deep);
       border-radius: 10px;
-      padding: 8px 11px;
-      font-size: 12px;
-      font-weight: 600;
+      padding: 10px 12px;
+      font-size: 12.5px;
+      line-height: 1.45;
       margin-bottom: 12px;
     }
 
@@ -606,7 +572,7 @@
     }
 
     .preview-title {
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 800;
       color: var(--slate-700);
       text-transform: uppercase;
@@ -619,7 +585,7 @@
       gap: 8px;
     }
 
-    @media (min-width: 600px) {
+    @media (min-width: 620px) {
       .kpi-grid.cols-4 { grid-template-columns: repeat(4, 1fr); }
     }
 
@@ -631,14 +597,14 @@
     }
 
     .kpi-label {
-      font-size: 10.5px;
-      font-weight: 700;
+      font-size: 10px;
+      font-weight: 800;
       color: var(--slate-500);
       text-transform: uppercase;
     }
 
     .kpi-val {
-      font-size: 15.5px;
+      font-size: 15px;
       font-weight: 900;
       color: var(--slate-900);
       margin-top: 2px;
@@ -651,9 +617,7 @@
     }
 
     /* Progress & Ja/Nein Questions */
-    .progress-wrap {
-      margin: 14px 0 10px 0;
-    }
+    .progress-wrap { margin: 14px 0 10px 0; }
 
     .progress-top {
       display: flex;
@@ -673,7 +637,7 @@
 
     .progress-fill {
       height: 100%;
-      background: linear-gradient(90deg, var(--petrol), var(--teal));
+      background: linear-gradient(90deg, var(--navy), var(--petrol));
       border-radius: 999px;
       transition: width 0.25s ease;
     }
@@ -698,7 +662,7 @@
       display: inline-block;
       font-size: 10.5px;
       font-weight: 800;
-      color: var(--petrol);
+      color: var(--petrol-deep);
       background: var(--petrol-light);
       padding: 1px 6px;
       border-radius: 5px;
@@ -723,17 +687,8 @@
       transition: all 0.14s ease;
     }
 
-    .yn-btn.yes-active {
-      background: var(--green);
-      border-color: var(--green);
-      color: var(--white);
-    }
-
-    .yn-btn.no-active {
-      background: var(--red);
-      border-color: var(--red);
-      color: var(--white);
-    }
+    .yn-btn.yes-active { background: var(--green); border-color: var(--green); color: var(--white); }
+    .yn-btn.no-active { background: var(--red); border-color: var(--red); color: var(--white); }
 
     /* Sticky Bottom Bar */
     .sticky-bottom {
@@ -750,7 +705,7 @@
     }
 
     .sticky-inner {
-      max-width: 960px;
+      max-width: 980px;
       margin: 0 auto;
       display: flex;
       justify-content: space-between;
@@ -760,42 +715,40 @@
 
     .live-metrics {
       display: flex;
-      gap: 14px;
+      gap: 12px;
       align-items: center;
+      flex-wrap: wrap;
     }
 
-    .live-block {
-      display: flex;
-      flex-direction: column;
-    }
-
-    .live-lbl {
-      font-size: 10px;
-      font-weight: 800;
-      text-transform: uppercase;
-      color: var(--slate-500);
-    }
-
-    .live-val {
-      font-size: 14.5px;
-      font-weight: 900;
-      color: var(--slate-900);
-    }
+    .live-block { display: flex; flex-direction: column; }
+    .live-lbl { font-size: 9.5px; font-weight: 800; text-transform: uppercase; color: var(--slate-500); }
+    .live-val { font-size: 13.5px; font-weight: 900; color: var(--slate-900); }
 
     .btn-primary {
-      background: var(--petrol);
+      background: var(--navy);
       color: var(--white);
       border: none;
       border-radius: 11px;
-      padding: 12px 16px;
-      font-size: 14px;
+      padding: 12px 15px;
+      font-size: 13.5px;
       font-weight: 800;
       cursor: pointer;
       white-space: nowrap;
-      box-shadow: 0 3px 10px rgba(15, 76, 92, 0.24);
+      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.22);
     }
 
     .btn-primary:active { background: var(--petrol-dark); }
+
+    .btn-teal {
+      background: var(--petrol);
+      color: var(--white);
+      border: none;
+      border-radius: 9px;
+      padding: 8px 12px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+    }
 
     .btn-secondary {
       background: var(--white);
@@ -822,29 +775,13 @@
     }
 
     .deal-top { background: linear-gradient(135deg, #065f46, #0d9488); }
-    .deal-solid { background: linear-gradient(135deg, #0f4c5c, #0284c7); }
+    .deal-solid { background: linear-gradient(135deg, #0f172a, #0f766e); }
     .deal-negotiate { background: linear-gradient(135deg, #b45309, #d97706); }
     .deal-bad { background: linear-gradient(135deg, #991b1b, #dc2626); }
 
     .deal-kicker { font-size: 11px; font-weight: 700; opacity: 0.88; text-transform: uppercase; letter-spacing: 0.04em; }
-    .deal-title { font-size: 22px; font-weight: 900; margin: 3px 0; letter-spacing: -0.02em; }
+    .deal-title { font-size: 21px; font-weight: 900; margin: 3px 0; letter-spacing: -0.02em; }
     .deal-sub { font-size: 12px; opacity: 0.9; }
-
-    .deal-score-circle {
-      width: 74px;
-      height: 74px;
-      flex-shrink: 0;
-      border-radius: 50%;
-      background: rgba(255, 255, 255, 0.16);
-      border: 2.5px solid rgba(255, 255, 255, 0.55);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .deal-score-num { font-size: 24px; font-weight: 900; line-height: 1; }
-    .deal-score-lbl { font-size: 10px; font-weight: 700; opacity: 0.9; }
 
     .red-flag-box {
       background: var(--red-bg);
@@ -869,16 +806,17 @@
     .bwa-table {
       width: 100%;
       border-collapse: collapse;
-      font-size: 12.5px;
+      font-size: 12px;
     }
 
     .bwa-table th {
       text-align: left;
       padding: 8px 6px;
       border-bottom: 2px solid var(--slate-200);
-      font-size: 11px;
+      font-size: 10.5px;
       text-transform: uppercase;
       color: var(--slate-500);
+      white-space: nowrap;
     }
 
     .bwa-table td {
@@ -923,7 +861,7 @@
       .gauge-row { flex-direction: row; align-items: center; }
     }
 
-    .gauge-svg { width: 124px; height: 124px; flex-shrink: 0; }
+    .gauge-svg { width: 112px; height: 112px; flex-shrink: 0; }
     .bars-col { flex: 1; width: 100%; display: flex; flex-direction: column; gap: 9px; }
 
     .bar-row-top {
@@ -973,17 +911,17 @@
 
     .compare-actions {
       display: grid;
-      grid-template-columns: 1fr 1fr auto;
+      grid-template-columns: 1fr 1fr 1fr auto;
       gap: 6px;
     }
 
     .btn-open {
       background: var(--petrol-light);
-      color: var(--petrol-dark);
+      color: var(--petrol-deep);
       border: none;
       border-radius: 8px;
-      padding: 8px 10px;
-      font-size: 12px;
+      padding: 8px 8px;
+      font-size: 11.5px;
       font-weight: 800;
       cursor: pointer;
     }
@@ -993,8 +931,8 @@
       color: var(--red-dark);
       border: none;
       border-radius: 8px;
-      padding: 8px 10px;
-      font-size: 12px;
+      padding: 8px 9px;
+      font-size: 11.5px;
       font-weight: 800;
       cursor: pointer;
     }
@@ -1018,10 +956,7 @@
       box-shadow: 0 4px 14px rgba(15, 23, 42, 0.25);
     }
 
-    .toast.show {
-      opacity: 1;
-      transform: translateX(-50%) translateY(0);
-    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
     @media print {
       .app-header, .sticky-bottom, .no-print { display: none !important; }
@@ -1042,7 +977,7 @@
           <div class="brand-kicker">Raum St. Ingbert · IDZ/apoBank 2024</div>
           <h1 class="brand-title">Praxis-Quick-Check &amp; BWA-Evaluator</h1>
         </div>
-        <span class="offline-pill">100 % Offline · ± Rechner</span>
+        <span class="offline-pill">100 % Offline · ± Formeln</span>
       </div>
       <nav class="tabs">
         <button id="tab1" type="button" class="tab-btn active" onclick="switchTab(1)">1. Check &amp; BWA</button>
@@ -1057,10 +992,10 @@
     <!-- ==================== TAB 1: CHECK & BWA ==================== -->
     <div id="view1">
 
-      <!-- SEKTION A: Basis & Einstiegsform -->
+      <!-- SEKTION A: Basis, Einstiegsform & Anteil -->
       <section class="card">
         <div class="card-header">
-          <h2 class="card-title"><span class="title-accent"></span>A. Basis &amp; Einstiegsform</h2>
+          <h2 class="card-title"><span class="title-accent"></span>A. Basis, Einstiegsform &amp; Übernahmeanteil</h2>
         </div>
 
         <div class="grid-2">
@@ -1100,10 +1035,9 @@
           </button>
         </div>
 
-        <!-- Übernahmeanteil (%) - reines Prozentfeld -->
         <div class="num-box">
           <div class="num-top">
-            <span class="num-label">Übernahme- / Beteiligungsanteil (%)</span>
+            <span class="num-label">Dein Übernahme- / Beteiligungsanteil (%)</span>
             <div class="chips-row">
               <button type="button" class="chip-btn" data-share="25" onclick="setShare(25)">25 %</button>
               <button type="button" class="chip-btn" data-share="33" onclick="setShare(33)">33 %</button>
@@ -1119,315 +1053,216 @@
             </div>
             <button type="button" class="step-btn" onclick="stepPct('numShare', 5, 1, 100)">+</button>
           </div>
-          <div id="shareBadge" class="status-bar badge-green" style="margin-top:2px;">
-            <span>Mehrheit / Alleinentscheidung gesichert (100 %)</span><span>✓</span>
-          </div>
+          <div id="shareBadge" class="status-bar badge-green" style="margin-top:2px;"></div>
         </div>
       </section>
 
-      <!-- SEKTION B: Investition, Modernität & Umsatz -->
+      <!-- SEKTION B: BWA / Gewinnermittlung (IMMER 100 % Gesamtpraxis) -->
       <section class="card">
         <div class="card-header">
-          <h2 class="card-title"><span class="title-accent"></span>B. Investition, Modernität &amp; Umsatz</h2>
+          <h2 id="bwaSectionTitle" class="card-title"><span class="title-accent"></span>B. BWA / Gewinnermittlung (100 % Gesamtpraxis, € p.a.)</h2>
+          <button id="btnPlanPreset" type="button" class="btn-teal hidden" onclick="fillPlanPreset()">Plan-Richtwerte St. Ingbert einfügen</button>
         </div>
 
-        <div class="calc-tip">
-          <strong>± Smart-Rechner aktiv:</strong> In allen festen Zahlenfeldern mit <span class="pm-badge">±</span> kannst du direkt mehrere Beträge mit <code>+</code> oder <code>-</code> eintippen (z. B. <code>180.000 + 35.000 - 15.000</code>).
+        <div class="info-banner">
+          <strong>100 % Gesamtpraxis &amp; persistente Summenformeln:</strong> Trage hier die Euro-Werte aus der BWA / Gewinnermittlung der <strong>Gesamtpraxis (100 %)</strong> ein – gerne auch mehrere BWA-Konten mit <code>+</code> und <code>-</code> summiert (z. B. <code>128000 + 32000</code>). <strong>Deine Summanden bleiben dauerhaft im Feld erhalten!</strong> Alle Quoten werden automatisch auf den Gesamtumsatz (100 %) berechnet; dein Anteil wird danach abgeleitet.
+        </div>
+
+        <div class="field-grid">
+          <!-- 1. Gesamtumsatz -->
+          <div class="num-box full-span">
+            <div class="num-top">
+              <span class="num-label">1. Gesamtumsatz der Praxis (100 % € p.a.) <span class="pm-badge">± Formel</span></span>
+              <span class="num-hint">KZV + Privat + Sonstige</span>
+            </div>
+            <div class="stepper-row">
+              <div class="input-wrap">
+                <input id="inRev" class="smart-input" type="text" inputmode="text" value="410000 + 270000" placeholder="z. B. 410000 + 270000" oninput="updateLive()" />
+                <span class="unit-suffix">€</span>
+              </div>
+              <button type="button" class="op-btn" title="Plus einfügen" onclick="insertOp('inRev', ' + ')">+</button>
+              <button type="button" class="op-btn" title="Minus einfügen" onclick="insertOp('inRev', ' - ')">−</button>
+            </div>
+            <div id="res_inRev" class="live-res-row"></div>
+          </div>
+
+          <!-- 2. Personalkosten -->
+          <div class="num-box">
+            <div class="num-top">
+              <span class="num-label">2. Personalkosten gesamt (€ p.a.) <span class="pm-badge">±</span></span>
+            </div>
+            <div class="stepper-row">
+              <div class="input-wrap">
+                <input id="inPers" class="smart-input" type="text" inputmode="text" value="128000 + 32000" placeholder="Löhne, AG-SV, Minijobs" oninput="updateLive()" />
+                <span class="unit-suffix">€</span>
+              </div>
+              <button type="button" class="op-btn" onclick="insertOp('inPers', ' + ')">+</button>
+              <button type="button" class="op-btn" onclick="insertOp('inPers', ' - ')">−</button>
+            </div>
+            <div id="res_inPers" class="live-res-row"></div>
+            <div class="num-hint">Ohne Inhabergehalt · Ziel St. Ingbert: ≤ 25 %</div>
+          </div>
+
+          <!-- 3. Fremdlaborkosten -->
+          <div class="num-box">
+            <div class="num-top">
+              <span class="num-label">3. Fremdlaborkosten (€ p.a.) <span class="pm-badge">±</span></span>
+            </div>
+            <div class="stepper-row">
+              <div class="input-wrap">
+                <input id="inLab" class="smart-input" type="text" inputmode="text" value="68000 + 14000" placeholder="Externe Labore" oninput="updateLive()" />
+                <span class="unit-suffix">€</span>
+              </div>
+              <button type="button" class="op-btn" onclick="insertOp('inLab', ' + ')">+</button>
+              <button type="button" class="op-btn" onclick="insertOp('inLab', ' - ')">−</button>
+            </div>
+            <div id="res_inLab" class="live-res-row"></div>
+          </div>
+
+          <!-- 4. Praxis- & Dentalmaterial -->
+          <div class="num-box">
+            <div class="num-top">
+              <span class="num-label">4. Praxis- &amp; Dentalmaterial (€ p.a.) <span class="pm-badge">±</span></span>
+            </div>
+            <div class="stepper-row">
+              <div class="input-wrap">
+                <input id="inMat" class="smart-input" type="text" inputmode="text" value="38000 + 9000" placeholder="Verbrauchsmaterial" oninput="updateLive()" />
+                <span class="unit-suffix">€</span>
+              </div>
+              <button type="button" class="op-btn" onclick="insertOp('inMat', ' + ')">+</button>
+              <button type="button" class="op-btn" onclick="insertOp('inMat', ' - ')">−</button>
+            </div>
+            <div id="res_inMat" class="live-res-row"></div>
+            <div id="combMatLabHint" class="num-hint"></div>
+          </div>
+
+          <!-- 5. Raumkosten -->
+          <div class="num-box">
+            <div class="num-top">
+              <span class="num-label">5. Raumkosten / Miete &amp; NK (€ p.a.) <span class="pm-badge">±</span></span>
+            </div>
+            <div class="stepper-row">
+              <div class="input-wrap">
+                <input id="inRoom" class="smart-input" type="text" inputmode="text" value="36000 + 12000" placeholder="Miete, NK, Strom, Reinigung" oninput="updateLive()" />
+                <span class="unit-suffix">€</span>
+              </div>
+              <button type="button" class="op-btn" onclick="insertOp('inRoom', ' + ')">+</button>
+              <button type="button" class="op-btn" onclick="insertOp('inRoom', ' - ')">−</button>
+            </div>
+            <div id="res_inRoom" class="live-res-row"></div>
+            <div class="num-hint">Richtwert: ≤ 8 % gut · 8–11 % ok</div>
+          </div>
+
+          <!-- 6. Sonstige Betriebskosten -->
+          <div class="num-box">
+            <div class="num-top">
+              <span class="num-label">6. Sonstige Betriebskosten (€ p.a.) <span class="pm-badge">±</span></span>
+            </div>
+            <div class="stepper-row">
+              <div class="input-wrap">
+                <input id="inOther" class="smart-input" type="text" inputmode="text" value="52000 + 16000" placeholder="IT, Vers., Wartung, StB, Leasing" oninput="updateLive()" />
+                <span class="unit-suffix">€</span>
+              </div>
+              <button type="button" class="op-btn" onclick="insertOp('inOther', ' + ')">+</button>
+              <button type="button" class="op-btn" onclick="insertOp('inOther', ' - ')">−</button>
+            </div>
+            <div id="res_inOther" class="live-res-row"></div>
+            <div class="num-hint">Richtwert: ≤ 12 % gut · 12–16 % ok</div>
+          </div>
+
+          <!-- 7. Abschreibungen / AfA -->
+          <div class="num-box">
+            <div class="num-top">
+              <span class="num-label">7. Abschreibungen / AfA (€ p.a., optional) <span class="pm-badge">±</span></span>
+            </div>
+            <div class="stepper-row">
+              <div class="input-wrap">
+                <input id="inAfa" class="smart-input" type="text" inputmode="text" value="18000" placeholder="z. B. 18000" oninput="updateLive()" />
+                <span class="unit-suffix">€</span>
+              </div>
+              <button type="button" class="op-btn" onclick="insertOp('inAfa', ' + ')">+</button>
+              <button type="button" class="op-btn" onclick="insertOp('inAfa', ' - ')">−</button>
+            </div>
+            <div id="res_inAfa" class="live-res-row"></div>
+            <div class="num-hint">Alte AfA entfällt nach Übernahme; für Kapitaldienst zählt EBITDA vor AfA.</div>
+          </div>
+        </div>
+
+        <!-- Automatische Live-BWA-Übersichtsbox -->
+        <div id="bwaLiveBox" class="preview-box"></div>
+      </section>
+
+      <!-- SEKTION C: Kaufpreis, Modernität, InvestMonitor 2024 & Finanzierung -->
+      <section class="card">
+        <div class="card-header">
+          <h2 class="card-title"><span class="title-accent"></span>C. Investition, Modernität &amp; Finanzierung (Dein Anteil)</h2>
         </div>
 
         <div class="field-grid" style="margin-bottom:12px;">
           <!-- Kaufpreis -->
-          <div class="num-box">
+          <div id="priceFieldBox" class="num-box">
             <div class="num-top">
-              <span class="num-label"><span id="lblPrice">Kaufpreis / Einstiegspreis</span> <span class="pm-badge">±</span></span>
+              <span class="num-label">Kaufpreis / Einstiegspreis (Dein Anteil) <span class="pm-badge">±</span></span>
             </div>
             <div class="stepper-row">
-              <button type="button" class="step-btn" onclick="stepSmart('inPrice', -10000, 0)">−</button>
               <div class="input-wrap">
-                <input id="inPrice" class="smart-input" type="text" inputmode="text" value="210000" placeholder="z. B. 180000+30000" oninput="onSmartInput(this)" onkeydown="onSmartKey(event, this)" onblur="commitSmart(this)" />
+                <input id="inPrice" class="smart-input" type="text" inputmode="text" value="185000 + 15000" placeholder="Substanz + Goodwill" oninput="updateLive()" />
                 <span class="unit-suffix">€</span>
               </div>
-              <button type="button" class="step-btn" onclick="stepSmart('inPrice', 10000, 0)">+</button>
+              <button type="button" class="op-btn" onclick="insertOp('inPrice', ' + ')">+</button>
+              <button type="button" class="op-btn" onclick="insertOp('inPrice', ' - ')">−</button>
             </div>
-            <div id="calc_inPrice" class="calc-bar hidden"></div>
-            <div class="num-meta"><span id="subPrice">Dein Anteil (Substanz + Goodwill)</span><strong id="fmt_inPrice">210.000 €</strong></div>
+            <div id="res_inPrice" class="live-res-row"></div>
           </div>
 
-          <!-- Modernisierungs- / Erstinvestitionsbedarf -->
-          <div class="num-box">
+          <!-- Modernisierung / Erstinvestition -->
+          <div id="modFieldBox" class="num-box">
             <div class="num-top">
               <span class="num-label"><span id="lblMod">Modernisierung / Erstinvest</span> <span class="pm-badge">±</span></span>
             </div>
             <div class="stepper-row">
-              <button type="button" class="step-btn" onclick="stepSmart('inMod', -5000, 0)">−</button>
               <div class="input-wrap">
-                <input id="inMod" class="smart-input" type="text" inputmode="text" value="65000" placeholder="z. B. 25000+20000+20000" oninput="onSmartInput(this)" onkeydown="onSmartKey(event, this)" onblur="commitSmart(this)" />
+                <input id="inMod" class="smart-input" type="text" inputmode="text" value="45000 + 25000" placeholder="Stühle, IOS, 3D-Druck, Umbau" oninput="updateLive()" />
                 <span class="unit-suffix">€</span>
               </div>
-              <button type="button" class="step-btn" onclick="stepSmart('inMod', 5000, 0)">+</button>
+              <button type="button" class="op-btn" onclick="insertOp('inMod', ' + ')">+</button>
+              <button type="button" class="op-btn" onclick="insertOp('inMod', ' - ')">−</button>
             </div>
-            <div id="calc_inMod" class="calc-bar hidden"></div>
-            <div class="num-meta"><span id="subMod">Stühle, IOS, 3D-Druck, Umbau</span><strong id="fmt_inMod">65.000 €</strong></div>
-          </div>
-
-          <!-- Anteiliger Jahresumsatz -->
-          <div class="num-box full-span">
-            <div class="num-top">
-              <span class="num-label"><span id="lblRev">Anteiliger Jahresumsatz (Dein Anteil)</span> <span class="pm-badge">±</span></span>
-              <span id="fmt_inRev" class="ampel-dot badge-teal">680.000 €</span>
-            </div>
-            <div class="stepper-row">
-              <button type="button" class="step-btn" onclick="stepSmart('inRev', -20000, 0)">−</button>
-              <div class="input-wrap">
-                <input id="inRev" class="smart-input" type="text" inputmode="text" value="680000" placeholder="z. B. 420000 + 260000" oninput="onSmartInput(this)" onkeydown="onSmartKey(event, this)" onblur="commitSmart(this)" />
-                <span class="unit-suffix">€</span>
-              </div>
-              <button type="button" class="step-btn" onclick="stepSmart('inRev', 20000, 0)">+</button>
-            </div>
-            <div id="calc_inRev" class="calc-bar hidden"></div>
-            <div class="num-meta"><span id="subRev">Basis für BWA-Quoten &amp; Kaufpreis-Relation</span><span></span></div>
+            <div id="res_inMod" class="live-res-row"></div>
           </div>
         </div>
 
         <label class="input-label">Modernitätsgrad der Praxis</label>
         <div class="toggle-grid-3">
           <button type="button" class="toggle-btn mod-modern" data-mod="Modern" onclick="setModernity('Modern')">
-            Modern<small>Fair: 40–60 % v. Umsatz</small>
+            Modern<small>Fair: ≤ 45 % v. Umsatz</small>
           </button>
           <button type="button" class="toggle-btn mod-solid active" data-mod="Solide" onclick="setModernity('Solide')">
-            Solide<small>Fair: 25–45 % v. Umsatz</small>
+            Solide<small>Fair: ≤ 35 % v. Umsatz</small>
           </button>
           <button type="button" class="toggle-btn mod-old" data-mod="Veraltet" onclick="setModernity('Veraltet')">
-            Veraltet<small>Fair: 10–25 % v. Umsatz</small>
+            Veraltet<small>Fair: ≤ 20 % v. Umsatz</small>
           </button>
         </div>
 
-        <div id="imLiveBox" class="preview-box"></div>
-      </section>
-
-      <!-- SEKTION C: BWA-Kernzahlen & Finanzierung -->
-      <section class="card">
-        <div class="card-header">
-          <h2 class="card-title"><span class="title-accent"></span>C. BWA-Kernzahlen &amp; Finanzierung</h2>
-          <div class="mode-switch">
-            <button id="modeBtnPct" type="button" class="mode-btn active" onclick="setBwaMode('pct')">Eingabe in %</button>
-            <button id="modeBtnEur" type="button" class="mode-btn" onclick="setBwaMode('eur')">Eingabe in € p.a. (±)</button>
-          </div>
-        </div>
-
-        <!-- BWA Modus: % -->
-        <div id="bwaPctWrap" class="field-grid">
-          <div class="num-box">
-            <div class="num-top">
-              <span class="num-label">1. Personal (Ziel: 20–25 %)</span>
-              <span id="ampPers" class="ampel-dot badge-green">Ideal</span>
-            </div>
-            <div class="stepper-row">
-              <button type="button" class="step-btn" onclick="stepPct('pctPers', -1, 0, 70)">−</button>
-              <div class="input-wrap">
-                <input id="pctPers" class="smart-input pct-input" type="number" inputmode="decimal" step="0.5" min="0" max="70" value="24" oninput="syncBwaFromPct()" />
-                <span class="unit-suffix">%</span>
-              </div>
-              <button type="button" class="step-btn" onclick="stepPct('pctPers', 1, 0, 70)">+</button>
-            </div>
-            <div class="chips-row">
-              <button type="button" class="chip-btn" onclick="setBwaPctVal('pctPers', 22)">22 %</button>
-              <button type="button" class="chip-btn" onclick="setBwaPctVal('pctPers', 25)">25 %</button>
-              <button type="button" class="chip-btn" onclick="setBwaPctVal('pctPers', 30)">30 %</button>
-              <button type="button" class="chip-btn" onclick="setBwaPctVal('pctPers', 35)">35 %</button>
-            </div>
-          </div>
-
-          <div class="num-box">
-            <div class="num-top">
-              <span class="num-label">2. Fremdlabor (Richtwert: 10–18 %)</span>
-              <span id="ampLab" class="ampel-dot badge-green">Gut</span>
-            </div>
-            <div class="stepper-row">
-              <button type="button" class="step-btn" onclick="stepPct('pctLab', -1, 0, 50)">−</button>
-              <div class="input-wrap">
-                <input id="pctLab" class="smart-input pct-input" type="number" inputmode="decimal" step="0.5" min="0" max="50" value="14" oninput="syncBwaFromPct()" />
-                <span class="unit-suffix">%</span>
-              </div>
-              <button type="button" class="step-btn" onclick="stepPct('pctLab', 1, 0, 50)">+</button>
-            </div>
-            <div class="chips-row">
-              <button type="button" class="chip-btn" onclick="setBwaPctVal('pctLab', 12)">12 %</button>
-              <button type="button" class="chip-btn" onclick="setBwaPctVal('pctLab', 15)">15 %</button>
-              <button type="button" class="chip-btn" onclick="setBwaPctVal('pctLab', 18)">18 %</button>
-            </div>
-          </div>
-
-          <div class="num-box">
-            <div class="num-top">
-              <span class="num-label">3. Material / Praxisbedarf (5–9 %)</span>
-              <span id="ampMat" class="ampel-dot badge-green">Gut</span>
-            </div>
-            <div class="stepper-row">
-              <button type="button" class="step-btn" onclick="stepPct('pctMat', -1, 0, 35)">−</button>
-              <div class="input-wrap">
-                <input id="pctMat" class="smart-input pct-input" type="number" inputmode="decimal" step="0.5" min="0" max="35" value="7" oninput="syncBwaFromPct()" />
-                <span class="unit-suffix">%</span>
-              </div>
-              <button type="button" class="step-btn" onclick="stepPct('pctMat', 1, 0, 35)">+</button>
-            </div>
-            <div class="chips-row">
-              <button type="button" class="chip-btn" onclick="setBwaPctVal('pctMat', 6)">6 %</button>
-              <button type="button" class="chip-btn" onclick="setBwaPctVal('pctMat', 8)">8 %</button>
-              <button type="button" class="chip-btn" onclick="setBwaPctVal('pctMat', 10)">10 %</button>
-            </div>
-          </div>
-
-          <div class="num-box">
-            <div class="num-top">
-              <span class="num-label">4. Raumkosten / Miete &amp; NK (5–9 %)</span>
-              <span id="ampRoom" class="ampel-dot badge-green">Gut</span>
-            </div>
-            <div class="stepper-row">
-              <button type="button" class="step-btn" onclick="stepPct('pctRoom', -1, 0, 35)">−</button>
-              <div class="input-wrap">
-                <input id="pctRoom" class="smart-input pct-input" type="number" inputmode="decimal" step="0.5" min="0" max="35" value="6" oninput="syncBwaFromPct()" />
-                <span class="unit-suffix">%</span>
-              </div>
-              <button type="button" class="step-btn" onclick="stepPct('pctRoom', 1, 0, 35)">+</button>
-            </div>
-            <div class="chips-row">
-              <button type="button" class="chip-btn" onclick="setBwaPctVal('pctRoom', 5)">5 %</button>
-              <button type="button" class="chip-btn" onclick="setBwaPctVal('pctRoom', 7)">7 %</button>
-              <button type="button" class="chip-btn" onclick="setBwaPctVal('pctRoom', 10)">10 %</button>
-            </div>
-          </div>
-
-          <div class="num-box full-span">
-            <div class="num-top">
-              <span class="num-label">5. Sonstige Betriebskosten (8–14 %)</span>
-              <span id="ampOther" class="ampel-dot badge-green">Gut</span>
-            </div>
-            <div class="stepper-row">
-              <button type="button" class="step-btn" onclick="stepPct('pctOther', -1, 0, 45)">−</button>
-              <div class="input-wrap">
-                <input id="pctOther" class="smart-input pct-input" type="number" inputmode="decimal" step="0.5" min="0" max="45" value="11" oninput="syncBwaFromPct()" />
-                <span class="unit-suffix">%</span>
-              </div>
-              <button type="button" class="step-btn" onclick="stepPct('pctOther', 1, 0, 45)">+</button>
-            </div>
-            <div class="chips-row">
-              <button type="button" class="chip-btn" onclick="setBwaPctVal('pctOther', 9)">9 %</button>
-              <button type="button" class="chip-btn" onclick="setBwaPctVal('pctOther', 11)">11 %</button>
-              <button type="button" class="chip-btn" onclick="setBwaPctVal('pctOther', 14)">14 %</button>
-              <button type="button" class="chip-btn" onclick="setBwaPctVal('pctOther', 17)">17 %</button>
-            </div>
-          </div>
-        </div>
-
-        <!-- BWA Modus: € p.a. (mit ± Smart-Rechner) -->
-        <div id="bwaEurWrap" class="field-grid hidden">
-          <div class="num-box">
-            <div class="num-top">
-              <span class="num-label">1. Personal (€ p.a.) <span class="pm-badge">±</span></span>
-              <span id="ampPersEur" class="ampel-dot badge-green">24,0 %</span>
-            </div>
-            <div class="stepper-row">
-              <button type="button" class="step-btn" onclick="stepSmart('eurPers', -5000, 0)">−</button>
-              <div class="input-wrap">
-                <input id="eurPers" class="smart-input" type="text" inputmode="text" value="163200" placeholder="z. B. 82000+81200" oninput="onSmartInput(this)" onkeydown="onSmartKey(event, this)" onblur="commitSmart(this)" />
-                <span class="unit-suffix">€</span>
-              </div>
-              <button type="button" class="step-btn" onclick="stepSmart('eurPers', 5000, 0)">+</button>
-            </div>
-            <div id="calc_eurPers" class="calc-bar hidden"></div>
-            <div class="num-meta"><span>Ziel: 20–25 %</span><strong id="fmt_eurPers">163.200 €</strong></div>
-          </div>
-
-          <div class="num-box">
-            <div class="num-top">
-              <span class="num-label">2. Fremdlabor (€ p.a.) <span class="pm-badge">±</span></span>
-              <span id="ampLabEur" class="ampel-dot badge-green">14,0 %</span>
-            </div>
-            <div class="stepper-row">
-              <button type="button" class="step-btn" onclick="stepSmart('eurLab', -5000, 0)">−</button>
-              <div class="input-wrap">
-                <input id="eurLab" class="smart-input" type="text" inputmode="text" value="95200" placeholder="z. B. 60000+35200" oninput="onSmartInput(this)" onkeydown="onSmartKey(event, this)" onblur="commitSmart(this)" />
-                <span class="unit-suffix">€</span>
-              </div>
-              <button type="button" class="step-btn" onclick="stepSmart('eurLab', 5000, 0)">+</button>
-            </div>
-            <div id="calc_eurLab" class="calc-bar hidden"></div>
-            <div class="num-meta"><span>Richtwert: 10–18 %</span><strong id="fmt_eurLab">95.200 €</strong></div>
-          </div>
-
-          <div class="num-box">
-            <div class="num-top">
-              <span class="num-label">3. Material (€ p.a.) <span class="pm-badge">±</span></span>
-              <span id="ampMatEur" class="ampel-dot badge-green">7,0 %</span>
-            </div>
-            <div class="stepper-row">
-              <button type="button" class="step-btn" onclick="stepSmart('eurMat', -2000, 0)">−</button>
-              <div class="input-wrap">
-                <input id="eurMat" class="smart-input" type="text" inputmode="text" value="47600" placeholder="z. B. 30000+17600" oninput="onSmartInput(this)" onkeydown="onSmartKey(event, this)" onblur="commitSmart(this)" />
-                <span class="unit-suffix">€</span>
-              </div>
-              <button type="button" class="step-btn" onclick="stepSmart('eurMat', 2000, 0)">+</button>
-            </div>
-            <div id="calc_eurMat" class="calc-bar hidden"></div>
-            <div class="num-meta"><span>Richtwert: 5–9 %</span><strong id="fmt_eurMat">47.600 €</strong></div>
-          </div>
-
-          <div class="num-box">
-            <div class="num-top">
-              <span class="num-label">4. Raumkosten (€ p.a.) <span class="pm-badge">±</span></span>
-              <span id="ampRoomEur" class="ampel-dot badge-green">6,0 %</span>
-            </div>
-            <div class="stepper-row">
-              <button type="button" class="step-btn" onclick="stepSmart('eurRoom', -2000, 0)">−</button>
-              <div class="input-wrap">
-                <input id="eurRoom" class="smart-input" type="text" inputmode="text" value="40800" placeholder="z. B. 34000+6800" oninput="onSmartInput(this)" onkeydown="onSmartKey(event, this)" onblur="commitSmart(this)" />
-                <span class="unit-suffix">€</span>
-              </div>
-              <button type="button" class="step-btn" onclick="stepSmart('eurRoom', 2000, 0)">+</button>
-            </div>
-            <div id="calc_eurRoom" class="calc-bar hidden"></div>
-            <div class="num-meta"><span>Richtwert: 5–9 %</span><strong id="fmt_eurRoom">40.800 €</strong></div>
-          </div>
-
-          <div class="num-box full-span">
-            <div class="num-top">
-              <span class="num-label">5. Sonstige Betriebskosten (€ p.a.) <span class="pm-badge">±</span></span>
-              <span id="ampOtherEur" class="ampel-dot badge-green">11,0 %</span>
-            </div>
-            <div class="stepper-row">
-              <button type="button" class="step-btn" onclick="stepSmart('eurOther', -2000, 0)">−</button>
-              <div class="input-wrap">
-                <input id="eurOther" class="smart-input" type="text" inputmode="text" value="74800" placeholder="z. B. 25000+30000+19800" oninput="onSmartInput(this)" onkeydown="onSmartKey(event, this)" onblur="commitSmart(this)" />
-                <span class="unit-suffix">€</span>
-              </div>
-              <button type="button" class="step-btn" onclick="stepSmart('eurOther', 2000, 0)">+</button>
-            </div>
-            <div id="calc_eurOther" class="calc-bar hidden"></div>
-            <div class="num-meta"><span>Richtwert: 8–14 %</span><strong id="fmt_eurOther">74.800 €</strong></div>
-          </div>
-        </div>
-
-        <!-- BWA Live Summary -->
-        <div id="bwaLiveBox" class="preview-box"></div>
+        <div id="imLiveBox" class="preview-box" style="margin-bottom:14px;"></div>
 
         <!-- Finanzierung -->
-        <h3 style="font-size:13.5px;font-weight:800;color:var(--slate-900);margin:14px 0 8px 0;">Finanzierung &amp; Kapitaldienst</h3>
+        <h3 style="font-size:13.5px;font-weight:800;color:var(--slate-900);margin:0 0 8px 0;">Finanzierung &amp; Kapitaldienst</h3>
         <div class="field-grid-3">
           <div class="num-box">
             <div class="num-top">
               <span class="num-label">Eigenkapital <span class="pm-badge">±</span></span>
             </div>
             <div class="stepper-row">
-              <button type="button" class="step-btn" onclick="stepSmart('inEquity', -5000, 0)">−</button>
               <div class="input-wrap">
-                <input id="inEquity" class="smart-input" type="text" inputmode="text" value="25000" placeholder="z. B. 15000+10000" oninput="onSmartInput(this)" onkeydown="onSmartKey(event, this)" onblur="commitSmart(this)" />
+                <input id="inEquity" class="smart-input" type="text" inputmode="text" value="25000" placeholder="z. B. 15000 + 10000" oninput="updateLive()" />
                 <span class="unit-suffix">€</span>
               </div>
-              <button type="button" class="step-btn" onclick="stepSmart('inEquity', 5000, 0)">+</button>
+              <button type="button" class="op-btn" onclick="insertOp('inEquity', ' + ')">+</button>
+              <button type="button" class="op-btn" onclick="insertOp('inEquity', ' - ')">−</button>
             </div>
-            <div id="calc_inEquity" class="calc-bar hidden"></div>
-            <div class="num-meta"><span>Reduziert Kredit</span><strong id="fmt_inEquity">25.000 €</strong></div>
+            <div id="res_inEquity" class="live-res-row"></div>
           </div>
 
           <div class="num-box">
@@ -1437,12 +1272,12 @@
             <div class="stepper-row">
               <button type="button" class="step-btn" onclick="stepPct('pctInterest', -0.2, 0, 15)">−</button>
               <div class="input-wrap">
-                <input id="pctInterest" class="smart-input pct-input" type="number" inputmode="decimal" step="0.1" min="0" max="15" value="4.2" oninput="updateLive()" />
+                <input id="pctInterest" class="smart-input pct-input" type="number" inputmode="decimal" step="0.1" min="0" max="15" value="4.5" oninput="updateLive()" />
                 <span class="unit-suffix">%</span>
               </div>
               <button type="button" class="step-btn" onclick="stepPct('pctInterest', 0.2, 0, 15)">+</button>
             </div>
-            <div class="num-meta"><span>Standard: 4,2 %</span><span></span></div>
+            <div class="num-hint">Standard: 4,5 % p.a.</div>
           </div>
 
           <div class="num-box">
@@ -1450,25 +1285,24 @@
               <span class="num-label">Laufzeit (Jahre) <span class="pm-badge">±</span></span>
             </div>
             <div class="stepper-row">
-              <button type="button" class="step-btn" onclick="stepSmart('inYears', -1, 1, 25)">−</button>
+              <button type="button" class="step-btn" onclick="stepSmallInt('inYears', -1, 1, 25)">−</button>
               <div class="input-wrap">
-                <input id="inYears" class="smart-input" type="text" inputmode="text" value="10" placeholder="z. B. 10" oninput="onSmartInput(this)" onkeydown="onSmartKey(event, this)" onblur="commitSmart(this)" />
+                <input id="inYears" class="smart-input pct-input" type="text" inputmode="text" value="10" oninput="updateLive()" />
                 <span class="unit-suffix">J.</span>
               </div>
-              <button type="button" class="step-btn" onclick="stepSmart('inYears', 1, 1, 25)">+</button>
+              <button type="button" class="step-btn" onclick="stepSmallInt('inYears', 1, 1, 25)">+</button>
             </div>
-            <div id="calc_inYears" class="calc-bar hidden"></div>
-            <div class="num-meta"><span>Standard: 10 J.</span><span></span></div>
+            <div id="res_inYears" class="live-res-row"></div>
           </div>
         </div>
 
         <div id="finLiveBox" class="preview-box"></div>
       </section>
 
-      <!-- SEKTION D: Raumkonzept & 4 Keystones -->
+      <!-- SEKTION D: Konzept-Fit St. Ingbert (4 Keystones, 16 Ja/Nein-Fragen) -->
       <div class="progress-wrap">
         <div class="progress-top">
-          <span>D. Raumkonzept &amp; 4 Keystones (Schnell-Check Ja/Nein)</span>
+          <span>D. Konzept-Fit St. Ingbert (4 Keystones · 16 Ja/Nein-Fragen)</span>
           <span id="progressText">0 / 16 beantwortet</span>
         </div>
         <div class="progress-track">
@@ -1486,15 +1320,14 @@
               <span class="num-label">Behandlungszimmer <span class="pm-badge">±</span></span>
             </div>
             <div class="stepper-row">
-              <button type="button" class="step-btn" onclick="stepSmart('inTreat', -1, 0, 15)">−</button>
+              <button type="button" class="step-btn" onclick="stepSmallInt('inTreat', -1, 0, 15)">−</button>
               <div class="input-wrap">
-                <input id="inTreat" class="smart-input" type="text" inputmode="text" value="3" placeholder="z. B. 2+1" oninput="onSmartInput(this)" onkeydown="onSmartKey(event, this)" onblur="commitSmart(this)" />
+                <input id="inTreat" class="smart-input pct-input" type="text" inputmode="text" value="3" oninput="updateLive()" />
                 <span class="unit-suffix">Zi.</span>
               </div>
-              <button type="button" class="step-btn" onclick="stepSmart('inTreat', 1, 0, 15)">+</button>
+              <button type="button" class="step-btn" onclick="stepSmallInt('inTreat', 1, 0, 15)">+</button>
             </div>
-            <div id="calc_inTreat" class="calc-bar hidden"></div>
-            <div class="num-meta"><span>Ziel: 2–3 Behandlungszimmer</span><span></span></div>
+            <div id="res_inTreat" class="live-res-row"></div>
           </div>
 
           <div class="num-box">
@@ -1502,15 +1335,14 @@
               <span class="num-label">PZR-Zimmer <span class="pm-badge">±</span></span>
             </div>
             <div class="stepper-row">
-              <button type="button" class="step-btn" onclick="stepSmart('inPzr', -1, 0, 10)">−</button>
+              <button type="button" class="step-btn" onclick="stepSmallInt('inPzr', -1, 0, 10)">−</button>
               <div class="input-wrap">
-                <input id="inPzr" class="smart-input" type="text" inputmode="text" value="2" placeholder="z. B. 1+1" oninput="onSmartInput(this)" onkeydown="onSmartKey(event, this)" onblur="commitSmart(this)" />
+                <input id="inPzr" class="smart-input pct-input" type="text" inputmode="text" value="2" oninput="updateLive()" />
                 <span class="unit-suffix">Zi.</span>
               </div>
-              <button type="button" class="step-btn" onclick="stepSmart('inPzr', 1, 0, 10)">+</button>
+              <button type="button" class="step-btn" onclick="stepSmallInt('inPzr', 1, 0, 10)">+</button>
             </div>
-            <div id="calc_inPzr" class="calc-bar hidden"></div>
-            <div class="num-meta"><span>Ziel: 2 PZR-Zimmer</span><span></span></div>
+            <div id="res_inPzr" class="live-res-row"></div>
           </div>
         </div>
         <div id="roomBadge" class="status-bar badge-green" style="margin-top:0;margin-bottom:8px;"></div>
@@ -1523,38 +1355,43 @@
     <!-- ==================== TAB 2: AUSWERTUNG ==================== -->
     <div id="view2" class="hidden">
 
-      <!-- Hauptblock A: Rein wirtschaftliches Deal-Urteil -->
-      <div id="dealBanner" class="deal-banner deal-top">
-        <div>
-          <div id="resMeta" class="deal-kicker">Einzelpraxis-Übernahme · 100 %</div>
-          <div id="resDealTitle" class="deal-title">STARKER DEAL</div>
-          <div class="deal-sub">Rein wirtschaftliches Urteil (BWA, Kaufpreis, Modernität, InvestMonitor 2024 &amp; Finanzierung)</div>
-        </div>
-        <div class="deal-score-circle">
-          <div id="resDealScore" class="deal-score-num">84</div>
-          <div class="deal-score-lbl">/ 100 Pkt</div>
-        </div>
-      </div>
-
       <!-- Harte Red-Flag-Box -->
       <section id="resRedFlags" class="red-flag-box hidden">
         <h3 class="red-flag-title">⚠ Kritische Red Flags erkannt</h3>
         <ul id="resRedFlagList" class="insight-list"></ul>
       </section>
 
-      <!-- BWA Wasserfall-Tabelle -->
+      <!-- Hauptblock A: Rein wirtschaftliches Deal-Urteil -->
+      <div id="dealBanner" class="deal-banner deal-top">
+        <div>
+          <div id="resMeta" class="deal-kicker">Einzelpraxis-Übernahme · 100 %</div>
+          <div id="resDealTitle" class="deal-title">STARKER DEAL</div>
+          <div class="deal-sub">Rein wirtschaftliches Urteil (BWA 100 %, Kaufpreis, Modernität, InvestMonitor 2024 &amp; Finanzierung)</div>
+        </div>
+        <svg class="gauge-svg" style="width:82px;height:82px;" viewBox="0 0 120 120">
+          <circle cx="60" cy="60" r="50" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="11" />
+          <circle id="dealRing" cx="60" cy="60" r="50" fill="none" stroke="#ffffff" stroke-width="11"
+            stroke-linecap="round" stroke-dasharray="314.16" stroke-dashoffset="314.16"
+            transform="rotate(-90 60 60)" style="transition: stroke-dashoffset 0.45s ease;" />
+          <text id="resDealScore" x="60" y="64" text-anchor="middle" font-size="28" font-weight="900" fill="#ffffff">84</text>
+          <text x="60" y="80" text-anchor="middle" font-size="9" font-weight="700" fill="rgba(255,255,255,0.88)">/ 100 PKT</text>
+        </svg>
+      </div>
+
+      <!-- BWA Wasserfall-Tabelle (5 Spalten) -->
       <section class="card">
         <div class="card-header">
-          <h2 class="card-title"><span class="title-accent"></span>A. BWA-Wasserfall-Tabelle (Dein Anteil)</h2>
+          <h2 class="card-title"><span class="title-accent"></span>A. BWA-Wasserfall-Tabelle (100 % &amp; Dein Anteil)</h2>
         </div>
         <div class="table-wrap">
           <table class="bwa-table">
             <thead>
               <tr>
                 <th>Position</th>
-                <th class="num">Betrag (€)</th>
-                <th class="num">Anteil (%)</th>
+                <th class="num">Gesamt (100 %)</th>
+                <th class="num">Quote (%)</th>
                 <th>Ampel</th>
+                <th class="num" id="thShareCol">Dein Anteil</th>
               </tr>
             </thead>
             <tbody id="resBwaBody"></tbody>
@@ -1571,13 +1408,24 @@
         <div id="resFairBox" class="status-bar badge-teal" style="margin-top:0;"></div>
       </section>
 
-      <!-- Wirtschaftliche Stärken & Risiken -->
+      <!-- Finanzierungs- & Netto-Box -->
       <section class="card">
         <div class="card-header">
-          <h2 class="card-title"><span class="title-accent"></span>Wirtschaftliche Stärken &amp; Risiken</h2>
+          <h2 class="card-title"><span class="title-accent"></span>Finanzierung, DSCR &amp; geschätztes Netto</h2>
+        </div>
+        <div id="resFinGrid" class="kpi-grid cols-4"></div>
+        <p style="font-size:11px;color:var(--slate-500);margin:8px 0 0 0;">
+          Hinweis: Geschätztes Netto pro Monat basiert auf einer pauschalen Richtwert-Schätzung (~58 % nach ESt &amp; Versorgungswerk) und ersetzt keine individuelle Steuerberatung.
+        </p>
+      </section>
+
+      <!-- 5 Teilfaktoren / Stärken & Risiken -->
+      <section class="card">
+        <div class="card-header">
+          <h2 class="card-title"><span class="title-accent"></span>Begründung des Wirtschafts-Urteils</h2>
         </div>
         <div style="margin-bottom:10px;">
-          <div class="input-label" style="color:var(--green-dark);">Stärken</div>
+          <div class="input-label" style="color:var(--green-dark);">Wirtschaftliche Stärken</div>
           <ul id="resPros" class="insight-list"></ul>
         </div>
         <div>
@@ -1586,12 +1434,12 @@
         </div>
       </section>
 
-      <!-- Hauptblock B: Konzept-Fit & Strategie -->
+      <!-- Hauptblock B: Konzept-Fit St. Ingbert -->
       <section class="card">
         <div class="card-header">
-          <h2 class="card-title"><span class="title-accent"></span>B. Konzept-Fit &amp; Strategie (Raum St. Ingbert)</h2>
+          <h2 class="card-title"><span class="title-accent"></span>B. Konzept-Fit St. Ingbert (%)</h2>
         </div>
-        <div class="gauge-row" style="margin-bottom:14px;">
+        <div class="gauge-row" style="margin-bottom:12px;">
           <svg class="gauge-svg" viewBox="0 0 120 120">
             <circle cx="60" cy="60" r="50" fill="none" stroke="#e2e8f0" stroke-width="11" />
             <circle id="gaugeArc" cx="60" cy="60" r="50" fill="none" stroke="#10b981" stroke-width="11"
@@ -1602,6 +1450,7 @@
           </svg>
           <div id="resBars" class="bars-col"></div>
         </div>
+        <div id="resRoomSummary" class="status-bar badge-green" style="margin-bottom:12px;"></div>
         <div class="input-label">Handlungsempfehlungen für „Nein“-Antworten</div>
         <ul id="resTips" class="insight-list"></ul>
         <div id="resNoteBox" class="hidden" style="margin-top:12px;padding:10px;background:var(--bg);border-radius:9px;border:1px solid var(--slate-200);font-size:12.5px;">
@@ -1622,7 +1471,7 @@
         <div class="card-header" style="margin-bottom:8px;">
           <div>
             <h2 class="card-title"><span class="title-accent"></span>Gespeicherte Praxen</h2>
-            <div style="font-size:12px;color:var(--slate-500);margin-top:2px;">Lokal im Browser gespeichert (100 % offline &amp; privat).</div>
+            <div style="font-size:12px;color:var(--slate-500);margin-top:2px;">Lokal gespeichert inkl. aller Summenformeln (100 % offline &amp; privat).</div>
           </div>
           <button type="button" class="btn-primary" style="padding:9px 14px;font-size:13px;" onclick="startNewPractice()">+ Neuer Check</button>
         </div>
@@ -1642,10 +1491,10 @@
             <thead>
               <tr>
                 <th>Praxis</th>
-                <th>Deal-Score</th>
+                <th>Deal</th>
                 <th class="num">Anteil</th>
                 <th class="num">Invest</th>
-                <th class="num">Marge</th>
+                <th class="num">Pers.-Q.</th>
                 <th class="num">Netto/Mt.</th>
                 <th class="num">Konzept</th>
               </tr>
@@ -1665,12 +1514,16 @@
     <div class="sticky-inner">
       <div class="live-metrics">
         <div class="live-block">
-          <span class="live-lbl">Wirtschafts-Deal</span>
-          <span id="liveDealVal" class="live-val" style="color:var(--green-dark);">Starker Deal · 84 Pkt.</span>
+          <span class="live-lbl">Wirtschafts-Score</span>
+          <span id="liveDealVal" class="live-val">– / 100</span>
+        </div>
+        <div class="live-block">
+          <span class="live-lbl">Personalquote</span>
+          <span id="livePersVal" class="live-val">– %</span>
         </div>
         <div class="live-block">
           <span class="live-lbl">Konzept-Fit</span>
-          <span id="liveFitVal" class="live-val" style="color:var(--petrol);">– %</span>
+          <span id="liveFitVal" class="live-val" style="color:var(--petrol-dark);">– %</span>
         </div>
       </div>
       <button type="button" class="btn-primary" onclick="evaluateAndSave()">Auswerten &amp; Speichern</button>
@@ -1693,79 +1546,58 @@
       {
         id: 'K1', title: '1. Schlank & Raumkonzept', short: '1. Schlank',
         questions: [
-          { id: 'K1_1', text: '3+2-Raumstruktur vorhanden oder perspektivisch erweiterbar (2. Behandler / Schichtsystem)?', tip: 'Raumreserven oder spätere Schichtsystem-Fähigkeit im Grundriss absichern.' },
-          { id: 'K1_2', text: 'Platz für kleines Praxislabor (Modelle, Politur) & 3D-Druck-Workflow vorhanden?', tip: 'Separaten Nebenraum für 3D-Drucker (Wash & Cure) und kleine Laborarbeiten einplanen.' },
-          { id: 'K1_3', text: 'Personalstruktur passt zu 20–25 % Zielquote inkl. kleiner Ausfallsicherheit?', tip: 'Überbesetzung oder Krankheitsrisiko frühzeitig über Springer/Minijob oder externe Abrechnung abfedern.' },
-          { id: 'K1_4', text: 'Faire Miete & langfristig gesicherter Mietvertrag (inkl. Option)?', tip: 'Mietvertrag auf Laufzeit (mind. 10 Jahre + Option) und ortsübliche Konditionen prüfen.' }
+          { id: 'K1_1', text: '3+2 Raumzuschnitt vorhanden oder perspektivisch erweiterbar (2. Behandler / Schichtsystem)?', tip: 'Raumreserven oder spätere Schichtsystem-Fähigkeit im Grundriss absichern.' },
+          { id: 'K1_2', text: 'Platz für 3D-Druck / Mini-Labor vorhanden (ohne teures Keramik-Eigenlabor)?', tip: 'Separaten Nebenraum für 3D-Drucker (Wash & Cure) und kleine Laborarbeiten einplanen.' },
+          { id: 'K1_3', text: 'Personal-Ausfallsicherheit realisierbar (Springer / Teilzeit / externe Abrechnung)?', tip: 'Krankheits- und Urlaubsrisiko bei 2-Zimmer-Taktung frühzeitig über flexible Reserve abfedern.' },
+          { id: 'K1_4', text: 'Schlanke Kostenstruktur & fairer, langfristiger Mietvertrag möglich?', tip: 'Mietvertrag auf Laufzeit (mind. 10 Jahre + Option) und ortsübliche Konditionen prüfen.' }
         ]
       },
       {
         id: 'K2', title: '2. Digital', short: '2. Digital',
         questions: [
-          { id: 'K2_1', text: 'Intraoralscanner (IOS) vorhanden oder problemlos integrierbar?', tip: 'IOS-Investition (ca. 15–25 T€) direkt im Modernisierungsbudget einkalkulieren.' },
-          { id: 'K2_2', text: 'Digitale Anamnese & Aufklärung (Athena / Thieme / eConsent) einführbar?', tip: 'WLAN-Abdeckung und Tablets am Empfang für papierlose Anamnese einplanen.' },
-          { id: 'K2_3', text: 'Doctolib & hybrides Telefonkonzept (persönliche Slots + KI-Entlastung) umsetzbar?', tip: 'Online-Buchung für PZR/01/Erstvorstellung (ohne Füllung) plus persönliche Telefonzeitfenster für Stammpatienten einrichten.' },
-          { id: 'K2_4', text: 'Moderne IT-Infrastruktur & digitales Röntgen vorhanden?', tip: 'IT-, Server- und Röntgen-Modernisierung klar als Kaufpreis-Abzug bzw. Investition kalkulieren.' }
+          { id: 'K2_1', text: 'Intraoralscanner (IOS) / digitale Abformung problemlos integrierbar?', tip: 'IOS-Investition (ca. 15–25 T€) direkt im Modernisierungsbudget einkalkulieren.' },
+          { id: 'K2_2', text: 'Digitale Anamnese & Aufklärung (Athena / Thieme / eConsent) umsetzbar?', tip: 'WLAN-Abdeckung und Tablets am Empfang für papierlose Anamnese einplanen.' },
+          { id: 'K2_3', text: 'Online-Terminbuchung (Doctolib ohne Füllungen) passend für Standort & Team?', tip: 'Online-Buchung gezielt für PZR, 01 und Erstvorstellung freigeben (keine Füllungen).' },
+          { id: 'K2_4', text: 'Hybride Telefonentlastung (KI + persönliches Zeitfenster für Stammpatienten) umsetzbar?', tip: 'Klare persönliche Telefon-Slots für ältere Stammpatienten definieren.' }
         ]
       },
       {
         id: 'K3', title: '3. Prozessorientiert', short: '3. Prozesse',
         questions: [
           { id: 'K3_1', text: 'Konsequentes 2-Zimmer-Behandeln räumlich gut machbar?', tip: 'Kurze Laufwege zwischen den beiden Behandlungszimmern und Steri sicherstellen.' },
-          { id: 'K3_2', text: 'Getrennte Anmeldung vorhanden (Termine werden ausschließlich dort vergeben)?', tip: 'Empfangsbereich so gestalten, dass Terminvergabe diskret und strikt außerhalb des Behandlungszimmers erfolgt.' },
-          { id: 'K3_3', text: 'Vorlagenbasierte Dokumentation & Abrechnung (BEMA/GOZ/BEB) umsetzbar?', tip: 'Team auf standardisierte Doku-Vorlagen schulen oder externen Abrechnungspartner (z. B. DentalOrg) einbinden.' },
-          { id: 'K3_4', text: 'Team offen für strukturierte Taktung (Vormittags komplex, Nachmittags kurz + Puffer)?', tip: 'Veränderungsbereitschaft des Teams bei Übernahme frühzeitig in Einzelgesprächen abklären.' }
+          { id: 'K3_2', text: 'Anmeldung & Terminvergabe räumlich sauber getrennt (keine Termine im Zimmer)?', tip: 'Empfangsbereich so gestalten, dass Terminvergabe diskret und strikt außerhalb des Zimmers erfolgt.' },
+          { id: 'K3_3', text: 'Strukturierte BEMA/GOZ/BEB-Doku & Abrechnung (intern oder extern DentalOrg) etablierbar?', tip: 'Standardisierte Dokumentationsvorlagen einführen und ggf. DentalOrg ab Tag 1 einbinden.' },
+          { id: 'K3_4', text: 'Hochwertige externe Laboranbindung (z. B. Uniq Dental / Florian Ost) nutzbar?', tip: 'Digitale STL-Schnittstelle vom IOS direkt an die Partnerlabore etablieren.' }
         ]
       },
       {
         id: 'K4', title: '4. Ertragsstark', short: '4. Ertragsstark',
         questions: [
-          { id: 'K4_1', text: 'Starke GKV-Basis mit Zuzahlungspotenzial am Standort St. Ingbert?', tip: 'Scheinzahl, Altersstruktur und bisherigen Privat-/Zuzahlungsanteil genau analysieren.' },
-          { id: 'K4_2', text: 'PZR- & Recall-System ab Tag 1 auf 1–2 Zimmern skalierbar?', tip: 'ZMP/ZFA mit PZR-Schein und automatisiertes Recall-System von Beginn an fest einplanen.' },
-          { id: 'K4_3', text: 'Prothetik & Ästhetik (Vollkeramik mit Qualitätslabor) am Standort platzierbar?', tip: 'Systematische, wertorientierte Aufklärung etablieren und Partnerlabore (z. B. Uniq / regional) anbinden.' },
-          { id: 'K4_4', text: 'Endo- & Implantologie-Potenzial (inkl. Oralchirurgie-Kooperation / Zuweiser)?', tip: 'Verlässlichen Oralchirurgen für Startphase und klare Rücküberweisungsgarantie für Endo-Zuweiser aufbauen.' }
+          { id: 'K4_1', text: 'Starke GKV-Basis mit Zuzahlungspotenzial (Prothetik / Ästhetik / Vollkeramik)?', tip: 'Scheinzahl, Altersstruktur und bisherigen Zuzahlungsanteil genau analysieren.' },
+          { id: 'K4_2', text: 'PZR + Recall-System ab Tag 1 auf eigenem Zimmer ausbaubar?', tip: 'ZMP/ZFA mit PZR-Schein und automatisiertes Recall-System von Beginn an fest einplanen.' },
+          { id: 'K4_3', text: 'Endo-Zuweiser-Potenzial (mit strikter Rücküberweisungsgarantie) im Umfeld?', tip: 'Aktive, transparente Kommunikation mit umliegenden Kollegen aufbauen.' },
+          { id: 'K4_4', text: 'Oralchirurgie-Kooperation bzw. später eigene Implantologie umsetzbar?', tip: 'Verlässlichen Oralchirurgen für die Startphase einbinden und Prothetik selbst halten.' }
         ]
       }
     ];
 
-    const SMART_FIELDS = {
-      inPrice:  { unit: '€',   min: 0, max: 10000000, isInt: true },
-      inMod:    { unit: '€',   min: 0, max: 10000000, isInt: true },
-      inRev:    { unit: '€',   min: 0, max: 10000000, isInt: true },
-      inEquity: { unit: '€',   min: 0, max: 10000000, isInt: true },
-      inYears:  { unit: 'J.',  min: 1, max: 25,       isInt: true },
-      inTreat:  { unit: 'Zi.', min: 0, max: 15,       isInt: true },
-      inPzr:    { unit: 'Zi.', min: 0, max: 10,       isInt: true },
-      eurPers:  { unit: '€',   min: 0, max: 10000000, isInt: true },
-      eurLab:   { unit: '€',   min: 0, max: 10000000, isInt: true },
-      eurMat:   { unit: '€',   min: 0, max: 10000000, isInt: true },
-      eurRoom:  { unit: '€',   min: 0, max: 10000000, isInt: true },
-      eurOther: { unit: '€',   min: 0, max: 10000000, isInt: true }
-    };
-
-    const STORAGE_KEY = 'praxisQuickCheck_stIngbert_v5';
+    const STORAGE_KEY = 'praxisQuickCheck_stIngbert_v6';
 
     let currentId = null;
     let currentForm = 'Einzelpraxis-Übernahme';
     let currentMod = 'Solide';
-    let bwaMode = 'pct'; // 'pct' | 'eur'
     let answers = {};
     let savedList = [];
-    let calcHistory = {};
 
     // =========================================================================
-    // 2. SMART-RECHNER (+/-) OHNE EVAL()
+    // 2. PERSISTENTER SMART-RECHNER (+/-) OHNE EVAL()
     // =========================================================================
-    function evaluateSumExpression(str) {
-      if (str === null || str === undefined) {
-        return { value: 0, hasExpr: false, cleanExpr: '' };
-      }
-      let s = String(str).trim().replace(/[−–—]/g, '-').replace(/€/g, '');
-      if (!s) return { value: 0, hasExpr: false, cleanExpr: '' };
+    function parseFormula(str) {
+      if (str === null || str === undefined) return { value: 0, hasExpr: false };
+      const s = String(str).trim().replace(/[−–—]/g, '-').replace(/€/g, '');
+      if (!s) return { value: 0, hasExpr: false };
 
-      // Erkennt + oder - zwischen Zahlen (z. B. 180000+45000 oder 250.000 - 15.000)
       const hasExpr = /\d\s*[+-]/.test(s);
-
       let total = 0;
       let sign = 1;
       let token = '';
@@ -1774,14 +1606,14 @@
         let t = token.trim().replace(/\s+/g, '');
         token = '';
         if (!t) return;
-        // Deutsche Tausenderpunkte entfernen (z. B. 250.000 oder 1.250.000,50)
+        // Deutsche Tausenderpunkte erkennen: z. B. 180.000 oder 1.250.000,50
         if (/^\d{1,3}(\.\d{3})+(,\d+)?$/.test(t)) {
           t = t.replace(/\./g, '').replace(',', '.');
         } else {
           t = t.replace(',', '.');
         }
-        const num = parseFloat(t);
-        if (!isNaN(num)) total += sign * num;
+        const n = parseFloat(t);
+        if (!isNaN(n)) total += sign * n;
       };
 
       for (let i = 0; i < s.length; i++) {
@@ -1795,88 +1627,47 @@
       }
       flush();
 
-      const cleanExpr = s.replace(/\s*[+-]\s*$/, '').replace(/\s+/g, ' ');
-      return { value: Math.round(total * 100) / 100, hasExpr, cleanExpr };
+      return { value: Math.round(total * 100) / 100, hasExpr };
     }
 
-    function getSmartVal(id) {
+    function getFormulaVal(id, min = 0, max = 50000000) {
       const el = document.getElementById(id);
-      const cfg = SMART_FIELDS[id] || { min: 0, max: 10000000, isInt: true };
-      const res = evaluateSumExpression(el ? el.value : '0');
-      let v = res.value;
-      if (cfg.isInt) v = Math.round(v);
-      return Math.max(cfg.min, Math.min(cfg.max, v));
+      const parsed = parseFormula(el ? el.value : '0');
+      return {
+        raw: el ? el.value : '',
+        val: Math.max(min, Math.min(max, parsed.value)),
+        hasExpr: parsed.hasExpr
+      };
     }
 
-    function onSmartInput(el) {
-      delete calcHistory[el.id];
-      if (el.id.startsWith('eur')) syncPctFromEur();
-      else if (el.id === 'inRev' && bwaMode === 'pct') syncEurFromPct();
-      updateLive();
-    }
-
-    function onSmartKey(e, el) {
-      if (e.key === 'Enter') {
-        e.preventDefault();
-        commitSmart(el);
-        el.blur();
-      }
-    }
-
-    function commitSmart(el) {
-      const cfg = SMART_FIELDS[el.id] || { min: 0, max: 10000000, isInt: true };
-      const res = evaluateSumExpression(el.value);
-      let v = res.value;
-      if (cfg.isInt) v = Math.round(v);
-      v = Math.max(cfg.min, Math.min(cfg.max, v));
-      if (res.hasExpr) {
-        calcHistory[el.id] = res.cleanExpr;
-        el.value = String(v);
-        if (el.id.startsWith('eur')) syncPctFromEur();
-        else if (el.id === 'inRev' && bwaMode === 'pct') syncEurFromPct();
-        updateLive();
-      }
-    }
-
-    function applyCalcBtn(id) {
-      const el = document.getElementById(id);
-      if (el) commitSmart(el);
-    }
-
-    function stepSmart(id, delta, min = 0, max = 10000000) {
+    // Fügt " + " oder " - " an der aktuellen Cursor-Position ein (ohne die Formel zu löschen!)
+    function insertOp(id, op) {
       const el = document.getElementById(id);
       if (!el) return;
-      // Zuerst ggf. laufende Rechnung übernehmen
-      const current = getSmartVal(id);
-      delete calcHistory[id];
-      const next = Math.max(min, Math.min(max, current + delta));
-      el.value = String(next);
-      if (id.startsWith('eur')) syncPctFromEur();
-      else if (id === 'inRev' && bwaMode === 'pct') syncEurFromPct();
+      const start = el.selectionStart ?? el.value.length;
+      const end = el.selectionEnd ?? el.value.length;
+      const before = el.value.slice(0, start);
+      const after = el.value.slice(end);
+      el.value = before + op + after;
+      const pos = start + op.length;
+      el.focus();
+      try { el.setSelectionRange(pos, pos); } catch (e) {}
       updateLive();
     }
 
-    function updateSmartPreviews() {
-      Object.keys(SMART_FIELDS).forEach(id => {
-        const el = document.getElementById(id);
-        const box = document.getElementById('calc_' + id);
-        if (!el || !box) return;
-        const cfg = SMART_FIELDS[id];
-        const res = evaluateSumExpression(el.value);
-        const clamped = Math.max(cfg.min, Math.min(cfg.max, cfg.isInt ? Math.round(res.value) : res.value));
-        const fmtVal = cfg.unit === '€' ? fmtEur(clamped) : `${clamped} ${cfg.unit}`;
-
-        if (res.hasExpr) {
-          box.className = 'calc-bar';
-          box.innerHTML = `<span>= ${fmtVal}</span><button type="button" class="apply-eq-btn" onmousedown="event.preventDefault(); applyCalcBtn('${id}')">=</button>`;
-        } else if (calcHistory[id]) {
-          box.className = 'calc-bar history';
-          box.innerHTML = `<span>Berechnet aus: ${calcHistory[id]}</span>`;
-        } else {
-          box.className = 'calc-bar hidden';
-          box.innerHTML = '';
-        }
-      });
+    // Stepper nur für kleine Ganzzahlen (Zimmer, Laufzeit)
+    function stepSmallInt(id, delta, min, max) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      const p = parseFormula(el.value);
+      if (p.hasExpr) {
+        // Formel nicht zerstören: + 1 oder - 1 anhängen
+        el.value = el.value.trim() + (delta > 0 ? ` + ${delta}` : ` - ${Math.abs(delta)}`);
+      } else {
+        const next = Math.max(min, Math.min(max, Math.round(p.value) + delta));
+        el.value = String(next);
+      }
+      updateLive();
     }
 
     // =========================================================================
@@ -1898,8 +1689,7 @@
       let v = parseFloat(String(el.value).replace(',', '.'));
       if (isNaN(v)) v = 0;
       el.value = Math.max(min, Math.min(max, +(v + delta).toFixed(2)));
-      if (id.startsWith('pct') && id !== 'pctInterest') syncBwaFromPct();
-      else updateLive();
+      updateLive();
     }
 
     function setShare(val) {
@@ -1907,67 +1697,37 @@
       updateLive();
     }
 
-    function setBwaPctVal(id, val) {
-      document.getElementById(id).value = val;
-      syncBwaFromPct();
-    }
-
-    function setBwaMode(mode) {
-      bwaMode = mode;
-      document.getElementById('modeBtnPct').classList.toggle('active', mode === 'pct');
-      document.getElementById('modeBtnEur').classList.toggle('active', mode === 'eur');
-      document.getElementById('bwaPctWrap').classList.toggle('hidden', mode !== 'pct');
-      document.getElementById('bwaEurWrap').classList.toggle('hidden', mode !== 'eur');
-      if (mode === 'eur') syncEurFromPct();
-      else syncPctFromEur();
-      updateLive();
-    }
-
-    function syncEurFromPct() {
-      const rev = getSmartVal('inRev');
-      const map = [['pctPers', 'eurPers'], ['pctLab', 'eurLab'], ['pctMat', 'eurMat'], ['pctRoom', 'eurRoom'], ['pctOther', 'eurOther']];
-      map.forEach(([pId, eId]) => {
-        const p = parseFloat(document.getElementById(pId).value) || 0;
-        document.getElementById(eId).value = String(Math.round(rev * (p / 100)));
-        delete calcHistory[eId];
-      });
-    }
-
-    function syncPctFromEur() {
-      const rev = getSmartVal('inRev');
-      const map = [['pctPers', 'eurPers'], ['pctLab', 'eurLab'], ['pctMat', 'eurMat'], ['pctRoom', 'eurRoom'], ['pctOther', 'eurOther']];
-      map.forEach(([pId, eId]) => {
-        const e = getSmartVal(eId);
-        const p = rev > 0 ? +((e / rev) * 100).toFixed(1) : 0;
-        document.getElementById(pId).value = p;
-      });
-    }
-
-    function syncBwaFromPct() {
-      syncEurFromPct();
-      updateLive();
-    }
-
     function setForm(form, defaultShare) {
       currentForm = form;
       document.querySelectorAll('[data-form]').forEach(b => b.classList.toggle('active', b.dataset.form === form));
       if (defaultShare !== undefined) document.getElementById('numShare').value = defaultShare;
+
       const isNew = INVEST_BENCHMARKS[form].isNew;
-      document.getElementById('lblPrice').textContent = isNew ? 'Kaufpreis (bei Neugründung 0 €)' : 'Kaufpreis / Einstiegspreis';
-      document.getElementById('subPrice').textContent = isNew ? 'Hinweis: Bei Neugründung i. d. R. 0 €' : 'Dein Anteil (Substanz + Goodwill)';
-      document.getElementById('lblMod').textContent = isNew ? 'Erstinvestitionsbedarf' : 'Modernisierungsbedarf';
-      document.getElementById('subMod').textContent = isNew ? 'Ausbau, Stühle, IOS, 3D-Druck, IT' : 'Stühle, IOS, 3D-Druck, Umbau';
-      document.getElementById('lblRev').textContent = isNew ? 'Erwarteter Ziel-Jahresumsatz (Dein Anteil)' : 'Anteiliger Jahresumsatz (Dein Anteil)';
-      if (isNew) {
-        document.getElementById('inPrice').value = '0';
-        delete calcHistory['inPrice'];
-      }
+      document.getElementById('bwaSectionTitle').innerHTML = isNew
+        ? '<span class="title-accent"></span>B. Plan-BWA / Zieljahr (100 % Gesamtpraxis, € p.a.)'
+        : '<span class="title-accent"></span>B. BWA / Gewinnermittlung (100 % Gesamtpraxis, € p.a.)';
+      document.getElementById('btnPlanPreset').classList.toggle('hidden', !isNew);
+      document.getElementById('priceFieldBox').classList.toggle('hidden', isNew);
+      document.getElementById('modFieldBox').classList.toggle('full-span', isNew);
+      document.getElementById('lblMod').textContent = isNew ? 'Erstinvestitionsbedarf (Dein Anteil)' : 'Modernisierungsbedarf (Dein Anteil)';
       updateLive();
     }
 
     function setModernity(mod) {
       currentMod = mod;
       document.querySelectorAll('[data-mod]').forEach(b => b.classList.toggle('active', b.dataset.mod === mod));
+      updateLive();
+    }
+
+    function fillPlanPreset() {
+      document.getElementById('inRev').value = '420000 + 280000';
+      document.getElementById('inPers').value = '135000 + 33000';
+      document.getElementById('inLab').value = '75000 + 15000';
+      document.getElementById('inMat').value = '38000 + 11000';
+      document.getElementById('inRoom').value = '36000 + 12000';
+      document.getElementById('inOther').value = '56000 + 18000';
+      document.getElementById('inAfa').value = '0';
+      showToast('Plan-Richtwerte St. Ingbert eingefügt');
       updateLive();
     }
 
@@ -2005,7 +1765,7 @@
     }
 
     // =========================================================================
-    // 5. DATEN AUSLESEN & BETRIEBSWIRTSCHAFTLICHE ANALYSE
+    // 5. DATEN AUSLESEN & BETRIEBSWIRTSCHAFTLICHE ANALYSE (100 % -> ANTEIL)
     // =========================================================================
     function readForm() {
       const flt = (id, fb = 0) => {
@@ -2015,22 +1775,6 @@
       let name = document.getElementById('inputName').value.trim();
       if (!name) name = `Praxis #${savedList.length + 1}`;
 
-      const rev = getSmartVal('inRev');
-      let pPers, pLab, pMat, pRoom, pOther;
-      if (bwaMode === 'eur') {
-        pPers  = rev > 0 ? (getSmartVal('eurPers')  / rev) * 100 : 0;
-        pLab   = rev > 0 ? (getSmartVal('eurLab')   / rev) * 100 : 0;
-        pMat   = rev > 0 ? (getSmartVal('eurMat')   / rev) * 100 : 0;
-        pRoom  = rev > 0 ? (getSmartVal('eurRoom')  / rev) * 100 : 0;
-        pOther = rev > 0 ? (getSmartVal('eurOther') / rev) * 100 : 0;
-      } else {
-        pPers  = flt('pctPers', 24);
-        pLab   = flt('pctLab', 14);
-        pMat   = flt('pctMat', 7);
-        pRoom  = flt('pctRoom', 6);
-        pOther = flt('pctOther', 11);
-      }
-
       return {
         id: currentId || ('p_' + Date.now()),
         name,
@@ -2039,20 +1783,21 @@
         form: currentForm,
         share: Math.max(1, Math.min(100, Math.round(flt('numShare', 100)))),
         modernity: currentMod,
-        price: getSmartVal('inPrice'),
-        modCost: getSmartVal('inMod'),
-        rev,
-        bwaMode,
-        pPers: +pPers.toFixed(2),
-        pLab: +pLab.toFixed(2),
-        pMat: +pMat.toFixed(2),
-        pRoom: +pRoom.toFixed(2),
-        pOther: +pOther.toFixed(2),
-        equity: getSmartVal('inEquity'),
-        interest: flt('pctInterest', 4.2),
-        years: getSmartVal('inYears'),
-        treatRooms: getSmartVal('inTreat'),
-        pzrRooms: getSmartVal('inPzr'),
+        // Persistente Formel-Strings!
+        fPrice: document.getElementById('inPrice').value,
+        fMod: document.getElementById('inMod').value,
+        fRev: document.getElementById('inRev').value,
+        fPers: document.getElementById('inPers').value,
+        fLab: document.getElementById('inLab').value,
+        fMat: document.getElementById('inMat').value,
+        fRoom: document.getElementById('inRoom').value,
+        fOther: document.getElementById('inOther').value,
+        fAfa: document.getElementById('inAfa').value,
+        fEquity: document.getElementById('inEquity').value,
+        interest: flt('pctInterest', 4.5),
+        fYears: document.getElementById('inYears').value,
+        fTreat: document.getElementById('inTreat').value,
+        fPzr: document.getElementById('inPzr').value,
         answers: { ...answers }
       };
     }
@@ -2069,154 +1814,166 @@
     function analyzePractice(d) {
       const bm = INVEST_BENCHMARKS[d.form] || INVEST_BENCHMARKS['Einzelpraxis-Übernahme'];
       const isNew = bm.isNew;
+      const shareFactor = (d.share || 100) / 100;
 
-      // BWA in Euro
-      const cPers  = d.rev * (d.pPers / 100);
-      const cLab   = d.rev * (d.pLab / 100);
-      const cMat   = d.rev * (d.pMat / 100);
-      const cRoom  = d.rev * (d.pRoom / 100);
-      const cOther = d.rev * (d.pOther / 100);
-      const totalCostPct = d.pPers + d.pLab + d.pMat + d.pRoom + d.pOther;
-      const totalCosts = cPers + cLab + cMat + cRoom + cOther;
-      const ebitda = d.rev - totalCosts;
-      const marginPct = d.rev > 0 ? (ebitda / d.rev) * 100 : 0;
+      // Alle Werte aus persistenten Formeln parsen
+      const price = isNew ? 0 : Math.max(0, parseFormula(d.fPrice).value);
+      const modCost = Math.max(0, parseFormula(d.fMod).value);
+      const rev100 = Math.max(0, parseFormula(d.fRev).value);
+      const pers100 = Math.max(0, parseFormula(d.fPers).value);
+      const lab100 = Math.max(0, parseFormula(d.fLab).value);
+      const mat100 = Math.max(0, parseFormula(d.fMat).value);
+      const room100 = Math.max(0, parseFormula(d.fRoom).value);
+      const other100 = Math.max(0, parseFormula(d.fOther).value);
+      const afa100 = Math.max(0, parseFormula(d.fAfa).value);
+      const equity = Math.max(0, parseFormula(d.fEquity).value);
+      const years = Math.max(1, Math.min(25, Math.round(parseFormula(d.fYears).value || 10)));
+      const treatRooms = Math.max(0, Math.min(15, Math.round(parseFormula(d.fTreat).value || 0)));
+      const pzrRooms = Math.max(0, Math.min(10, Math.round(parseFormula(d.fPzr).value || 0)));
 
-      // Investition & Finanzierung
-      const totalInvest = d.price + d.modCost;
-      const loan = Math.max(0, totalInvest - d.equity);
-      const r = d.interest / 100;
+      // BWA-Quoten IMMER auf 100 % Gesamtumsatz!
+      const qPers = rev100 > 0 ? (pers100 / rev100) * 100 : 0;
+      const qLab = rev100 > 0 ? (lab100 / rev100) * 100 : 0;
+      const qMat = rev100 > 0 ? (mat100 / rev100) * 100 : 0;
+      const qMatLab = qLab + qMat;
+      const qRoom = rev100 > 0 ? (room100 / rev100) * 100 : 0;
+      const qOther = rev100 > 0 ? (other100 / rev100) * 100 : 0;
+      const qAfa = rev100 > 0 ? (afa100 / rev100) * 100 : 0;
+
+      const opCosts100 = pers100 + lab100 + mat100 + room100 + other100;
+      const opCostPct = rev100 > 0 ? (opCosts100 / rev100) * 100 : 0;
+      const ebitda100 = rev100 - opCosts100;
+      const marginPct = rev100 > 0 ? (ebitda100 / rev100) * 100 : 0;
+      const ebit100 = ebitda100 - afa100;
+      const ebitPct = rev100 > 0 ? (ebit100 / rev100) * 100 : 0;
+
+      // Automatische Ableitung auf deinen Anteil
+      const myRev = rev100 * shareFactor;
+      const myEbitda = ebitda100 * shareFactor;
+
+      // Investition & Finanzierung (dein Anteil)
+      const totalInvest = price + modCost;
+      const loan = Math.max(0, totalInvest - equity);
+      const r = (d.interest || 0) / 100;
       let annuity = 0;
       if (loan > 0) {
         if (r > 0) {
-          const pow = Math.pow(1 + r, d.years);
+          const pow = Math.pow(1 + r, years);
           annuity = loan * ((r * pow) / (pow - 1));
         } else {
-          annuity = loan / d.years;
+          annuity = loan / years;
         }
       }
       const monthlyRate = annuity / 12;
-      const dscr = annuity > 0 ? ebitda / annuity : 9.9;
-      const preTaxCash = ebitda - annuity;
+      const dscr = annuity > 0 ? myEbitda / annuity : 9.9;
+      const preTaxCashAnnual = myEbitda - annuity;
+      const preTaxCashMonthly = preTaxCashAnnual / 12;
+      // Pauschale Richtwert-Schätzung ca. 58 % nach ESt & Versorgungswerk
+      const netMonthly = preTaxCashMonthly > 0 ? preTaxCashMonthly * 0.58 : preTaxCashMonthly;
 
-      // Konservative Steuer-/Versorgungswerk-Schätzung (ca. 42 % auf steuerlichen Gewinn nach Zinsen & AfA)
-      const estInterestY1 = loan * r;
-      const estAfa = totalInvest / 8;
-      const taxableProfit = Math.max(0, ebitda - estInterestY1 - estAfa);
-      const estTax = taxableProfit * 0.42;
-      const netAnnual = ebitda - annuity - estTax;
-      const netMonthly = netAnnual / 12;
+      // Kaufpreis-Rechtfertigung nach Modernität & anteiligem Umsatz
+      const priceRevPct = myRev > 0 ? (price / myRev) * 100 : 0;
+      const thresholds = d.modernity === 'Modern'
+        ? { fair: 45, high: 60, low: 30 }
+        : d.modernity === 'Solide'
+          ? { fair: 35, high: 48, low: 22 }
+          : { fair: 20, high: 32, low: 10 };
+      const fairPriceLow = Math.round(myRev * (thresholds.low / 100));
+      const fairPriceHigh = Math.round(myRev * (thresholds.fair / 100));
+      const profitMultiple = myEbitda > 0 ? price / myEbitda : 99;
 
-      // Kaufpreis-Relationen nach Modernitätsgrad
-      const priceRevPct = d.rev > 0 ? (d.price / d.rev) * 100 : 0;
-      const fairRange = d.modernity === 'Modern' ? [40, 60] : d.modernity === 'Solide' ? [25, 45] : [10, 25];
-      const fairPriceLow = Math.round(d.rev * (fairRange[0] / 100));
-      const fairPriceHigh = Math.round(d.rev * (fairRange[1] / 100));
-
-      // Break-even bei Neugründung
-      const varPct = (d.pLab + d.pMat) / 100;
-      const fixedCosts = cPers + cRoom + cOther + annuity + 75000;
-      const breakEvenRev = (1 - varPct) > 0.1 ? fixedCosts / (1 - varPct) : 0;
-      const breakEvenPct = d.rev > 0 ? (breakEvenRev / d.rev) * 100 : 999;
-
-      // Rein wirtschaftliches Scoring (0 - 100 Punkte)
+      // Wirtschaftliches Scoring (0 - 100 Punkte)
       let score = 0;
       const pros = [];
       const cons = [];
       const redFlags = [];
 
-      // 1. Marge / Ertragskraft (max 25 Pkt)
-      if (marginPct >= 36) { score += 25; pros.push(`Sehr starke Gewinnmarge von ${fmtPct(marginPct)} (${fmtEur(ebitda)} EBITDA).`); }
-      else if (marginPct >= 30) { score += 20; pros.push(`Gesunde Gewinnmarge von ${fmtPct(marginPct)} (${fmtEur(ebitda)}).`); }
-      else if (marginPct >= 24) { score += 12; cons.push(`Gewinnmarge (${fmtPct(marginPct)}) nur durchschnittlich – Kostenstruktur straffen.`); }
-      else { score += 3; cons.push(`Kritische Gewinnmarge (${fmtPct(marginPct)}): Gesamtkostenquote von ${fmtPct(totalCostPct)} zu hoch.`); }
+      // 1. Operativer Überschuss / EBITDA-Marge (max 25 Pkt)
+      if (marginPct >= 35) { score += 25; pros.push(`Starke operative Marge von ${fmtPct(marginPct)} (EBITDA 100 %: ${fmtEur(ebitda100)}).`); }
+      else if (marginPct >= 28) { score += 19; pros.push(`Solide operative Marge von ${fmtPct(marginPct)} (EBITDA 100 %: ${fmtEur(ebitda100)}).`); }
+      else if (marginPct >= 22) { score += 11; cons.push(`Operative Marge (${fmtPct(marginPct)}) ausbaufähig – Kostenstruktur straffen.`); }
+      else { score += 2; cons.push(`Kritische operative Marge (${fmtPct(marginPct)}): Kostenquote von ${fmtPct(opCostPct)} zu hoch.`); }
 
-      // 2. BWA-Kostenstruktur (max 20 Pkt)
-      if (d.pPers <= 26) { score += 8; pros.push(`Personalquote (${fmtPct(d.pPers)}) im Zielkorridor des Praxiskonzepts (20–25 %).`); }
-      else if (d.pPers <= 32) { score += 4; cons.push(`Personalquote (${fmtPct(d.pPers)}) über Zielwert (20–25 %).`); }
-      else { cons.push(`Hohe Personalquote (${fmtPct(d.pPers)}) – dringend Personalstruktur prüfen.`); }
+      // 2. BWA-Kostenstruktur auf 100 % Gesamtumsatz (max 20 Pkt)
+      if (qPers <= 25) { score += 8; pros.push(`Personalquote (${fmtPct(qPers)} v. Gesamtumsatz) optimal im St.-Ingbert-Zielkorridor (≤ 25 %).`); }
+      else if (qPers <= 30) { score += 4; cons.push(`Personalquote (${fmtPct(qPers)} v. Gesamtumsatz) leicht über Zielwert (≤ 25 %).`); }
+      else {
+        cons.push(`Kritische Personalquote (${fmtPct(qPers)} v. Gesamtumsatz > 30 %) – Personalstruktur prüfen.`);
+        if (qPers > 35) redFlags.push(`Personalquote extrem hoch (${fmtPct(qPers)} vom Gesamtumsatz) – erhebliches Ertragsrisiko!`);
+      }
 
-      if (d.pLab <= 18) score += 3; else cons.push(`Fremdlaborquote (${fmtPct(d.pLab)}) über Richtwert (10–18 %).`);
-      if (d.pMat <= 9) score += 3; else cons.push(`Materialquote (${fmtPct(d.pMat)}) über Richtwert (5–9 %).`);
-      if (d.pRoom <= 9) score += 3; else cons.push(`Raumkostenquote (${fmtPct(d.pRoom)}) über Richtwert (5–9 %).`);
-      if (d.pOther <= 14) score += 3; else cons.push(`Sonstige Betriebskosten (${fmtPct(d.pOther)}) über Richtwert (8–14 %).`);
+      if (qMatLab <= 24) { score += 5; pros.push(`Material + Labor kombiniert sehr schlank (${fmtPct(qMatLab)} ≤ 24 %).`); }
+      else if (qMatLab <= 30) { score += 3; }
+      else { cons.push(`Material + Labor kombiniert hoch (${fmtPct(qMatLab)} > 30 %).`); }
 
-      // 3. InvestMonitor 2024 & Kaufpreis/Modernität (max 30 Pkt)
+      if (qRoom <= 8) score += 4;
+      else if (qRoom <= 11) score += 2;
+      else cons.push(`Raumkostenquote (${fmtPct(qRoom)}) über Richtwert (≤ 8–11 %).`);
+
+      if (qOther <= 12) score += 3;
+      else if (qOther <= 16) score += 1;
+      else cons.push(`Sonstige Betriebskosten (${fmtPct(qOther)}) hoch (> 16 %).`);
+
+      // 3. Kaufpreis, Modernität & InvestMonitor 2024 (max 30 Pkt)
       if (!isNew) {
-        if (priceRevPct <= fairRange[1]) {
-          score += 16;
-          pros.push(`Kaufpreis (${fmtPct(priceRevPct)} vom Umsatz) ist für den Zustand „${d.modernity}“ fair (Richtwert ${fairRange[0]}–${fairRange[1]} %).`);
-        } else if (priceRevPct <= fairRange[1] + 12) {
-          score += 9;
-          cons.push(`Kaufpreis (${fmtPct(priceRevPct)} vom Umsatz) leicht ambitioniert für Zustand „${d.modernity}“ (Fair: ${fmtEur(fairPriceLow)}–${fmtEur(fairPriceHigh)}).`);
+        if (priceRevPct <= thresholds.fair) {
+          score += 12;
+          pros.push(`Kaufpreis (${fmtPct(priceRevPct)} vom anteiligen Umsatz) für Zustand „${d.modernity}“ fair (≤ ${thresholds.fair} %).`);
+        } else if (priceRevPct <= thresholds.high) {
+          score += 6;
+          cons.push(`Kaufpreis (${fmtPct(priceRevPct)} vom Umsatz) für „${d.modernity}“ erhöht (Fair: ≤ ${thresholds.fair} %, ca. ${fmtEur(fairPriceLow)}–${fmtEur(fairPriceHigh)}).`);
         } else {
-          score += 2;
-          cons.push(`Kaufpreis (${fmtPct(priceRevPct)} vom Umsatz) zu hoch für Zustand „${d.modernity}“ – Verhandlungsziel: ${fmtEur(fairPriceLow)}–${fmtEur(fairPriceHigh)}.`);
+          cons.push(`Kaufpreis (${fmtPct(priceRevPct)} vom Umsatz) für „${d.modernity}“ überteuert (> ${thresholds.high} %) – Verhandlungsziel: ${fmtEur(fairPriceLow)}–${fmtEur(fairPriceHigh)}.`);
         }
 
-        if (totalInvest <= bm.median) {
-          score += 14;
-          pros.push(`Gesamtinvestition (${fmtEur(totalInvest)}) liegt unter/am InvestMonitor-2024-Median (${fmtEur(bm.median)}).`);
-        } else if (totalInvest <= bm.mean * 1.1) {
-          score += 8;
-        } else {
-          score += 2;
-          cons.push(`Gesamtinvestition (${fmtEur(totalInvest)}) deutlich über InvestMonitor-2024-Median (${fmtEur(bm.median)}).`);
-        }
+        if (profitMultiple <= 1.5) { score += 8; pros.push(`Attraktives Gewinn-Multiple (${profitMultiple.toFixed(1)}× anteiliges EBITDA ≤ 1,5×).`); }
+        else if (profitMultiple <= 2.2) { score += 5; }
+        else { cons.push(`Hohes Gewinn-Multiple (${profitMultiple >= 50 ? '>50' : profitMultiple.toFixed(1)}× EBITDA > 2,2×) – lange Amortisation.`); }
+
+        if (totalInvest <= bm.median) { score += 10; pros.push(`Gesamtinvestition (${fmtEur(totalInvest)}) unter/am InvestMonitor-2024-Median (${fmtEur(bm.median)}).`); }
+        else if (totalInvest <= bm.mean * 1.1) { score += 6; }
+        else { score += 2; cons.push(`Gesamtinvestition (${fmtEur(totalInvest)}) über InvestMonitor-2024-Median (${fmtEur(bm.median)}).`); }
       } else {
-        if (totalInvest <= bm.median) {
-          score += 16;
-          pros.push(`Erstinvestition (${fmtEur(totalInvest)}) unter/am InvestMonitor-2024-Median (${fmtEur(bm.median)}).`);
-        } else if (totalInvest <= bm.mean) {
-          score += 10;
-        } else {
-          score += 3;
-          cons.push(`Erstinvestition (${fmtEur(totalInvest)}) über InvestMonitor-Mittelwert (${fmtEur(bm.mean)}).`);
-        }
-
-        if (breakEvenPct <= 75) {
-          score += 14;
-          pros.push(`Günstiger Break-even bei ${Math.round(breakEvenPct)} % des Zielumsatzes.`);
-        } else if (breakEvenPct <= 90) {
-          score += 7;
-          cons.push(`Break-even bei ${Math.round(breakEvenPct)} % des Zielumsatzes – enger Anlaufpuffer.`);
-        } else {
-          cons.push(`Kritischer Break-even (${Math.round(breakEvenPct)} % des Zielumsatzes).`);
-        }
+        if (totalInvest <= bm.median) { score += 18; pros.push(`Erstinvestition (${fmtEur(totalInvest)}) unter/am InvestMonitor-2024-Median (${fmtEur(bm.median)}).`); }
+        else if (totalInvest <= bm.mean) { score += 11; }
+        else { score += 4; cons.push(`Erstinvestition (${fmtEur(totalInvest)}) über InvestMonitor-2024-Mittelwert (${fmtEur(bm.mean)}).`); }
+        if (myEbitda > annuity * 2) score += 12;
+        else if (myEbitda > annuity * 1.5) score += 7;
+        else cons.push(`Plan-Überschuss im Zieljahr im Verhältnis zur Erstinvestition knapp.`);
       }
 
-      // 4. Kapitaldienst, DSCR & Netto-Cashflow (max 25 Pkt)
-      if (dscr >= 3.0 && netMonthly >= 7000) {
+      // 4. Finanzierung, DSCR & Netto-Cashflow (max 25 Pkt)
+      if (dscr >= 2.2 && netMonthly >= 6000) {
         score += 25;
-        pros.push(`Hervorragende Kapitaldienstdeckung (DSCR ${dscr.toFixed(1)}×) & starkes gesch. Netto (${fmtEur(netMonthly)}/Mt.).`);
-      } else if (dscr >= 2.0 && netMonthly >= 5000) {
-        score += 18;
-        pros.push(`Solide Kapitaldienstdeckung (DSCR ${dscr.toFixed(1)}×) & gutes gesch. Netto (${fmtEur(netMonthly)}/Mt.).`);
-      } else if (dscr >= 1.5 && netMonthly >= 3500) {
-        score += 10;
-        cons.push(`Knapper Schuldendienst-Puffer (DSCR ${dscr.toFixed(1)}×) – längere Laufzeit oder Kaufpreisreduktion prüfen.`);
+        pros.push(`Starke Kapitaldienstdeckung (DSCR ${dscr >= 9.9 ? '>9,9' : dscr.toFixed(1)}×) & attraktives gesch. Netto (${fmtEur(netMonthly)}/Mt.).`);
+      } else if (dscr >= 1.5 && netMonthly >= 4000) {
+        score += 17;
+        pros.push(`Tragfähige Kapitaldienstdeckung (DSCR ${dscr.toFixed(1)}×) & solides gesch. Netto (${fmtEur(netMonthly)}/Mt.).`);
+      } else if (dscr >= 1.2 && preTaxCashAnnual > 0) {
+        score += 8;
+        cons.push(`Enger Kapitaldienst-Puffer (DSCR ${dscr.toFixed(1)}×) – Kaufpreis senken oder Laufzeit strecken.`);
       } else {
-        score += 2;
-        cons.push(`Kritischer Kapitaldienst (DSCR ${dscr.toFixed(1)}×) bzw. zu geringes Netto (${fmtEur(netMonthly)}/Mt.).`);
-        redFlags.push(`Kritischer Cashflow / DSCR (${dscr.toFixed(1)}×): Geschätztes Netto liegt bei nur ${fmtEur(netMonthly)}/Monat.`);
+        cons.push(`Kritischer Cashflow / DSCR (${dscr.toFixed(1)}×): Nach Kapitaldienst bleibt zu wenig Überschuss (${fmtEur(netMonthly)}/Mt.).`);
+        redFlags.push(`Negativer oder kritischer Cashflow (DSCR ${dscr.toFixed(1)}× · gesch. Netto ${fmtEur(netMonthly)}/Mt.)!`);
       }
 
-      // Harte Red Flag: Übernahmeanteil < 50 %
+      // Harte Red Flag: Anteil < 50 %
       if (d.share < 50) {
-        score = Math.max(0, score - 18);
-        const msg = `Minderheitsbeteiligung (${d.share} % < 50 %): Kein Durchgriffsrecht bei Investitionen, Personal & Praxisstrategie (−18 Pkt.).`;
+        score = Math.max(0, score - 22);
+        const msg = `Minderheitsbeteiligung unter 50 % (${d.share} %) – keine Sperrminorität/Gleichberechtigung, hohes Risiko einseitiger Gewinn- & Kompetenzänderungen (−22 Pkt.)!`;
         redFlags.unshift(msg);
         cons.unshift(msg);
       }
 
       score = Math.max(0, Math.min(100, Math.round(score)));
 
-      let dealLabel = 'KRITISCHER DEAL', dealShort = 'Kritischer Deal', dealClass = 'deal-bad', badgeClass = 'badge-red';
-      if (score >= 75 && d.share >= 50) {
+      let dealLabel = 'SCHLECHTER DEAL', dealShort = 'Schlecht', dealClass = 'deal-bad', badgeClass = 'badge-red';
+      if (score >= 76 && d.share >= 50) {
         dealLabel = 'STARKER DEAL'; dealShort = 'Starker Deal'; dealClass = 'deal-top'; badgeClass = 'badge-green';
-      } else if (score >= 55) {
-        dealLabel = 'SOLIDER DEAL – NACHVERHANDELN'; dealShort = 'Solider Deal'; dealClass = 'deal-solid'; badgeClass = 'badge-teal';
-      } else if (score >= 40) {
-        dealLabel = 'NACHVERHANDELN'; dealShort = 'Nachverhandeln'; dealClass = 'deal-negotiate'; badgeClass = 'badge-amber';
+      } else if (score >= 58 && d.share >= 50) {
+        dealLabel = 'SOLIDER DEAL'; dealShort = 'Solider Deal'; dealClass = 'deal-solid'; badgeClass = 'badge-teal';
+      } else if (score >= 42) {
+        dealLabel = 'KRITISCHER DEAL'; dealShort = 'Kritisch'; dealClass = 'deal-negotiate'; badgeClass = 'badge-amber';
       }
 
       // Konzept-Fit
@@ -2233,32 +1990,34 @@
         });
         ksScores[ks.id] = sA > 0 ? Math.round((sY / sA) * 100) : 0;
       });
-      const totalRooms = d.treatRooms + d.pzrRooms;
+      const totalRooms = treatRooms + pzrRooms;
       let conceptFit = answered > 0 ? Math.round((yesCount / answered) * 100) : 0;
       if (d.share < 50 && answered > 0) conceptFit = Math.max(0, conceptFit - 15);
       if (totalRooms < 4 && answered > 0) conceptFit = Math.max(0, conceptFit - 10);
 
       return {
-        bm, isNew, cPers, cLab, cMat, cRoom, cOther, totalCostPct, totalCosts, ebitda, marginPct,
-        totalInvest, loan, annuity, monthlyRate, dscr, preTaxCash, estTax, netAnnual, netMonthly,
-        priceRevPct, fairRange, fairPriceLow, fairPriceHigh, breakEvenRev, breakEvenPct,
+        bm, isNew, shareFactor, price, modCost, rev100, pers100, lab100, mat100, room100, other100, afa100,
+        equity, years, treatRooms, pzrRooms, totalRooms,
+        qPers, qLab, qMat, qMatLab, qRoom, qOther, qAfa,
+        opCosts100, opCostPct, ebitda100, marginPct, ebit100, ebitPct,
+        myRev, myEbitda, totalInvest, loan, annuity, monthlyRate, dscr, preTaxCashAnnual, preTaxCashMonthly, netMonthly,
+        priceRevPct, thresholds, fairPriceLow, fairPriceHigh, profitMultiple,
         score, dealLabel, dealShort, dealClass, badgeClass, pros, cons, redFlags,
-        answered, totalQ, conceptFit, ksScores, totalRooms
+        answered, totalQ, conceptFit, ksScores
       };
-    }
-
-    function setAmpel(id, cls, text) {
-      const el = document.getElementById(id);
-      if (!el) return;
-      el.className = 'ampel-dot ' + cls;
-      el.textContent = text;
     }
 
     // =========================================================================
     // 6. LIVE-UPDATES (TAB 1)
     // =========================================================================
+    function renderResBadge(id, val, hasExpr, unit = '€', extraBadgeHtml = '') {
+      const el = document.getElementById('res_' + id);
+      if (!el) return;
+      const formatted = unit === '€' ? fmtEur(val) : `${Math.round(val)} ${unit}`;
+      el.innerHTML = `<span class="res-pill ${hasExpr ? 'is-formula' : ''}">= ${formatted}</span>${extraBadgeHtml}`;
+    }
+
     function updateLive() {
-      updateSmartPreviews();
       const d = readForm();
       const a = analyzePractice(d);
 
@@ -2267,7 +2026,7 @@
       const sb = document.getElementById('shareBadge');
       if (d.share < 50) {
         sb.className = 'status-bar badge-red';
-        sb.innerHTML = `<span>Kritisch: Anteil unter 50 % (${d.share} %) – Minderheitsbeteiligung mit Kontroll- &amp; Vetorisiko</span><span>⚠</span>`;
+        sb.innerHTML = `<span>⚠ Minderheitsbeteiligung unter 50 % (${d.share} %) – keine Sperrminorität/Gleichberechtigung, hohes Risiko!</span>`;
       } else if (d.share === 50) {
         sb.className = 'status-bar badge-amber';
         sb.innerHTML = `<span>50/50-Parität – Gesellschaftsvertrag &amp; Stimmrechte sauber regeln</span><span>!</span>`;
@@ -2276,107 +2035,114 @@
         sb.innerHTML = `<span>Mehrheit / Alleinentscheidung gesichert (${d.share} %)</span><span>✓</span>`;
       }
 
-      // Formatierte Werte
-      document.getElementById('fmt_inPrice').textContent = fmtEur(d.price);
-      document.getElementById('fmt_inMod').textContent = fmtEur(d.modCost);
-      document.getElementById('fmt_inRev').textContent = fmtEur(d.rev);
-      document.getElementById('fmt_inEquity').textContent = fmtEur(d.equity);
+      // Live Ergebnis-Badges für alle Smart-Rechner-Felder
+      const pRev = parseFormula(d.fRev);
+      renderResBadge('inRev', a.rev100, pRev.hasExpr, '€', `<span class="ampel-dot badge-teal">100 % Basis</span>`);
+
+      const persCls = a.qPers <= 25 ? 'badge-green' : a.qPers <= 30 ? 'badge-amber' : 'badge-red';
+      renderResBadge('inPers', a.pers100, parseFormula(d.fPers).hasExpr, '€', `<span class="ampel-dot ${persCls}">${fmtPct(a.qPers)} v. Gesamtumsatz</span>`);
+
+      const labCls = a.qLab <= 16 ? 'badge-green' : a.qLab <= 21 ? 'badge-amber' : 'badge-red';
+      renderResBadge('inLab', a.lab100, parseFormula(d.fLab).hasExpr, '€', `<span class="ampel-dot ${labCls}">${fmtPct(a.qLab)} v. Gesamtumsatz</span>`);
+
+      const matCls = a.qMat <= 8 ? 'badge-green' : a.qMat <= 11 ? 'badge-amber' : 'badge-red';
+      renderResBadge('inMat', a.mat100, parseFormula(d.fMat).hasExpr, '€', `<span class="ampel-dot ${matCls}">${fmtPct(a.qMat)} v. Gesamtumsatz</span>`);
+
+      const mlCls = a.qMatLab <= 24 ? 'badge-green' : a.qMatLab <= 30 ? 'badge-amber' : 'badge-red';
+      document.getElementById('combMatLabHint').innerHTML = `Kombi Material + Labor: <span class="ampel-dot ${mlCls}" style="padding:1px 6px;">${fmtPct(a.qMatLab)}</span> (Optimal ≤ 24 %)`;
+
+      const roomCls = a.qRoom <= 8 ? 'badge-green' : a.qRoom <= 11 ? 'badge-amber' : 'badge-red';
+      renderResBadge('inRoom', a.room100, parseFormula(d.fRoom).hasExpr, '€', `<span class="ampel-dot ${roomCls}">${fmtPct(a.qRoom)} v. Gesamtumsatz</span>`);
+
+      const othCls = a.qOther <= 12 ? 'badge-green' : a.qOther <= 16 ? 'badge-amber' : 'badge-red';
+      renderResBadge('inOther', a.other100, parseFormula(d.fOther).hasExpr, '€', `<span class="ampel-dot ${othCls}">${fmtPct(a.qOther)} v. Gesamtumsatz</span>`);
+
+      renderResBadge('inAfa', a.afa100, parseFormula(d.fAfa).hasExpr, '€', `<span class="ampel-dot badge-neutral">${fmtPct(a.qAfa)} v. Gesamtumsatz</span>`);
+
+      renderResBadge('inPrice', a.price, parseFormula(d.fPrice).hasExpr, '€');
+      renderResBadge('inMod', a.modCost, parseFormula(d.fMod).hasExpr, '€');
+      renderResBadge('inEquity', a.equity, parseFormula(d.fEquity).hasExpr, '€');
+      renderResBadge('inYears', a.years, parseFormula(d.fYears).hasExpr, 'Jahre');
+      renderResBadge('inTreat', a.treatRooms, parseFormula(d.fTreat).hasExpr, 'Zi.');
+      renderResBadge('inPzr', a.pzrRooms, parseFormula(d.fPzr).hasExpr, 'Zi.');
+
+      // Live BWA-Übersichtsbox
+      const mCls = a.marginPct >= 28 ? 'badge-green' : a.marginPct >= 22 ? 'badge-amber' : 'badge-red';
+      const ebitCell = a.afa100 > 0
+        ? `<div class="kpi-cell"><div class="kpi-label">BWA-Gewinn nach AfA (100 %)</div><div class="kpi-val">${fmtEur(a.ebit100)}</div><div class="kpi-sub">${fmtPct(a.ebitPct)} v. Umsatz</div></div>`
+        : '';
+      document.getElementById('bwaLiveBox').innerHTML = `
+        <div class="preview-header">
+          <span class="preview-title">Live-BWA (100 %) &amp; Ableitung auf deinen Anteil (${d.share} %)</span>
+          <span class="ampel-dot ${mCls}">EBITDA-Marge: ${fmtPct(a.marginPct)}</span>
+        </div>
+        <div class="kpi-grid cols-4">
+          <div class="kpi-cell"><div class="kpi-label">Op. Kosten (100 %)</div><div class="kpi-val">${fmtEur(a.opCosts100)}</div><div class="kpi-sub">${fmtPct(a.opCostPct)} v. Umsatz</div></div>
+          <div class="kpi-cell"><div class="kpi-label">EBITDA (100 %)</div><div class="kpi-val" style="color:var(--petrol-dark);">${fmtEur(a.ebitda100)}</div><div class="kpi-sub">vor Finanz. &amp; AfA</div></div>
+          <div class="kpi-cell"><div class="kpi-label">Dein Umsatz (${d.share} %)</div><div class="kpi-val">${fmtEur(a.myRev)}</div><div class="kpi-sub">anteilig p.a.</div></div>
+          <div class="kpi-cell"><div class="kpi-label">Dein EBITDA (${d.share} %)</div><div class="kpi-val" style="color:var(--navy);">${fmtEur(a.myEbitda)}</div><div class="kpi-sub">Cashflow vor Finanz.</div></div>
+          ${ebitCell}
+        </div>
+      `;
 
       // InvestMonitor Live Box
       const imCls = a.totalInvest <= a.bm.median ? 'badge-green' : a.totalInvest <= a.bm.mean ? 'badge-amber' : 'badge-red';
-      const prCls = a.priceRevPct <= a.fairRange[1] ? 'badge-green' : a.priceRevPct <= a.fairRange[1] + 12 ? 'badge-amber' : 'badge-red';
+      const prCls = a.priceRevPct <= a.thresholds.fair ? 'badge-green' : a.priceRevPct <= a.thresholds.high ? 'badge-amber' : 'badge-red';
       const idzLine = d.form === 'Einzelpraxis-Übernahme'
-        ? `<div class="kpi-cell" style="grid-column:1/-1;"><div class="kpi-label">IDZ-Kaufpreis-Verteilung (Median 200 T€ · Ø 226 T€)</div><div class="kpi-sub" style="color:var(--slate-900);font-weight:700;">${getIdzPricePercentile(d.price)}</div></div>`
+        ? `<div class="kpi-cell" style="grid-column:1/-1;"><div class="kpi-label">IDZ-Kaufpreis-Verteilung (Median 200 T€ · Ø 226 T€)</div><div class="kpi-sub" style="color:var(--slate-900);font-weight:700;">${getIdzPricePercentile(a.price)}</div></div>`
         : '';
       document.getElementById('imLiveBox').innerHTML = `
         <div class="preview-header">
-          <span class="preview-title">InvestMonitor 2024 Check (${a.bm.label})</span>
+          <span class="preview-title">InvestMonitor 2024 (${a.bm.label})</span>
           <span class="ampel-dot ${imCls}">Gesamtinvest: ${fmtEur(a.totalInvest)}</span>
         </div>
         <div class="kpi-grid">
           <div class="kpi-cell"><div class="kpi-label">IDZ-Benchmark 2024</div><div class="kpi-val">${fmtEur(a.bm.median)}</div><div class="kpi-sub">Median (Ø ${fmtEur(a.bm.mean)})</div></div>
-          <div class="kpi-cell"><div class="kpi-label">Kaufpreis / Umsatz</div><div class="kpi-val">${a.isNew ? '–' : fmtPct(a.priceRevPct)}</div><div class="kpi-sub"><span class="ampel-dot ${a.isNew ? 'badge-neutral' : prCls}">${a.isNew ? 'Neugründung' : `Fair: ${a.fairRange[0]}–${a.fairRange[1]} %`}</span></div></div>
+          <div class="kpi-cell"><div class="kpi-label">Kaufpreis / Dein Umsatz</div><div class="kpi-val">${a.isNew ? '–' : fmtPct(a.priceRevPct)}</div><div class="kpi-sub"><span class="ampel-dot ${a.isNew ? 'badge-neutral' : prCls}">${a.isNew ? 'Neugründung' : `Fair: ≤ ${a.thresholds.fair} %`}</span></div></div>
           ${idzLine}
         </div>
       `;
 
-      // BWA Ampeln (% & € Modus)
-      const persCls = d.pPers <= 26 ? 'badge-green' : d.pPers <= 32 ? 'badge-amber' : 'badge-red';
-      setAmpel('ampPers', persCls, d.pPers <= 25 ? 'Ideal ≤25 %' : d.pPers <= 26 ? 'Gut' : d.pPers <= 32 ? 'Erhöht' : 'Kritisch >32 %');
-      setAmpel('ampPersEur', persCls, fmtPct(d.pPers));
-
-      const labCls = d.pLab <= 18 ? 'badge-green' : d.pLab <= 22 ? 'badge-amber' : 'badge-red';
-      setAmpel('ampLab', labCls, d.pLab <= 18 ? 'Gut' : d.pLab <= 22 ? 'Mittel' : 'Hoch');
-      setAmpel('ampLabEur', labCls, fmtPct(d.pLab));
-
-      const matCls = d.pMat <= 9 ? 'badge-green' : d.pMat <= 12 ? 'badge-amber' : 'badge-red';
-      setAmpel('ampMat', matCls, d.pMat <= 9 ? 'Gut' : d.pMat <= 12 ? 'Mittel' : 'Hoch');
-      setAmpel('ampMatEur', matCls, fmtPct(d.pMat));
-
-      const roomCls = d.pRoom <= 9 ? 'badge-green' : d.pRoom <= 12 ? 'badge-amber' : 'badge-red';
-      setAmpel('ampRoom', roomCls, d.pRoom <= 9 ? 'Gut' : d.pRoom <= 12 ? 'Mittel' : 'Hoch');
-      setAmpel('ampRoomEur', roomCls, fmtPct(d.pRoom));
-
-      const othCls = d.pOther <= 14 ? 'badge-green' : d.pOther <= 18 ? 'badge-amber' : 'badge-red';
-      setAmpel('ampOther', othCls, d.pOther <= 14 ? 'Gut' : d.pOther <= 18 ? 'Mittel' : 'Hoch');
-      setAmpel('ampOtherEur', othCls, fmtPct(d.pOther));
-
-      if (bwaMode === 'eur') {
-        document.getElementById('fmt_eurPers').textContent = fmtEur(a.cPers);
-        document.getElementById('fmt_eurLab').textContent = fmtEur(a.cLab);
-        document.getElementById('fmt_eurMat').textContent = fmtEur(a.cMat);
-        document.getElementById('fmt_eurRoom').textContent = fmtEur(a.cRoom);
-        document.getElementById('fmt_eurOther').textContent = fmtEur(a.cOther);
-      }
-
-      // BWA Live Box
-      const mCls = a.marginPct >= 30 ? 'badge-green' : a.marginPct >= 24 ? 'badge-amber' : 'badge-red';
-      document.getElementById('bwaLiveBox').innerHTML = `
-        <div class="preview-header">
-          <span class="preview-title">Live-BWA-Ergebnis</span>
-          <span class="ampel-dot ${mCls}">Gewinnmarge: ${fmtPct(a.marginPct)}</span>
-        </div>
-        <div class="kpi-grid">
-          <div class="kpi-cell"><div class="kpi-label">Gesamtkostenquote</div><div class="kpi-val">${fmtPct(a.totalCostPct)}</div><div class="kpi-sub">${fmtEur(a.totalCosts)} p.a.</div></div>
-          <div class="kpi-cell"><div class="kpi-label">Praxisgewinn (EBITDA)</div><div class="kpi-val" style="color:var(--petrol);">${fmtEur(a.ebitda)}</div><div class="kpi-sub">vor Finanzierung &amp; Steuern</div></div>
-        </div>
-      `;
-
       // Finanzierung Live Box
-      const netCls = a.netMonthly >= 5000 ? 'badge-green' : a.netMonthly >= 3500 ? 'badge-amber' : 'badge-red';
+      const dscrCls = a.dscr >= 2.2 ? 'badge-green' : a.dscr >= 1.5 ? 'badge-amber' : 'badge-red';
       document.getElementById('finLiveBox').innerHTML = `
         <div class="preview-header">
-          <span class="preview-title">Kapitaldienst &amp; Netto-Cashflow</span>
-          <span class="ampel-dot ${netCls}">Gesch. Netto: ${fmtEur(a.netMonthly)} / Mt.</span>
+          <span class="preview-title">Finanzierung &amp; geschätztes Netto</span>
+          <span class="ampel-dot ${dscrCls}">DSCR: ${a.dscr >= 9.9 ? '>9,9×' : a.dscr.toFixed(1) + '×'}</span>
         </div>
         <div class="kpi-grid cols-4">
           <div class="kpi-cell"><div class="kpi-label">Kreditbedarf</div><div class="kpi-val">${fmtEur(a.loan)}</div></div>
-          <div class="kpi-cell"><div class="kpi-label">Annuität / Jahr</div><div class="kpi-val">${fmtEur(a.annuity)}</div><div class="kpi-sub">${fmtEur(a.monthlyRate)} / Mt.</div></div>
-          <div class="kpi-cell"><div class="kpi-label">DSCR</div><div class="kpi-val">${a.dscr >= 9.9 ? '>9,9×' : a.dscr.toFixed(1) + '×'}</div><div class="kpi-sub">Ziel ≥ 2,0×</div></div>
-          <div class="kpi-cell"><div class="kpi-label">Gesch. Netto</div><div class="kpi-val" style="color:${a.netMonthly >= 5000 ? 'var(--green-dark)' : 'var(--red-dark)'};">${fmtEur(a.netMonthly)}</div><div class="kpi-sub">pro Monat</div></div>
+          <div class="kpi-cell"><div class="kpi-label">Kapitaldienst</div><div class="kpi-val">${fmtEur(a.annuity)}</div><div class="kpi-sub">${fmtEur(a.monthlyRate)} / Mt.</div></div>
+          <div class="kpi-cell"><div class="kpi-label">Überschuss v. St.</div><div class="kpi-val">${fmtEur(a.preTaxCashMonthly)}</div><div class="kpi-sub">pro Monat</div></div>
+          <div class="kpi-cell"><div class="kpi-label">Gesch. Netto</div><div class="kpi-val" style="color:${a.netMonthly >= 4000 ? 'var(--green-dark)' : 'var(--red-dark)'};">${fmtEur(a.netMonthly)}</div><div class="kpi-sub">ca. 58 % Richtwert/Mt.</div></div>
         </div>
       `;
 
       // 3+2 Raum-Check
       const rb = document.getElementById('roomBadge');
-      if (d.treatRooms >= 2 && d.pzrRooms >= 2 && a.totalRooms >= 5) {
+      if (a.treatRooms >= 2 && a.pzrRooms >= 1 && a.totalRooms >= 5) {
         rb.className = 'status-bar badge-green';
-        rb.innerHTML = `<span>3+2 Konzept-Check: Optimal (${d.treatRooms} Beh. + ${d.pzrRooms} PZR = ${a.totalRooms} Zimmer)</span><span>✓</span>`;
+        rb.innerHTML = `<span>3+2 Konzept-Check: Optimal (${a.treatRooms} Beh. + ${a.pzrRooms} PZR = ${a.totalRooms} Zi.)</span><span>✓</span>`;
       } else if (a.totalRooms >= 4) {
         rb.className = 'status-bar badge-amber';
-        rb.innerHTML = `<span>3+2 Konzept-Check: Machbar (${d.treatRooms} Beh. + ${d.pzrRooms} PZR = ${a.totalRooms} Zimmer)</span><span>!</span>`;
+        rb.innerHTML = `<span>3+2 Konzept-Check: Machbar (${a.treatRooms} Beh. + ${a.pzrRooms} PZR = ${a.totalRooms} Zi.)</span><span>!</span>`;
       } else {
         rb.className = 'status-bar badge-red';
-        rb.innerHTML = `<span>3+2 Konzept-Check: Kritisch (${a.totalRooms} Zimmer – zu klein für Wachstum/2. Behandler)</span><span>✕</span>`;
+        rb.innerHTML = `<span>3+2 Konzept-Check: Kritisch (${a.totalRooms} Zimmer – zu klein für Wachstum)</span><span>✕</span>`;
       }
 
-      // Fortschritt & Sticky Bottom Bar
+      // Fortschritt & Sticky Footer
       document.getElementById('progressText').textContent = `${a.answered} / ${a.totalQ} beantwortet`;
       document.getElementById('progressFill').style.width = `${Math.round((a.answered / a.totalQ) * 100)}%`;
 
       const ld = document.getElementById('liveDealVal');
-      ld.textContent = `${a.dealShort} · ${a.score} Pkt.`;
-      ld.style.color = a.score >= 75 && d.share >= 50 ? 'var(--green-dark)' : a.score >= 55 ? 'var(--petrol)' : a.score >= 40 ? 'var(--amber-dark)' : 'var(--red-dark)';
+      ld.textContent = `${a.score} / 100 (${a.dealShort})`;
+      ld.style.color = a.score >= 76 && d.share >= 50 ? 'var(--green-dark)' : a.score >= 58 && d.share >= 50 ? 'var(--petrol-dark)' : a.score >= 42 ? 'var(--amber-dark)' : 'var(--red-dark)';
+
+      const lp = document.getElementById('livePersVal');
+      lp.textContent = fmtPct(a.qPers);
+      lp.style.color = a.qPers <= 25 ? 'var(--green-dark)' : a.qPers <= 30 ? 'var(--amber-dark)' : 'var(--red-dark)';
+
       document.getElementById('liveFitVal').textContent = a.answered > 0 ? `${a.conceptFit} %` : '– %';
     }
 
@@ -2385,18 +2151,13 @@
     // =========================================================================
     function ampelTag(ok, mid) {
       if (ok) return '<span class="ampel-dot badge-green">Gut</span>';
-      if (mid) return '<span class="ampel-dot badge-amber">Mittel</span>';
-      return '<span class="ampel-dot badge-red">Kritisch</span>';
+      if (mid) return '<span class="ampel-dot badge-amber">Ok</span>';
+      return '<span class="ampel-dot badge-red">Hoch</span>';
     }
 
     function renderResult(d) {
       const a = analyzePractice(d);
-
-      const banner = document.getElementById('dealBanner');
-      banner.className = `deal-banner ${a.dealClass}`;
-      document.getElementById('resMeta').textContent = `${d.name} · ${d.form} (${d.share} %) · ${d.date}`;
-      document.getElementById('resDealTitle').textContent = a.dealLabel;
-      document.getElementById('resDealScore').textContent = a.score;
+      const circ = 314.16;
 
       // Red Flags
       const rfBox = document.getElementById('resRedFlags');
@@ -2407,37 +2168,59 @@
         rfBox.classList.add('hidden');
       }
 
-      // BWA Wasserfall
+      // Deal Banner + Ring
+      const banner = document.getElementById('dealBanner');
+      banner.className = `deal-banner ${a.dealClass}`;
+      document.getElementById('resMeta').textContent = `${d.name} · ${d.form} (${d.share} %) · ${d.date}`;
+      document.getElementById('resDealTitle').textContent = a.dealLabel;
+      document.getElementById('resDealScore').textContent = a.score;
+      document.getElementById('dealRing').style.strokeDashoffset = circ - (a.score / 100) * circ;
+
+      // 5-Spalten BWA Wasserfall-Tabelle
+      document.getElementById('thShareCol').textContent = `Dein Anteil (${d.share} %)`;
+      const afaRow = a.afa100 > 0
+        ? `<tr><td>− Abschreibungen / AfA (alt)</td><td class="num">−${fmtEur(a.afa100)}</td><td class="num">${fmtPct(a.qAfa)}</td><td><span class="ampel-dot badge-neutral">Info</span></td><td class="num">−${fmtEur(a.afa100 * a.shareFactor)}</td></tr>
+           <tr><td><strong>= BWA-Gewinn nach AfA</strong></td><td class="num"><strong>${fmtEur(a.ebit100)}</strong></td><td class="num">${fmtPct(a.ebitPct)}</td><td>–</td><td class="num"><strong>${fmtEur(a.ebit100 * a.shareFactor)}</strong></td></tr>`
+        : '';
+
       document.getElementById('resBwaBody').innerHTML = `
-        <tr><td><strong>Anteiliger Jahresumsatz</strong></td><td class="num"><strong>${fmtEur(d.rev)}</strong></td><td class="num">100,0 %</td><td><span class="ampel-dot badge-teal">Basis</span></td></tr>
-        <tr><td>− Personal</td><td class="num">−${fmtEur(a.cPers)}</td><td class="num">${fmtPct(d.pPers)}</td><td>${ampelTag(d.pPers <= 26, d.pPers <= 32)}</td></tr>
-        <tr><td>− Fremdlabor</td><td class="num">−${fmtEur(a.cLab)}</td><td class="num">${fmtPct(d.pLab)}</td><td>${ampelTag(d.pLab <= 18, d.pLab <= 22)}</td></tr>
-        <tr><td>− Material / Praxisbedarf</td><td class="num">−${fmtEur(a.cMat)}</td><td class="num">${fmtPct(d.pMat)}</td><td>${ampelTag(d.pMat <= 9, d.pMat <= 12)}</td></tr>
-        <tr><td>− Raumkosten (Miete &amp; NK)</td><td class="num">−${fmtEur(a.cRoom)}</td><td class="num">${fmtPct(d.pRoom)}</td><td>${ampelTag(d.pRoom <= 9, d.pRoom <= 12)}</td></tr>
-        <tr><td>− Sonstige Betriebskosten</td><td class="num">−${fmtEur(a.cOther)}</td><td class="num">${fmtPct(d.pOther)}</td><td>${ampelTag(d.pOther <= 14, d.pOther <= 18)}</td></tr>
-        <tr class="row-highlight"><td>= Praxisgewinn (EBITDA)</td><td class="num">${fmtEur(a.ebitda)}</td><td class="num">${fmtPct(a.marginPct)}</td><td>${ampelTag(a.marginPct >= 30, a.marginPct >= 24)}</td></tr>
-        <tr><td>− Kapitaldienst (Annuität p.a.)</td><td class="num">−${fmtEur(a.annuity)}</td><td class="num">DSCR ${a.dscr >= 9.9 ? '>9,9' : a.dscr.toFixed(1)}×</td><td>${ampelTag(a.dscr >= 2.0, a.dscr >= 1.5)}</td></tr>
-        <tr><td><strong>= Überschuss vor Steuern</strong></td><td class="num"><strong>${fmtEur(a.preTaxCash)}</strong></td><td class="num">–</td><td>–</td></tr>
-        <tr><td>− Gesch. Steuern &amp; Versorgungswerk (~42 %)</td><td class="num">−${fmtEur(a.estTax)}</td><td class="num">–</td><td>–</td></tr>
-        <tr class="${a.netMonthly >= 3500 ? 'row-net' : 'row-neg'}"><td>= Geschätztes Netto / Monat</td><td class="num">${fmtEur(a.netMonthly)} / Mt.</td><td class="num">–</td><td>${ampelTag(a.netMonthly >= 5000, a.netMonthly >= 3500)}</td></tr>
+        <tr><td><strong>Gesamtumsatz (100 %)</strong></td><td class="num"><strong>${fmtEur(a.rev100)}</strong></td><td class="num">100,0 %</td><td><span class="ampel-dot badge-teal">Basis</span></td><td class="num"><strong>${fmtEur(a.myRev)}</strong></td></tr>
+        <tr><td>− Personalkosten</td><td class="num">−${fmtEur(a.pers100)}</td><td class="num">${fmtPct(a.qPers)}</td><td>${ampelTag(a.qPers <= 25, a.qPers <= 30)}</td><td class="num">−${fmtEur(a.pers100 * a.shareFactor)}</td></tr>
+        <tr><td>− Fremdlaborkosten</td><td class="num">−${fmtEur(a.lab100)}</td><td class="num">${fmtPct(a.qLab)}</td><td>${ampelTag(a.qLab <= 16, a.qLab <= 21)}</td><td class="num">−${fmtEur(a.lab100 * a.shareFactor)}</td></tr>
+        <tr><td>− Praxis- &amp; Dentalmaterial</td><td class="num">−${fmtEur(a.mat100)}</td><td class="num">${fmtPct(a.qMat)}</td><td>${ampelTag(a.qMat <= 8, a.qMat <= 11)}</td><td class="num">−${fmtEur(a.mat100 * a.shareFactor)}</td></tr>
+        <tr><td>− Raumkosten / Miete &amp; NK</td><td class="num">−${fmtEur(a.room100)}</td><td class="num">${fmtPct(a.qRoom)}</td><td>${ampelTag(a.qRoom <= 8, a.qRoom <= 11)}</td><td class="num">−${fmtEur(a.room100 * a.shareFactor)}</td></tr>
+        <tr><td>− Sonstige Betriebskosten</td><td class="num">−${fmtEur(a.other100)}</td><td class="num">${fmtPct(a.qOther)}</td><td>${ampelTag(a.qOther <= 12, a.qOther <= 16)}</td><td class="num">−${fmtEur(a.other100 * a.shareFactor)}</td></tr>
+        <tr class="row-highlight"><td>= Operativer Überschuss (EBITDA)</td><td class="num">${fmtEur(a.ebitda100)}</td><td class="num">${fmtPct(a.marginPct)}</td><td>${ampelTag(a.marginPct >= 28, a.marginPct >= 22)}</td><td class="num">${fmtEur(a.myEbitda)}</td></tr>
+        ${afaRow}
+        <tr><td>− Eigener Kapitaldienst (Annuität p.a.)</td><td class="num">–</td><td class="num">DSCR ${a.dscr >= 9.9 ? '>9,9' : a.dscr.toFixed(1)}×</td><td>${ampelTag(a.dscr >= 2.2, a.dscr >= 1.5)}</td><td class="num">−${fmtEur(a.annuity)}</td></tr>
+        <tr><td><strong>= Überschuss vor Steuern (p.a.)</strong></td><td class="num">–</td><td class="num">–</td><td>–</td><td class="num"><strong>${fmtEur(a.preTaxCashAnnual)}</strong></td></tr>
+        <tr class="${a.netMonthly >= 4000 ? 'row-net' : 'row-neg'}"><td>= Geschätztes Netto / Monat (~58 %)</td><td class="num">–</td><td class="num">–</td><td>${ampelTag(a.netMonthly >= 6000, a.netMonthly >= 4000)}</td><td class="num">${fmtEur(a.netMonthly)} / Mt.</td></tr>
       `;
 
-      // InvestMonitor Grid
+      // InvestMonitor & Kaufpreis-Check
       document.getElementById('resImGrid').innerHTML = `
-        <div class="kpi-cell"><div class="kpi-label">Gesamtinvestition</div><div class="kpi-val">${fmtEur(a.totalInvest)}</div><div class="kpi-sub">Median: ${fmtEur(a.bm.median)}</div></div>
+        <div class="kpi-cell"><div class="kpi-label">Gesamtinvestition</div><div class="kpi-val">${fmtEur(a.totalInvest)}</div><div class="kpi-sub">Median 2024: ${fmtEur(a.bm.median)}</div></div>
         <div class="kpi-cell"><div class="kpi-label">Kaufpreis / Umsatz</div><div class="kpi-val">${a.isNew ? '0 %' : fmtPct(a.priceRevPct)}</div><div class="kpi-sub">Zustand: ${d.modernity}</div></div>
-        <div class="kpi-cell"><div class="kpi-label">Kredit / Rate</div><div class="kpi-val">${fmtEur(a.loan)}</div><div class="kpi-sub">${fmtEur(a.monthlyRate)} / Mt.</div></div>
-        <div class="kpi-cell"><div class="kpi-label">DSCR</div><div class="kpi-val">${a.dscr >= 9.9 ? '>9,9×' : a.dscr.toFixed(1) + '×'}</div><div class="kpi-sub">Ziel ≥ 2,0×</div></div>
+        <div class="kpi-cell"><div class="kpi-label">Gewinn-Multiple</div><div class="kpi-val">${a.isNew ? '–' : (a.profitMultiple >= 50 ? '>50×' : a.profitMultiple.toFixed(1) + '×')}</div><div class="kpi-sub">Attraktiv: ≤ 1,5× EBITDA</div></div>
+        <div class="kpi-cell"><div class="kpi-label">IDZ-Ø 2024</div><div class="kpi-val">${fmtEur(a.bm.mean)}</div><div class="kpi-sub">± ${fmtEur(a.bm.sd)}</div></div>
       `;
 
       const fb = document.getElementById('resFairBox');
       if (!a.isNew) {
         fb.className = 'status-bar badge-teal';
-        fb.innerHTML = `<span><strong>Richtwert fairer Kaufpreis (${d.modernity}):</strong> ${fmtEur(a.fairPriceLow)} – ${fmtEur(a.fairPriceHigh)} (${a.fairRange[0]}–${a.fairRange[1]} % vom Umsatz) · Aktuell: ${fmtEur(d.price)}</span>`;
+        fb.innerHTML = `<span><strong>Richtwert fairer Kaufpreis (${d.modernity}):</strong> ${fmtEur(a.fairPriceLow)} – ${fmtEur(a.fairPriceHigh)} (≤ ${a.thresholds.fair} % vom anteiligen Umsatz) · Aktuell: ${fmtEur(a.price)}</span>`;
       } else {
-        fb.className = `status-bar ${a.breakEvenPct <= 80 ? 'badge-green' : 'badge-amber'}`;
-        fb.innerHTML = `<span><strong>Break-even-Umsatz (Neugründung):</strong> ca. ${fmtEur(a.breakEvenRev)} (${Math.round(a.breakEvenPct)} % des Zielumsatzes)</span>`;
+        fb.className = 'status-bar badge-teal';
+        fb.innerHTML = `<span><strong>Neugründung:</strong> Erstinvestition (${fmtEur(a.totalInvest)}) im Vergleich zum IDZ-Median (${fmtEur(a.bm.median)}).</span>`;
       }
+
+      // Finanzierung Grid
+      document.getElementById('resFinGrid').innerHTML = `
+        <div class="kpi-cell"><div class="kpi-label">Finanzierungsbedarf</div><div class="kpi-val">${fmtEur(a.loan)}</div><div class="kpi-sub">EK: ${fmtEur(a.equity)}</div></div>
+        <div class="kpi-cell"><div class="kpi-label">Annuität (${d.interest} % / ${a.years} J.)</div><div class="kpi-val">${fmtEur(a.annuity)}</div><div class="kpi-sub">${fmtEur(a.monthlyRate)} / Mt.</div></div>
+        <div class="kpi-cell"><div class="kpi-label">DSCR</div><div class="kpi-val">${a.dscr >= 9.9 ? '>9,9×' : a.dscr.toFixed(1) + '×'}</div><div class="kpi-sub">≥ 2,2 stark · ≥ 1,5 ok</div></div>
+        <div class="kpi-cell"><div class="kpi-label">Gesch. Netto / Mt.</div><div class="kpi-val" style="color:${a.netMonthly >= 4000 ? 'var(--green-dark)' : 'var(--red-dark)'};">${fmtEur(a.netMonthly)}</div><div class="kpi-sub">Vor St.: ${fmtEur(a.preTaxCashMonthly)}/Mt.</div></div>
+      `;
 
       document.getElementById('resPros').innerHTML = a.pros.length
         ? a.pros.map(p => `<li class="insight-item insight-good">✓ ${p}</li>`).join('')
@@ -2447,7 +2230,6 @@
         : '<li class="insight-item insight-good">✓ Keine gravierenden wirtschaftlichen Risiken erkannt.</li>';
 
       // Konzept-Fit SVG & Bars
-      const circ = 314.16;
       const arc = document.getElementById('gaugeArc');
       arc.style.strokeDashoffset = circ - (a.conceptFit / 100) * circ;
       arc.style.stroke = a.conceptFit >= 75 ? '#10b981' : a.conceptFit >= 50 ? '#f59e0b' : '#ef4444';
@@ -2458,6 +2240,10 @@
         const col = s >= 75 ? 'var(--green)' : s >= 50 ? 'var(--amber)' : 'var(--red)';
         return `<div class="bar-row"><div class="bar-row-top"><span>${ks.short}</span><span>${s} %</span></div><div class="bar-track"><div class="bar-fill" style="width:${s}%;background:${col};"></div></div></div>`;
       }).join('');
+
+      const rs = document.getElementById('resRoomSummary');
+      rs.className = `status-bar ${a.totalRooms >= 5 ? 'badge-green' : a.totalRooms >= 4 ? 'badge-amber' : 'badge-red'}`;
+      rs.innerHTML = `<span>Zimmer-Check (3+2 Konzept): ${a.treatRooms} Behandlung + ${a.pzrRooms} PZR = ${a.totalRooms} Zimmer</span>`;
 
       const tips = [];
       KEYSTONES.forEach(ks => ks.questions.forEach(q => {
@@ -2476,7 +2262,7 @@
     }
 
     // =========================================================================
-    // 8. SPEICHERN, VERGLEICH & JSON-BACKUP (TAB 3)
+    // 8. SPEICHERN, VERGLEICH, DUPLIZIEREN & JSON-BACKUP (TAB 3)
     // =========================================================================
     function initStorage() {
       try {
@@ -2491,7 +2277,7 @@
         }
       } catch (e) {}
 
-      // Vorbefüllte Demo-Praxis: St. Ingbert Nord
+      // Realistisches Demo-Beispiel mit persistenten Summenformeln
       savedList = [{
         id: 'demo_st_ingbert_nord',
         name: 'Demo: Praxis St. Ingbert Nord',
@@ -2500,20 +2286,20 @@
         form: 'Einzelpraxis-Übernahme',
         share: 100,
         modernity: 'Solide',
-        price: 210000,
-        modCost: 65000,
-        rev: 680000,
-        bwaMode: 'pct',
-        pPers: 24,
-        pLab: 14,
-        pMat: 7,
-        pRoom: 6,
-        pOther: 11,
-        equity: 25000,
-        interest: 4.2,
-        years: 10,
-        treatRooms: 3,
-        pzrRooms: 2,
+        fPrice: '185000 + 15000',
+        fMod: '45000 + 25000',
+        fRev: '410000 + 270000',
+        fPers: '128000 + 32000',
+        fLab: '68000 + 14000',
+        fMat: '38000 + 9000',
+        fRoom: '36000 + 12000',
+        fOther: '52000 + 16000',
+        fAfa: '18000',
+        fEquity: '25000',
+        interest: 4.5,
+        fYears: '10',
+        fTreat: '3',
+        fPzr: '2',
         answers: {
           K1_1: true, K1_2: true, K1_3: true, K1_4: true,
           K2_1: true, K2_2: true, K2_3: true, K2_4: false,
@@ -2526,11 +2312,6 @@
     }
 
     function evaluateAndSave() {
-      // Laufende Rechnungen vor dem Speichern abschließen
-      Object.keys(SMART_FIELDS).forEach(id => {
-        const el = document.getElementById(id);
-        if (el) commitSmart(el);
-      });
       const d = readForm();
       currentId = d.id;
       const idx = savedList.findIndex(x => x.id === d.id);
@@ -2538,7 +2319,7 @@
       else savedList.unshift(d);
       localStorage.setItem(STORAGE_KEY, JSON.stringify(savedList));
       updateSavedBadge();
-      showToast('Ausgewertet & lokal gespeichert');
+      showToast('Ausgewertet & inkl. Formeln gespeichert');
       renderResult(d);
       switchTab(2);
     }
@@ -2561,7 +2342,7 @@
             <td><span class="ampel-dot ${a.badgeClass}">${a.dealShort} (${a.score})</span></td>
             <td class="num">${p.share} %</td>
             <td class="num">${fmtEur(a.totalInvest)}</td>
-            <td class="num">${fmtPct(a.marginPct)}</td>
+            <td class="num">${fmtPct(a.qPers)}</td>
             <td class="num"><strong>${fmtEur(a.netMonthly)}</strong></td>
             <td class="num">${a.conceptFit} %</td>
           </tr>
@@ -2581,16 +2362,17 @@
                 <span class="ampel-dot ${a.badgeClass}">${a.score} Pkt.</span>
               </div>
               <div class="kpi-grid">
-                <div class="kpi-cell"><div class="kpi-label">Gewinnmarge</div><div class="kpi-val">${fmtPct(a.marginPct)}</div></div>
+                <div class="kpi-cell"><div class="kpi-label">Personalquote</div><div class="kpi-val">${fmtPct(a.qPers)}</div></div>
                 <div class="kpi-cell"><div class="kpi-label">Gesch. Netto</div><div class="kpi-val">${fmtEur(a.netMonthly)}/Mt.</div></div>
                 <div class="kpi-cell"><div class="kpi-label">Gesamtinvest</div><div class="kpi-val">${fmtEur(a.totalInvest)}</div></div>
                 <div class="kpi-cell"><div class="kpi-label">Konzept-Fit</div><div class="kpi-val">${a.conceptFit} %</div></div>
               </div>
             </div>
             <div class="compare-actions">
-              <button type="button" class="btn-open" onclick="loadPractice('${p.id}', 1)">Laden</button>
-              <button type="button" class="btn-open" onclick="loadPractice('${p.id}', 2)">Auswertung</button>
-              <button type="button" class="btn-del" onclick="deleteSaved('${p.id}')">Löschen</button>
+              <button type="button" class="btn-open" onclick="loadPractice('${p.id}', 1)">Bearbeiten</button>
+              <button type="button" class="btn-open" onclick="loadPractice('${p.id}', 2)">Ansehen</button>
+              <button type="button" class="btn-open" onclick="duplicateSaved('${p.id}')">Kopie</button>
+              <button type="button" class="btn-del" onclick="deleteSaved('${p.id}')">✕</button>
             </div>
           </div>
         `;
@@ -2601,7 +2383,6 @@
       const p = savedList.find(x => x.id === id);
       if (!p) return;
       currentId = p.id;
-      calcHistory = {};
       answers = { ...(p.answers || {}) };
 
       document.getElementById('inputName').value = p.name || '';
@@ -2610,26 +2391,38 @@
       setForm(p.form || 'Einzelpraxis-Übernahme', p.share ?? 100);
       setModernity(p.modernity || 'Solide');
 
-      document.getElementById('inPrice').value = String(p.price ?? 0);
-      document.getElementById('inMod').value = String(p.modCost ?? 0);
-      document.getElementById('inRev').value = String(p.rev ?? 0);
-      document.getElementById('pctPers').value = p.pPers ?? 24;
-      document.getElementById('pctLab').value = p.pLab ?? 14;
-      document.getElementById('pctMat').value = p.pMat ?? 7;
-      document.getElementById('pctRoom').value = p.pRoom ?? 6;
-      document.getElementById('pctOther').value = p.pOther ?? 11;
-      document.getElementById('inEquity').value = String(p.equity ?? 0);
-      document.getElementById('pctInterest').value = p.interest ?? 4.2;
-      document.getElementById('inYears').value = String(p.years ?? 10);
-      document.getElementById('inTreat').value = String(p.treatRooms ?? 3);
-      document.getElementById('inPzr').value = String(p.pzrRooms ?? 2);
+      document.getElementById('inPrice').value = p.fPrice ?? '0';
+      document.getElementById('inMod').value = p.fMod ?? '0';
+      document.getElementById('inRev').value = p.fRev ?? '0';
+      document.getElementById('inPers').value = p.fPers ?? '0';
+      document.getElementById('inLab').value = p.fLab ?? '0';
+      document.getElementById('inMat').value = p.fMat ?? '0';
+      document.getElementById('inRoom').value = p.fRoom ?? '0';
+      document.getElementById('inOther').value = p.fOther ?? '0';
+      document.getElementById('inAfa').value = p.fAfa ?? '0';
+      document.getElementById('inEquity').value = p.fEquity ?? '0';
+      document.getElementById('pctInterest').value = p.interest ?? 4.5;
+      document.getElementById('inYears').value = p.fYears ?? '10';
+      document.getElementById('inTreat').value = p.fTreat ?? '3';
+      document.getElementById('inPzr').value = p.fPzr ?? '2';
 
-      syncEurFromPct();
-      setBwaMode(p.bwaMode || 'pct');
       renderQuestions();
       updateLive();
       if (targetTab === 2) renderResult(p);
       switchTab(targetTab);
+    }
+
+    function duplicateSaved(id) {
+      const p = savedList.find(x => x.id === id);
+      if (!p) return;
+      const copy = JSON.parse(JSON.stringify(p));
+      copy.id = 'p_' + Date.now();
+      copy.name = p.name + ' (Kopie)';
+      savedList.unshift(copy);
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(savedList));
+      updateSavedBadge();
+      renderCompare();
+      showToast('Praxis dupliziert');
     }
 
     function deleteSaved(id) {
@@ -2643,28 +2436,26 @@
 
     function startNewPractice() {
       currentId = null;
-      calcHistory = {};
       answers = {};
       document.getElementById('inputName').value = '';
       document.getElementById('inputDate').value = todayISO();
       document.getElementById('inputNote').value = '';
       setForm('Einzelpraxis-Übernahme', 100);
       setModernity('Solide');
-      document.getElementById('inPrice').value = '210000';
-      document.getElementById('inMod').value = '65000';
-      document.getElementById('inRev').value = '680000';
-      document.getElementById('pctPers').value = 24;
-      document.getElementById('pctLab').value = 14;
-      document.getElementById('pctMat').value = 7;
-      document.getElementById('pctRoom').value = 6;
-      document.getElementById('pctOther').value = 11;
+      document.getElementById('inPrice').value = '';
+      document.getElementById('inMod').value = '';
+      document.getElementById('inRev').value = '';
+      document.getElementById('inPers').value = '';
+      document.getElementById('inLab').value = '';
+      document.getElementById('inMat').value = '';
+      document.getElementById('inRoom').value = '';
+      document.getElementById('inOther').value = '';
+      document.getElementById('inAfa').value = '0';
       document.getElementById('inEquity').value = '25000';
-      document.getElementById('pctInterest').value = 4.2;
+      document.getElementById('pctInterest').value = 4.5;
       document.getElementById('inYears').value = '10';
       document.getElementById('inTreat').value = '3';
       document.getElementById('inPzr').value = '2';
-      syncEurFromPct();
-      setBwaMode('pct');
       renderQuestions();
       updateLive();
       switchTab(1);
@@ -2693,7 +2484,7 @@
       a.download = `praxis-evaluator-st-ingbert-${todayISO()}.json`;
       a.click();
       URL.revokeObjectURL(url);
-      showToast('JSON-Backup exportiert');
+      showToast('JSON-Backup inkl. Formeln exportiert');
     }
 
     function importJSON(e) {
@@ -2723,7 +2514,6 @@
     document.getElementById('inputDate').value = todayISO();
     initStorage();
     renderQuestions();
-    syncEurFromPct();
     updateLive();
   </script>
 </body>
