@@ -56,7 +56,33 @@
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       font-size: 15px;
       line-height: 1.45;
-      overflow-x: hidden;
+    }
+
+    body { overflow-x: clip; }
+
+    .pr-box { margin-top: 12px; padding: 14px 12px 10px; border: 1px solid var(--border); border-radius: var(--radius-sm); background: #fff; }
+    .pr-title { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 13px; font-weight: 800; color: var(--primary); margin-bottom: 8px; }
+    .pr-stage { position: relative; padding-top: 38px; }
+    .pr-track { display: flex; height: 22px; border-radius: 11px; overflow: hidden; }
+    .pr-track i { display: block; height: 100%; }
+    .pr-g { background: #4ade80; } .pr-y { background: #fbbf24; } .pr-r { background: #f87171; }
+    .pr-marker { position: absolute; top: 0; transform: translateX(-50%); text-align: center; font-size: 11.5px; font-weight: 800; white-space: nowrap; }
+    .pr-axis { position: relative; height: 30px; margin-top: 4px; font-size: 11px; color: var(--text-muted); }
+    .pr-axis span { position: absolute; transform: translateX(-50%); text-align: center; line-height: 1.2; }
+    .pr-note { margin: 6px 0 0; font-size: 12px; color: var(--text-muted); }
+
+    :focus-visible { outline: 3px solid #38bdf8; outline-offset: 2px; }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
+    }
+
+    @media print {
+      .sticky-tabs, .header-btn, #bottomBar, #toast, .btn-row { display: none !important; }
+      .tab-panel { display: block !important; }
+      #tab1, #tab3 { display: none !important; }
+      body { padding-bottom: 0; background: #fff; }
+      .card { box-shadow: none; break-inside: avoid; }
     }
 
     body {
@@ -1164,6 +1190,7 @@
         </div>
 
         <div id="investLiveBox" class="preview-box"></div>
+        <div id="priceRangeLive"></div>
       </section>
 
       <!-- SEKTION B: 100-%-BWA / GEWINNERMITTLUNG + MANUELLER GEWINN -->
@@ -1378,6 +1405,11 @@
         </p>
 
         <div class="pro-con-grid" id="proConGrid"></div>
+      </section>
+
+      <section class="card">
+        <div class="card-header"><h2 class="card-title"><span class="section-pill">€</span> Kaufpreis-Spanne nach Umsatz</h2></div>
+        <div id="priceRangeEval"></div>
       </section>
 
       <!-- HAUPTBLOCK B: KONZEPT-FIT & STRATEGIE -->
@@ -1596,6 +1628,40 @@
     const pctFmt = new Intl.NumberFormat('de-DE', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
     const decFmt = new Intl.NumberFormat('de-DE', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
 
+    const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    const num = (v, fb, min = -Infinity, max = Infinity) => { const n = parseFloat(v); return Number.isFinite(n) ? Math.min(max, Math.max(min, n)) : fb; };
+    const str = (v, max = 400) => (typeof v === 'string' || typeof v === 'number') ? String(v).slice(0, max) : '';
+
+    // Macht beliebige (importierte / alte) Daten sicher & vollständig
+    function sanitizePractice(p) {
+      if (!p || typeof p !== 'object') return null;
+      const out = {
+        id: String(p.id ?? '').replace(/[^\w-]/g, '') || `p_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+        name: str(p.name, 120),
+        date: /^\d{4}-\d{2}-\d{2}$/.test(p.date) ? p.date : '',
+        notes: str(p.notes, 5000),
+        form: INVEST_BENCHMARKS[p.form] ? p.form : 'Einzelpraxisübernahme',
+        share: Math.round(num(p.share, 100, 5, 100)),
+        modernity: ['Modern', 'Solide', 'Veraltet'].includes(p.modernity) ? p.modernity : 'Solide',
+        interest: num(p.interest, 4.5, 0, 15),
+        treatRooms: Math.round(num(p.treatRooms, 3, 0, 15)),
+        pzrRooms: Math.round(num(p.pzrRooms, 2, 0, 10)),
+        answers: {}
+      };
+      ['fPrice', 'fMod', 'fEquity', 'fYears', 'fRev', 'fPers', 'fMatLab', 'fRoom', 'fOther', 'fAfa', 'fManualProfit'].forEach(k => out[k] = str(p[k], 80));
+      if (p.answers && typeof p.answers === 'object') {
+        KEYSTONES.forEach(ks => ks.questions.forEach(q => { if (typeof p.answers[q.id] === 'boolean') out.answers[q.id] = p.answers[q.id]; }));
+      }
+      return out;
+    }
+
+    const DRAFT_KEY = STORAGE_KEY + '_draft';
+    let draftTimer = null;
+    function saveDraftSoon() {
+      clearTimeout(draftTimer);
+      draftTimer = setTimeout(() => { try { localStorage.setItem(DRAFT_KEY, JSON.stringify(collectCurrentData())); } catch (e) {} }, 400);
+    }
+
     function fmtEur(v) {
       return `${eurFmt.format(Math.round(v || 0))} €`;
     }
@@ -1621,6 +1687,7 @@
       for (let i = 1; i <= 3; i++) {
         document.getElementById(`tab${i}`).classList.toggle('active', i === num);
         document.getElementById(`tabBtn${i}`).classList.toggle('active', i === num);
+        document.getElementById(`tabBtn${i}`).setAttribute('aria-current', i === num ? 'page' : 'false');
       }
       document.getElementById('bottomBar').classList.toggle('hidden', num !== 1);
       if (num === 2) {
@@ -1709,8 +1776,8 @@
               <div class="q-row">
                 <div class="q-text">${q.text}</div>
                 <div class="yn-group">
-                  <button type="button" class="yn-btn yes ${answers[q.id] === true ? 'active' : ''}" onclick="setAnswer('${q.id}', true)">Ja</button>
-                  <button type="button" class="yn-btn no ${answers[q.id] === false ? 'active' : ''}" onclick="setAnswer('${q.id}', false)">Nein</button>
+                  <button type="button" class="yn-btn yes ${answers[q.id] === true ? 'active' : ''}" aria-pressed="${answers[q.id] === true}" onclick="setAnswer('${q.id}', true)">Ja</button>
+                  <button type="button" class="yn-btn no ${answers[q.id] === false ? 'active' : ''}" aria-pressed="${answers[q.id] === false}" onclick="setAnswer('${q.id}', false)">Nein</button>
                 </div>
               </div>
             `).join('')}
@@ -1976,10 +2043,17 @@
       } else {
         rawScore += 3;
         cons.push(`Enger/kritischer Cashflow (DSCR ${decFmt.format(dscr)}× · gesch. Netto ${fmtEur(estNetMonth)}/Mt.) – Kaufpreis senken oder Laufzeit anpassen.`);
-        redFlags.push(`Schwache Kapitaldienstdeckung (DSCR ${decFmt.format(dscr)}× < 1,3×) bzw. geringes Netto (${fmtEur(estNetMonth)}/Mt.).`);
+        redFlags.push(dscr < 1.3
+          ? `Schwache Kapitaldienstdeckung (DSCR ${decFmt.format(dscr)}× < 1,3×), gesch. Netto ${fmtEur(estNetMonth)}/Mt.`
+          : `Geringes gesch. Netto (${fmtEur(estNetMonth)}/Mt.) trotz DSCR ${dscr >= 9.9 ? '>9,9' : decFmt.format(dscr)}×.`);
       }
 
       let dealScore = maxScore > 0 ? Math.round((rawScore / maxScore) * 100) : 0;
+      if (rev100 <= 0) {
+        const msg = 'Kein Umsatz eingetragen – Score und Kennzahlen sind nicht aussagekräftig.';
+        redFlags.unshift(msg);
+        cons.unshift(msg);
+      }
 
       // Harte Red Flag: Anteil < 50 %
       if (d.share < 50) {
@@ -2037,7 +2111,7 @@
         profitMarginPct, ebitda100, ebitdaMarginPct,
         myRev, myProfit, myEbitda,
         totalInvest, loan, annuity, monthlyAnnuity, dscr, preTaxCashYear, preTaxCashMonth, estNetMonth,
-        modMaxPct, modWarnPct, priceToMyRevPct, fairPriceGuide, breakEvenRev,
+        modMaxPct, modWarnPct, priceToMyRevPct, fairPriceGuide, fairByProfit, breakEvenRev,
         dealScore, dealTitle, dealColor, pros, cons, redFlags,
         conceptFit, ksBreakdown
       };
@@ -2063,7 +2137,40 @@
       return `<span class="badge badge-red">${fmtPct(q)} · Hoch</span>`;
     }
 
+    const fmtK = v => v >= 1e6 ? `${decFmt.format(v / 1e6)} Mio. €` : `${eurFmt.format(Math.round(v / 1000))}k €`;
+
+    // Kaufpreis-Korridor auf Basis des Umsatzes (dein Anteil): grün / gelb / rot + Marker für den gewünschten Preis
+    function priceRangeHTML(a) {
+      if (a.isNew) return `<div class="pr-box"><div class="pr-title">Kaufpreis-Korridor</div><p class="pr-note">Bei Neugründung gibt es keinen Kaufpreis.</p></div>`;
+      if (a.myRev <= 0) return `<div class="pr-box"><div class="pr-title">Kaufpreis-Korridor</div><p class="pr-note">Trage den Gesamtumsatz ein, dann erscheint hier die Preisspanne.</p></div>`;
+      const gEnd = a.myRev * a.modMaxPct / 100;
+      const aEnd = a.myRev * a.modWarnPct / 100;
+      const max = Math.max(aEnd * 1.35, a.price * 1.1);
+      const pos = v => Math.min(100, Math.max(0, v / max * 100));
+      const cls = a.price <= gEnd ? 'green' : a.price <= aEnd ? 'amber' : 'red';
+      const txt = { green: 'im grünen Bereich', amber: 'im gelben Bereich (verhandeln)', red: 'im roten Bereich (zu teuer)' }[cls];
+      const diff = a.price > gEnd ? ` · ${fmtEur(a.price - gEnd)} über der Grün-Grenze` : (a.price > 0 ? ` · ${fmtEur(gEnd - a.price)} Luft bis zur Grün-Grenze` : '');
+      const mk = Math.min(88, Math.max(12, pos(a.price)));
+      return `
+        <div class="pr-box">
+          <div class="pr-title"><span>Kaufpreis-Korridor (Basis: Umsatz ${fmtEur(a.myRev)})</span><span class="badge badge-${cls}">${a.price > 0 ? txt : 'Kein Preis eingetragen'}</span></div>
+          <div class="pr-stage" role="img" aria-label="Kaufpreis ${fmtEur(a.price)} ${txt}">
+            ${a.price > 0 ? `<div class="pr-marker" style="left:${mk}%">Dein Preis ${fmtK(a.price)}</div>` : ''}
+            <div class="pr-track"><i class="pr-g" style="width:${pos(gEnd)}%"></i><i class="pr-y" style="width:${pos(aEnd) - pos(gEnd)}%"></i><i class="pr-r" style="flex:1"></i></div>
+            ${a.price > 0 ? `<div style="position:absolute;left:${pos(a.price)}%;top:40px;width:3px;height:22px;margin-left:-1.5px;background:var(--text);border-radius:2px;box-shadow:0 0 0 2px #fff;"></div>` : ''}
+          </div>
+          <div class="pr-axis"><span style="left:0;transform:none">0 €</span><span style="left:${pos(gEnd)}%">${fmtK(gEnd)}<br>${a.modMaxPct} %</span><span style="left:${pos(aEnd)}%">${fmtK(aEnd)}<br>${a.modWarnPct} %</span></div>
+          <p class="pr-note"><strong>Grün</strong> bis ${fmtEur(gEnd)} · <strong>Gelb</strong> bis ${fmtEur(aEnd)} · darüber <strong>Rot</strong> (Zustand „${esc(a.isNew ? 'Modern' : selectedModernity)}“). ${a.price > 0 ? `Dein Preis: ${fmtPct(a.priceToMyRevPct)} vom Umsatz${diff}.` : ''}${a.myProfit > 0 ? ` Ertragswert-Gegencheck (1,35 × Gewinn): ${fmtEur(a.fairByProfit)}.` : ''}</p>
+        </div>`;
+    }
+
+    let liveRaf = 0;
     function updateLive() {
+      if (liveRaf) return;
+      liveRaf = requestAnimationFrame(() => { liveRaf = 0; renderLive(); saveDraftSoon(); });
+    }
+
+    function renderLive() {
       const d = collectCurrentData();
       const a = analyzePractice(d);
 
@@ -2136,6 +2243,7 @@
         </div>
         ${pctNote}
       `;
+      document.getElementById('priceRangeLive').innerHTML = priceRangeHTML(a);
 
       // Manueller Gewinn lt. StB UI
       document.getElementById('autoProfitText').textContent = `${fmtEur(a.autoProfit100)} (${fmtPct(a.autoMarginPct)})`;
@@ -2395,6 +2503,8 @@
         </div>
       `;
 
+      document.getElementById('priceRangeEval').innerHTML = priceRangeHTML(a);
+
       // Hauptblock B: SVG Donut Chart
       const r = 46;
       const circ = 2 * Math.PI * r;
@@ -2464,6 +2574,7 @@
       else savedPractices.unshift(d);
 
       persistPractices();
+      try { localStorage.removeItem(DRAFT_KEY); } catch (e) {}
       showToast(`„${d.name}“ gespeichert`);
       switchTab(2);
     }
@@ -2510,7 +2621,10 @@
 
     function loadPracticeIntoForm(id, targetTab = 1) {
       const p = savedPractices.find(item => item.id === id);
-      if (!p) return;
+      if (p) fillForm(p, targetTab);
+    }
+
+    function fillForm(p, targetTab = 1) {
       currentId = p.id;
       document.getElementById('inName').value = p.name || '';
       document.getElementById('inDate').value = p.date || new Date().toISOString().slice(0, 10);
@@ -2573,13 +2687,18 @@
       showToast('Neue Praxis angelegt');
     }
 
+    let deleteTimer = null;
     function deletePractice(id) {
       if (pendingDeleteId !== id) {
         pendingDeleteId = id;
         renderCompare();
         showToast('Zum endgültigen Löschen erneut tippen');
+        clearTimeout(deleteTimer);
+        deleteTimer = setTimeout(() => { pendingDeleteId = null; renderCompare(); }, 4000);
         return;
       }
+      clearTimeout(deleteTimer);
+      if (currentId === id) { currentId = null; try { localStorage.removeItem(DRAFT_KEY); } catch (e) {} }
       savedPractices = savedPractices.filter(p => p.id !== id);
       pendingDeleteId = null;
       persistPractices();
@@ -2606,8 +2725,8 @@
             <div>
               <div class="field-label-row" style="margin-bottom:8px;">
                 <div>
-                  <div style="font-size:15px;font-weight:800;">${p.name}</div>
-                  <div class="field-hint">${p.form} · <strong>${p.share} %</strong> · ${p.date || ''}</div>
+                  <div style="font-size:15px;font-weight:800;">${esc(p.name)}</div>
+                  <div class="field-hint">${esc(p.form)} · <strong>${esc(p.share)} %</strong> · ${esc(p.date)}</div>
                 </div>
                 <span class="badge ${dealCls}">${a.dealScore}/100 Pkt.</span>
               </div>
@@ -2632,10 +2751,10 @@
                 </div>
               </div>
             </div>
-            <div class="btn-row">
-              <button type="button" class="btn-primary" style="flex:1;" onclick="loadPracticeIntoForm('${p.id}', 1)">Bearbeiten</button>
-              <button type="button" class="btn-outline" style="flex:1;" onclick="loadPracticeIntoForm('${p.id}', 2)">Ansehen</button>
-              <button type="button" class="btn-danger" onclick="deletePractice('${p.id}')">${isConfirm ? 'Sicher?' : 'Löschen'}</button>
+            <div class="btn-row" data-id="${esc(p.id)}">
+              <button type="button" class="btn-primary" style="flex:1;" data-act="edit">Bearbeiten</button>
+              <button type="button" class="btn-outline" style="flex:1;" data-act="view">Ansehen</button>
+              <button type="button" class="btn-danger" data-act="del">${isConfirm ? 'Sicher?' : 'Löschen'}</button>
             </div>
           </div>
         `;
@@ -2646,9 +2765,9 @@
         const dealCls = a.dealColor === 'green' ? 'badge-green' : a.dealColor === 'amber' ? 'badge-amber' : 'badge-red';
         return `
           <tr>
-            <td><strong>${p.name}</strong></td>
-            <td>${p.form}</td>
-            <td class="num">${p.share} %</td>
+            <td><strong>${esc(p.name)}</strong></td>
+            <td>${esc(p.form)}</td>
+            <td class="num">${esc(p.share)} %</td>
             <td class="num">${fmtEur(a.totalInvest)}</td>
             <td class="num">${fmtEur(a.rev100)}</td>
             <td class="num">${fmtEur(a.activeProfit100)} <small>(${a.isManualProfit ? 'man.' : 'auto'})</small></td>
@@ -2684,10 +2803,14 @@
         try {
           const parsed = JSON.parse(String(reader.result));
           if (!Array.isArray(parsed)) throw new Error('Ungültiges Format');
-          savedPractices = parsed;
+          const clean = parsed.map(sanitizePractice).filter(Boolean);
+          if (!clean.length) throw new Error('Keine gültigen Praxen');
+          const byId = new Map(savedPractices.map(p => [p.id, p]));
+          clean.forEach(p => byId.set(p.id, p));
+          savedPractices = [...byId.values()];
           persistPractices();
           renderCompare();
-          showToast(`${parsed.length} Praxen erfolgreich importiert`);
+          showToast(`${clean.length} Praxen importiert (zusammengeführt, nichts überschrieben außer gleiche IDs)`);
         } catch (err) {
           showToast('Fehler beim Importieren der JSON-Datei');
         }
@@ -2714,7 +2837,7 @@
         if (raw) {
           const parsed = JSON.parse(raw);
           if (Array.isArray(parsed) && parsed.length > 0) {
-            savedPractices = parsed;
+            savedPractices = parsed.map(sanitizePractice).filter(Boolean);
           }
         }
       } catch (e) {
@@ -2726,7 +2849,18 @@
         persistPractices();
       }
 
-      loadPracticeIntoForm(savedPractices[0].id, 1);
+      let draft = null;
+      try { draft = sanitizePractice(JSON.parse(localStorage.getItem(DRAFT_KEY) || 'null')); } catch (e) {}
+      if (draft) { fillForm(draft, 1); showToast('Letzter Entwurf wiederhergestellt'); }
+      else loadPracticeIntoForm(savedPractices[0].id, 1);
+
+      document.getElementById('compareCards').addEventListener('click', e => {
+        const btn = e.target.closest('button[data-act]');
+        const id = btn && btn.parentElement.dataset.id;
+        if (!id) return;
+        if (btn.dataset.act === 'del') deletePractice(id);
+        else loadPracticeIntoForm(id, btn.dataset.act === 'edit' ? 1 : 2);
+      });
     })();
   </script>
 </body>
