@@ -71,6 +71,15 @@
     .pr-axis span { position: absolute; transform: translateX(-50%); text-align: center; line-height: 1.2; }
     .pr-note { margin: 6px 0 0; font-size: 12px; color: var(--text-muted); }
 
+    .pr-axis2 { position: relative; height: 18px; font-size: 10.5px; color: var(--text-light); }
+    .pr-axis2 span { position: absolute; transform: translateX(-50%); white-space: nowrap; }
+    .pr-market { display: flex; gap: 3px; margin-top: 8px; }
+    .pr-market div { flex: 1; min-width: 0; background: #e2e8f0; border-radius: 6px; padding: 4px 1px; text-align: center; font-size: 10.5px; line-height: 1.25; }
+    .pr-market div.on { background: var(--primary); color: #fff; }
+    .pr-box details { margin-top: 8px; font-size: 12px; color: var(--text-muted); }
+    .pr-box summary { cursor: pointer; font-weight: 700; color: var(--primary); }
+    .pr-box ul { margin: 6px 0 0; padding-left: 18px; }
+
     :focus-visible { outline: 3px solid #38bdf8; outline-offset: 2px; }
 
     @media (prefers-reduced-motion: reduce) {
@@ -1504,6 +1513,19 @@
        ===================================================================== */
     const STORAGE_KEY = 'praxis_quick_check_st_ingbert_v8';
 
+    // Annahmen für das modifizierte Ertragswertverfahren (hier anpassbar)
+    const KALK_ZAHNARZTLOHN = 110000;   // kalkulatorischer Zahnarztlohn p.a. inkl. Altersvorsorge (üblich ca. 90–120k €)
+    const KAP_ZINS = 0.08;              // Kapitalisierungszins (Praxis-Risiko, Marktrisikoprämie nach Steuern 5–6,5 % + Zuschläge)
+    const SUBSTANZ_PAUSCHALE = 50000;   // pauschaler Substanzwert 100 % (Anlageverzeichnis prüfen!)
+    const IDZ_BUCKETS = [[0, 1e5, 21, '< 100k'], [1e5, 2e5, 29, '100–200k'], [2e5, 3e5, 23, '200–300k'], [3e5, 4e5, 14, '300–400k'], [4e5, 5e5, 6, '400–500k'], [5e5, Infinity, 7, '≥ 500k']];
+    const FORM_NOTES = {
+      'Einzelpraxisübernahme': ['Häufigste Gründungsform (2024: 67 % der Finanzierungsfälle), Preise gut vergleichbar.', 'Volle Alleinverantwortung und volles Risiko: Patientenbindung prüfen, Übergabephase/Mitarbeit des Abgebers (6–12 Monate) vertraglich vereinbaren.', 'Laut IDZ übersteigt das Angebot an Bestandspraxen die Nachfrage seit Jahren – starke Verhandlungsposition für Käufer.'],
+      'BAG-Übernahme': ['Risiko- und Kostenteilung (IDZ: Ø 429k €, Median 375k € je Inhaber).', 'Gesellschaftsvertrag prüfen: Gewinnverteilung, Abfindung beim Ausscheiden, Wettbewerbsverbot, Kündigungsfristen.', 'Mitspracherechte der Mitinhaber begrenzen die eigene Entscheidungsfreiheit.'],
+      'BAG-Einstieg': ['Geringste Investition (IDZ-Median 247k €), niedrigeres Einstiegsrisiko.', 'Bewertungsgrundlage des Anteils (Goodwill-Anteil, Substanz) und Stimmrechte vertraglich klären; Option auf Aufstockung des Anteils sichern.', 'Unter 50 % Beteiligung: kaum Mitsprache – im Score abgewertet.'],
+      'Einzelpraxisneugründung': ['Kein Goodwill zu bezahlen und freie Planung, aber höchste Investition (IDZ-Median 690k €).', 'Anlaufphase mit Verlustrisiko: Liquiditätsreserve für 12–24 Monate einplanen; Patientenstamm muss erst aufgebaut werden.', 'Nur etwa 7 % aller Gründungen sind Neugründungen – Übernahmen sind der Normalfall.'],
+      'BAG-Neugründung': ['Risiko wird geteilt (IDZ-Median 740k €, Streuung ±248k €), aber Anlaufverluste fallen ebenfalls an.', 'Gesellschaftsvertrag ist hier entscheidend (Kompetenzen, Exit-Regeln, Gewinnverteilung).', 'Sehr seltene Form (ca. 2 % der Fälle) – wenig Vergleichswerte.']
+    };
+
     const INVEST_BENCHMARKS = {
       'Einzelpraxisübernahme': {
         defaultShare: 100, isNew: false, median: 420000, mean: 450000, sd: 232000,
@@ -1920,7 +1942,18 @@
       // Fairer Kaufpreis-Richtwert (Ertragswert- & Modernitäts-Korridor)
       const fairByRev = myRev * (modMaxPct / 100);
       const fairByProfit = Math.max(0, myProfit * 1.35);
-      const fairPriceGuide = Math.round(Math.min(fairByRev, fairByProfit > 0 ? fairByProfit : fairByRev));
+      // Kaufpreis-Korridor = Minimum aus Umsatz-Korridor und modifiziertem Ertragswert (konservativ)
+      const af = n => (1 - Math.pow(1 + KAP_ZINS, -n)) / KAP_ZINS;
+      const substanz = SUBSTANZ_PAUSCHALE * shareFactor;
+      const uebergewinn = myProfit - KALK_ZAHNARZTLOHN;
+      const revG = myRev * modMaxPct / 100;
+      const revA = myRev * modWarnPct / 100;
+      const ertG = Math.max(0, uebergewinn) * af(3) + substanz;   // Ergebniszeitraum 3 Jahre
+      const ertA = Math.max(0, uebergewinn) * af(5) + substanz;   // Ergebniszeitraum 5 Jahre
+      const gEnd = myRev > 0 ? Math.min(revG, ertG) : 0;
+      const aEnd = myRev > 0 ? Math.min(revA, ertA) : 0;
+      const gBind = revG <= ertG ? 'Umsatz' : 'Ertrag';
+      const fairPriceGuide = Math.round(gEnd);
 
       // Break-even-Umsatz bei Neugründung (grober Anhaltspunkt für Kapitaldienst + 70k Lebenshaltung)
       const targetMargin = profitMarginPct > 10 ? (profitMarginPct / 100) : 0.30;
@@ -1994,10 +2027,10 @@
       // 3. Kaufpreis, Modernität & InvestMonitor 2024 (max 24 Pkt)
       maxScore += 24;
       if (!isNew) {
-        if (priceToMyRevPct <= modMaxPct) {
+        if (price <= gEnd) {
           rawScore += 12;
-          pros.push(`Kaufpreis (${fmtPct(priceToMyRevPct)} v. deinem Umsatz) fair für Zustand „${d.modernity}“ (≤ ${modMaxPct} %).`);
-        } else if (priceToMyRevPct <= modWarnPct) {
+          pros.push(`Kaufpreis (${fmtPct(priceToMyRevPct)} v. deinem Umsatz) fair für Zustand „${d.modernity}“ (Korridor bis ${fmtEur(gEnd)}).`);
+        } else if (price <= aEnd) {
           rawScore += 6;
           cons.push(`Kaufpreis (${fmtPct(priceToMyRevPct)} v. Umsatz) ambitioniert für „${d.modernity}“ – Richtwert ca. ${fmtEur(fairPriceGuide)}.`);
         } else {
@@ -2030,6 +2063,11 @@
           rawScore += 3;
           cons.push(`Ziel-Umsatz liegt unter dem geschätzten Break-even (${fmtEur(breakEvenRev)}).`);
         }
+      }
+
+      if (d.form === 'Einzelpraxisübernahme' && price > 0) {
+        if (price >= 300000) cons.push(`Kaufpreis (${fmtEur(price)}) im oberen Marktviertel: nur ca. 27 % der Einzelpraxisübernahmen kosten ≥ 300.000 € (IDZ 2024).`);
+        else if (price <= bm.priceMedian) pros.push(`Kaufpreis (${fmtEur(price)}) am/unter IDZ-Median für Einzelpraxisübernahmen (${fmtEur(bm.priceMedian)}).`);
       }
 
       // 4. Kapitaldienstdeckung (DSCR) & Netto-Liquidität (max 24 Pkt)
@@ -2111,7 +2149,7 @@
         profitMarginPct, ebitda100, ebitdaMarginPct,
         myRev, myProfit, myEbitda,
         totalInvest, loan, annuity, monthlyAnnuity, dscr, preTaxCashYear, preTaxCashMonth, estNetMonth,
-        modMaxPct, modWarnPct, priceToMyRevPct, fairPriceGuide, fairByProfit, breakEvenRev,
+        modMaxPct, modWarnPct, priceToMyRevPct, fairPriceGuide, fairByProfit, gEnd, aEnd, revG, revA, ertG, ertA, uebergewinn, gBind, substanz, breakEvenRev,
         dealScore, dealTitle, dealColor, pros, cons, redFlags,
         conceptFit, ksBreakdown
       };
@@ -2139,29 +2177,51 @@
 
     const fmtK = v => v >= 1e6 ? `${decFmt.format(v / 1e6)} Mio. €` : `${eurFmt.format(Math.round(v / 1000))}k €`;
 
-    // Kaufpreis-Korridor auf Basis des Umsatzes (dein Anteil): grün / gelb / rot + Marker für den gewünschten Preis
+    // Kaufpreis-Korridor: min(Umsatz-Korridor, modifizierter Ertragswert) + IDZ-Marktvergleich
     function priceRangeHTML(a) {
-      if (a.isNew) return `<div class="pr-box"><div class="pr-title">Kaufpreis-Korridor</div><p class="pr-note">Bei Neugründung gibt es keinen Kaufpreis.</p></div>`;
-      if (a.myRev <= 0) return `<div class="pr-box"><div class="pr-title">Kaufpreis-Korridor</div><p class="pr-note">Trage den Gesamtumsatz ein, dann erscheint hier die Preisspanne.</p></div>`;
-      const gEnd = a.myRev * a.modMaxPct / 100;
-      const aEnd = a.myRev * a.modWarnPct / 100;
-      const max = Math.max(aEnd * 1.35, a.price * 1.1);
+      const head = t => `<div class="pr-box"><div class="pr-title">Kaufpreis-Korridor</div><p class="pr-note">${t}</p></div>`;
+      if (a.isNew) return head('Bei Neugründung gibt es keinen Kaufpreis.');
+      if (a.myRev <= 0) return head('Trage den Gesamtumsatz ein, dann erscheint hier die Preisspanne.');
+      const gEnd = a.gEnd, aEnd = a.aEnd, med = a.bm.priceMedian, mean = a.bm.priceMean;
+      const max = Math.max(aEnd * 1.35, a.price * 1.1, med ? mean * 1.1 : 0, 1);
       const pos = v => Math.min(100, Math.max(0, v / max * 100));
       const cls = a.price <= gEnd ? 'green' : a.price <= aEnd ? 'amber' : 'red';
       const txt = { green: 'im grünen Bereich', amber: 'im gelben Bereich (verhandeln)', red: 'im roten Bereich (zu teuer)' }[cls];
-      const diff = a.price > gEnd ? ` · ${fmtEur(a.price - gEnd)} über der Grün-Grenze` : (a.price > 0 ? ` · ${fmtEur(gEnd - a.price)} Luft bis zur Grün-Grenze` : '');
+      const diff = a.price > gEnd ? `${fmtEur(a.price - gEnd)} über der Grün-Grenze` : `${fmtEur(gEnd - a.price)} Luft bis zur Grün-Grenze`;
       const mk = Math.min(88, Math.max(12, pos(a.price)));
+      const tick = v => `<div style="position:absolute;left:${pos(v)}%;top:38px;width:2px;height:22px;margin-left:-1px;background:rgba(15,23,42,.4);"></div>`;
+      const market = med ? `
+          <div class="pr-axis2"><span style="left:${Math.min(85, Math.max(15, pos(med)))}%">IDZ-Median ${fmtK(med)} · Ø ${fmtK(mean)}</span></div>
+          <div class="field-hint" style="margin-top:6px;">Marktvergleich Einzelpraxisübernahmen (IDZ/apoBank 2024) – Kaufpreisklassen, Anteil der Fälle:</div>
+          <div class="pr-market">${IDZ_BUCKETS.map(([lo, hi, p, l]) => `<div class="${a.price > 0 && a.price >= lo && a.price < hi ? 'on' : ''}"><b>${p} %</b><br>${l}</div>`).join('')}</div>` : '';
       return `
         <div class="pr-box">
-          <div class="pr-title"><span>Kaufpreis-Korridor (Basis: Umsatz ${fmtEur(a.myRev)})</span><span class="badge badge-${cls}">${a.price > 0 ? txt : 'Kein Preis eingetragen'}</span></div>
+          <div class="pr-title"><span>Kaufpreis-Korridor (Umsatz ${fmtEur(a.myRev)} · Ertrag)</span><span class="badge badge-${cls}">${a.price > 0 ? txt : 'Kein Preis eingetragen'}</span></div>
           <div class="pr-stage" role="img" aria-label="Kaufpreis ${fmtEur(a.price)} ${txt}">
             ${a.price > 0 ? `<div class="pr-marker" style="left:${mk}%">Dein Preis ${fmtK(a.price)}</div>` : ''}
             <div class="pr-track"><i class="pr-g" style="width:${pos(gEnd)}%"></i><i class="pr-y" style="width:${pos(aEnd) - pos(gEnd)}%"></i><i class="pr-r" style="flex:1"></i></div>
-            ${a.price > 0 ? `<div style="position:absolute;left:${pos(a.price)}%;top:40px;width:3px;height:22px;margin-left:-1.5px;background:var(--text);border-radius:2px;box-shadow:0 0 0 2px #fff;"></div>` : ''}
+            ${med ? tick(med) + tick(mean) : ''}
+            ${a.price > 0 ? `<div style="position:absolute;left:${pos(a.price)}%;top:36px;width:3px;height:26px;margin-left:-1.5px;background:var(--text);border-radius:2px;box-shadow:0 0 0 2px #fff;"></div>` : ''}
           </div>
-          <div class="pr-axis"><span style="left:0;transform:none">0 €</span><span style="left:${pos(gEnd)}%">${fmtK(gEnd)}<br>${a.modMaxPct} %</span><span style="left:${pos(aEnd)}%">${fmtK(aEnd)}<br>${a.modWarnPct} %</span></div>
-          <p class="pr-note"><strong>Grün</strong> bis ${fmtEur(gEnd)} · <strong>Gelb</strong> bis ${fmtEur(aEnd)} · darüber <strong>Rot</strong> (Zustand „${esc(a.isNew ? 'Modern' : selectedModernity)}“). ${a.price > 0 ? `Dein Preis: ${fmtPct(a.priceToMyRevPct)} vom Umsatz${diff}.` : ''}${a.myProfit > 0 ? ` Ertragswert-Gegencheck (1,35 × Gewinn): ${fmtEur(a.fairByProfit)}.` : ''}</p>
+          <div class="pr-axis"><span style="left:0;transform:none">0 €</span><span style="left:${pos(gEnd)}%">${fmtK(gEnd)}<br>grün bis</span><span style="left:${Math.min(94, pos(aEnd))}%">${fmtK(aEnd)}<br>gelb bis</span></div>
+          ${market}
+          <p class="pr-note"><strong>Grün</strong> bis ${fmtEur(gEnd)} (begrenzt durch ${a.gBind}) · <strong>Gelb</strong> bis ${fmtEur(aEnd)} · darüber <strong>Rot</strong>.${a.price > 0 ? ` Dein Preis: ${fmtEur(a.price)} = ${fmtPct(a.priceToMyRevPct)} vom Umsatz, ${diff}.` : ''}</p>
+          <details>
+            <summary>So wird der Korridor berechnet</summary>
+            <ul>
+              <li><strong>Umsatz-Korridor</strong> (Zustand ${esc(selectedModernity)}): grün ≤ ${a.modMaxPct} %, gelb ≤ ${a.modWarnPct} % deines Umsatzanteils → ${fmtEur(a.revG)} / ${fmtEur(a.revA)}. Reine Faustformel, die Rechtsprechung lehnt Umsatzmethoden als alleinige Basis ab.</li>
+              <li><strong>Modifiziertes Ertragswertverfahren</strong> (gilt als Standard bei Zahnarztpraxen): dein Gewinnanteil ${fmtEur(a.myProfit)} − kalk. Zahnarztlohn ${fmtEur(KALK_ZAHNARZTLOHN)} = Übergewinn ${fmtEur(a.uebergewinn)}; × ${decFmt.format((1 - Math.pow(1 + KAP_ZINS, -3)) / KAP_ZINS)} (3 J., ${Math.round(KAP_ZINS * 100)} %) + pauschaler Substanzwert ${fmtEur(a.substanz)} = ${fmtEur(a.ertG)} (grün); bei 5 Jahren ${fmtEur(a.ertA)} (gelb).</li>
+              <li><strong>Korridor = jeweils der niedrigere Wert</strong> beider Methoden (konservativ). Die Annahmen (Zahnarztlohn, Zins, Substanzwert) stehen oben im Code und ersetzen kein Wertgutachten – Anlageverzeichnis, Standort und Patientenstamm prüfen lassen.</li>
+            </ul>
+          </details>
         </div>`;
+    }
+
+    // Betriebswirtschaftliche Einschätzung der Einstiegsform
+    function formAssessmentHTML(d) {
+      const notes = FORM_NOTES[d.form];
+      if (!notes) return '';
+      return `<div class="pr-box"><div class="pr-title">Einschätzung Einstiegsform: ${esc(d.form)}</div><ul style="margin:0;padding-left:18px;font-size:12.5px;">${notes.map(n => `<li style="margin-bottom:4px;">${n}</li>`).join('')}</ul><p class="pr-note">Orientierungshilfe auf Basis IDZ/apoBank 2024 – keine Rechts-, Steuer- oder Finanzberatung.</p></div>`;
     }
 
     let liveRaf = 0;
@@ -2209,7 +2269,7 @@
 
       // InvestMonitor & Finanzierung Live-Box
       const imCls = a.totalInvest <= a.bm.median ? 'badge-green' : a.totalInvest <= a.bm.mean ? 'badge-amber' : 'badge-red';
-      const prCls = a.priceToMyRevPct <= a.modMaxPct ? 'badge-green' : a.priceToMyRevPct <= a.modWarnPct ? 'badge-amber' : 'badge-red';
+      const prCls = a.price <= a.gEnd ? 'badge-green' : a.price <= a.aEnd ? 'badge-amber' : 'badge-red';
       const pctNote = (!a.isNew && d.form === 'Einzelpraxisübernahme')
         ? `<div class="field-hint" style="margin-top:8px;"><strong>Kaufpreis-Perzentil (IDZ 2024):</strong> ${getSinglePracticePricePercentile(a.price)}</div>`
         : '';
@@ -2228,7 +2288,7 @@
           <div class="kpi-tile">
             <div class="kpi-label">Kaufpreis / Umsatz</div>
             <div class="kpi-val">${a.isNew ? '–' : fmtPct(a.priceToMyRevPct)}</div>
-            <div class="kpi-sub">${a.isNew ? 'Neugründung' : `<span class="badge ${prCls}">Ziel ≤ ${a.modMaxPct} %</span>`}</div>
+            <div class="kpi-sub">${a.isNew ? 'Neugründung' : `<span class="badge ${prCls}">Ziel ≤ ${fmtK(a.gEnd)}</span>`}</div>
           </div>
           <div class="kpi-tile">
             <div class="kpi-label">Kreditbedarf</div>
@@ -2503,7 +2563,7 @@
         </div>
       `;
 
-      document.getElementById('priceRangeEval').innerHTML = priceRangeHTML(a);
+      document.getElementById('priceRangeEval').innerHTML = priceRangeHTML(a) + formAssessmentHTML(d);
 
       // Hauptblock B: SVG Donut Chart
       const r = 46;
