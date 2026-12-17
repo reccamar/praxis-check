@@ -3,14 +3,18 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Praxis-Quick-Check – Raum St. Ingbert</title>
+  <meta name="theme-color" content="#0f4c5c" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <title>Praxis-Quick-Check &amp; BWA-Analyzer – St. Ingbert</title>
   <style>
     :root {
       --petrol: #0f4c5c;
       --petrol-dark: #0a3642;
       --petrol-light: #e6f2f5;
+      --teal: #0d9488;
       --slate-900: #0f172a;
       --slate-800: #1e293b;
+      --slate-700: #334155;
       --slate-600: #475569;
       --slate-500: #64748b;
       --slate-300: #cbd5e1;
@@ -19,57 +23,57 @@
       --bg: #f8fafc;
       --white: #ffffff;
       --green: #10b981;
-      --green-dark: #059669;
+      --green-dark: #047857;
       --green-bg: #ecfdf5;
+      --green-border: #a7f3d0;
       --red: #ef4444;
-      --red-dark: #dc2626;
+      --red-dark: #b91c1c;
       --red-bg: #fef2f2;
+      --red-border: #fecaca;
       --amber: #f59e0b;
-      --amber-dark: #d97706;
+      --amber-dark: #b45309;
       --amber-bg: #fffbeb;
+      --amber-border: #fde68a;
       --radius: 14px;
-      --shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+      --shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
     }
 
-    * {
-      box-sizing: border-box;
-      -webkit-tap-highlight-color: transparent;
-    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 
     body {
       margin: 0;
-      padding: 0 0 100px 0;
+      padding: 0 0 112px 0;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
       background-color: var(--bg);
       color: var(--slate-800);
       line-height: 1.45;
     }
 
-    /* Header & Tabs */
+    /* Header & 3 Tabs */
     .app-header {
-      background: linear-gradient(135deg, var(--slate-800), var(--petrol));
+      background: linear-gradient(135deg, var(--slate-900), var(--petrol));
       color: var(--white);
       position: sticky;
       top: 0;
       z-index: 40;
-      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.12);
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.16);
     }
 
     .header-inner {
-      max-width: 900px;
+      max-width: 960px;
       margin: 0 auto;
-      padding: 14px 16px 0 16px;
+      padding: 12px 14px 0 14px;
     }
 
     .header-top {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
 
     .brand-kicker {
-      font-size: 11px;
+      font-size: 10.5px;
       text-transform: uppercase;
       letter-spacing: 0.08em;
       color: #99d5e0;
@@ -77,32 +81,33 @@
     }
 
     .brand-title {
-      font-size: 20px;
+      font-size: 19px;
       font-weight: 800;
       margin: 2px 0 0 0;
       letter-spacing: -0.02em;
     }
 
     .tabs {
-      display: flex;
-      gap: 8px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
     }
 
     .tab-btn {
-      flex: 1;
       background: rgba(255, 255, 255, 0.1);
-      color: rgba(255, 255, 255, 0.8);
+      color: rgba(255, 255, 255, 0.86);
       border: none;
       border-radius: 10px 10px 0 0;
-      padding: 12px 10px;
-      font-size: 14px;
+      padding: 11px 6px;
+      font-size: 13px;
       font-weight: 700;
       cursor: pointer;
-      transition: all 0.2s ease;
+      transition: all 0.16s ease;
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 6px;
+      gap: 5px;
+      white-space: nowrap;
     }
 
     .tab-btn.active {
@@ -113,27 +118,25 @@
     .tab-badge {
       background: var(--petrol);
       color: var(--white);
-      font-size: 11px;
-      padding: 2px 7px;
+      font-size: 10.5px;
+      padding: 1px 6px;
       border-radius: 999px;
-      font-weight: 700;
+      font-weight: 800;
     }
 
     .tab-btn:not(.active) .tab-badge {
-      background: rgba(255, 255, 255, 0.2);
+      background: rgba(255, 255, 255, 0.22);
       color: var(--white);
     }
 
-    /* Main Container */
+    /* Container */
     .container {
-      max-width: 900px;
+      max-width: 960px;
       margin: 0 auto;
-      padding: 16px;
+      padding: 14px;
     }
 
-    .hidden {
-      display: none !important;
-    }
+    .hidden { display: none !important; }
 
     /* Cards */
     .card {
@@ -141,20 +144,21 @@
       border-radius: var(--radius);
       border: 1px solid var(--slate-200);
       box-shadow: var(--shadow);
-      padding: 18px;
-      margin-bottom: 16px;
+      padding: 16px;
+      margin-bottom: 14px;
     }
 
     .card-header {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
       gap: 8px;
+      flex-wrap: wrap;
     }
 
     .card-title {
-      font-size: 16px;
+      font-size: 15.5px;
       font-weight: 800;
       color: var(--slate-900);
       margin: 0;
@@ -169,33 +173,41 @@
       background: var(--petrol);
       border-radius: 4px;
       display: inline-block;
+      flex-shrink: 0;
     }
 
-    /* Minimal Text Input */
-    .input-group {
+    /* Inputs */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
       margin-bottom: 14px;
+    }
+
+    @media (min-width: 560px) {
+      .grid-2 { grid-template-columns: 2fr 1fr; }
     }
 
     .input-label {
       display: block;
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 700;
       color: var(--slate-600);
-      margin-bottom: 6px;
+      margin-bottom: 5px;
       text-transform: uppercase;
       letter-spacing: 0.03em;
     }
 
     .text-input {
       width: 100%;
-      height: 48px;
-      padding: 0 14px;
+      height: 46px;
+      padding: 0 12px;
       border: 1.5px solid var(--slate-300);
       border-radius: 10px;
-      font-size: 15px;
+      font-size: 14.5px;
       color: var(--slate-900);
       background: var(--bg);
-      transition: border-color 0.15s;
+      font-family: inherit;
     }
 
     .text-input:focus {
@@ -204,56 +216,118 @@
       background: var(--white);
     }
 
-    /* Type Toggles */
-    .toggle-grid {
+    /* Toggle Grids */
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    @media (min-width: 640px) {
+      .form-grid { grid-template-columns: repeat(5, 1fr); }
+    }
+
+    .toggle-grid-3 {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 8px;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
 
     .toggle-btn {
-      min-height: 48px;
+      min-height: 52px;
       border: 1.5px solid var(--slate-200);
       background: var(--bg);
-      color: var(--slate-600);
-      border-radius: 10px;
-      font-size: 13px;
+      color: var(--slate-700);
+      border-radius: 11px;
+      font-size: 12.5px;
       font-weight: 700;
       cursor: pointer;
-      transition: all 0.15s;
-      padding: 8px 4px;
+      transition: all 0.14s;
+      padding: 8px 6px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      line-height: 1.25;
+    }
+
+    .toggle-btn small {
+      font-size: 10px;
+      font-weight: 500;
+      opacity: 0.82;
+      margin-top: 2px;
     }
 
     .toggle-btn.active {
       background: var(--petrol);
       color: var(--white);
       border-color: var(--petrol);
-      box-shadow: 0 2px 6px rgba(15, 76, 92, 0.25);
+      box-shadow: 0 3px 8px rgba(15, 76, 92, 0.24);
     }
 
-    /* Number Steppers */
+    .toggle-btn.mod-modern.active { background: var(--green-dark); border-color: var(--green-dark); }
+    .toggle-btn.mod-solid.active { background: var(--petrol); border-color: var(--petrol); }
+    .toggle-btn.mod-old.active { background: var(--amber-dark); border-color: var(--amber-dark); }
+
+    /* Quick Pills */
+    .quick-pills {
+      display: flex;
+      gap: 6px;
+      margin-top: 8px;
+      flex-wrap: wrap;
+    }
+
+    .pill-btn {
+      flex: 1;
+      min-width: 48px;
+      height: 34px;
+      border: 1px solid var(--slate-300);
+      background: var(--white);
+      color: var(--slate-700);
+      border-radius: 8px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .pill-btn.active {
+      background: var(--petrol-light);
+      color: var(--petrol);
+      border-color: var(--petrol);
+    }
+
+    /* Steppers */
     .stepper-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(155px, 1fr));
-      gap: 12px;
+      grid-template-columns: repeat(auto-fill, minmax(185px, 1fr));
+      gap: 10px;
     }
 
     .stepper-box {
       background: var(--bg);
       border: 1px solid var(--slate-200);
       border-radius: 12px;
-      padding: 10px;
+      padding: 11px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
     }
 
+    .stepper-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 6px;
+      margin-bottom: 2px;
+    }
+
     .stepper-label {
-      font-size: 12px;
+      font-size: 12.5px;
       font-weight: 700;
       color: var(--slate-800);
-      margin-bottom: 2px;
     }
 
     .stepper-sub {
@@ -262,19 +336,27 @@
       margin-bottom: 8px;
     }
 
+    .ampel-dot {
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
     .stepper-controls {
       display: flex;
       align-items: center;
-      gap: 4px;
+      gap: 5px;
     }
 
     .step-btn {
-      width: 40px;
+      width: 42px;
       height: 44px;
       border: 1px solid var(--slate-300);
       background: var(--white);
       color: var(--slate-800);
-      border-radius: 8px;
+      border-radius: 9px;
       font-size: 20px;
       font-weight: 700;
       cursor: pointer;
@@ -285,18 +367,15 @@
       user-select: none;
     }
 
-    .step-btn:active {
-      background: var(--slate-200);
-      transform: scale(0.96);
-    }
+    .step-btn:active { background: var(--slate-200); transform: scale(0.96); }
 
     .step-input {
       width: 100%;
       height: 44px;
       text-align: center;
       border: 1px solid var(--slate-300);
-      border-radius: 8px;
-      font-size: 16px;
+      border-radius: 9px;
+      font-size: 15.5px;
       font-weight: 800;
       color: var(--slate-900);
       background: var(--white);
@@ -304,50 +383,130 @@
     }
 
     .step-input::-webkit-outer-spin-button,
-    .step-input::-webkit-inner-spin-button {
-      -webkit-appearance: none;
-      margin: 0;
-    }
+    .step-input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
 
-    /* Live Room Badge */
-    .room-badge-bar {
-      margin-top: 14px;
-      padding: 10px 14px;
+    /* Status & Badges */
+    .status-bar {
+      margin-top: 10px;
+      padding: 10px 12px;
       border-radius: 10px;
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 700;
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 10px;
+      line-height: 1.35;
+    }
+
+    .badge-green { background: var(--green-bg); color: var(--green-dark); border: 1px solid var(--green-border); }
+    .badge-teal { background: var(--petrol-light); color: var(--petrol); border: 1px solid #b8dce5; }
+    .badge-amber { background: var(--amber-bg); color: var(--amber-dark); border: 1px solid var(--amber-border); }
+    .badge-red { background: var(--red-bg); color: var(--red-dark); border: 1px solid var(--red-border); }
+    .badge-neutral { background: var(--slate-100); color: var(--slate-700); border: 1px solid var(--slate-200); }
+
+    /* Preview Boxes */
+    .preview-box {
+      margin-top: 12px;
+      border-radius: 12px;
+      border: 1.5px solid var(--slate-200);
+      background: var(--bg);
+      padding: 12px;
+    }
+
+    .preview-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+    }
+
+    .preview-title {
+      font-size: 11.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--petrol);
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
       gap: 8px;
     }
 
-    .badge-green { background: var(--green-bg); color: var(--green-dark); border: 1px solid #a7f3d0; }
-    .badge-amber { background: var(--amber-bg); color: var(--amber-dark); border: 1px solid #fde68a; }
-    .badge-red { background: var(--red-bg); color: var(--red-dark); border: 1px solid #fecaca; }
+    .kpi-cell {
+      background: var(--white);
+      border: 1px solid var(--slate-200);
+      border-radius: 9px;
+      padding: 9px 10px;
+    }
 
-    /* Progress Bar */
+    .kpi-label {
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--slate-500);
+      text-transform: uppercase;
+    }
+
+    .kpi-val {
+      font-size: 15.5px;
+      font-weight: 900;
+      color: var(--slate-900);
+      margin-top: 2px;
+    }
+
+    .kpi-sub {
+      font-size: 10.5px;
+      color: var(--slate-600);
+      margin-top: 2px;
+      line-height: 1.3;
+    }
+
+    /* Accordion */
+    .accordion-btn {
+      width: 100%;
+      min-height: 44px;
+      background: var(--bg);
+      border: 1.5px dashed var(--slate-300);
+      border-radius: 11px;
+      color: var(--slate-700);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      margin-top: 12px;
+    }
+
+    .accordion-body { margin-top: 10px; }
+
+    /* Questions */
     .progress-wrap {
       background: var(--white);
       border-radius: var(--radius);
       border: 1px solid var(--slate-200);
-      padding: 12px 16px;
-      margin-bottom: 16px;
+      padding: 12px 14px;
+      margin-bottom: 12px;
       box-shadow: var(--shadow);
     }
 
     .progress-top {
       display: flex;
       justify-content: space-between;
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 700;
       color: var(--slate-800);
-      margin-bottom: 8px;
+      margin-bottom: 7px;
     }
 
     .progress-track {
       width: 100%;
-      height: 10px;
+      height: 9px;
       background: var(--slate-200);
       border-radius: 999px;
       overflow: hidden;
@@ -358,112 +517,66 @@
       background: var(--petrol);
       border-radius: 999px;
       transition: width 0.25s ease;
-      width: 0%;
     }
 
-    /* Question Items */
     .q-item {
-      padding: 14px 0;
+      padding: 12px 0;
       border-bottom: 1px solid var(--slate-100);
     }
-
-    .q-item:last-child {
-      border-bottom: none;
-      padding-bottom: 0;
-    }
+    .q-item:last-child { border-bottom: none; padding-bottom: 0; }
 
     .q-text {
-      font-size: 15px;
+      font-size: 14px;
       font-weight: 600;
       color: var(--slate-900);
-      margin-bottom: 10px;
+      margin-bottom: 9px;
     }
 
     .q-code {
       display: inline-block;
-      font-size: 11px;
+      font-size: 10.5px;
       font-weight: 800;
       color: var(--petrol);
       background: var(--petrol-light);
       padding: 2px 6px;
       border-radius: 6px;
       margin-right: 6px;
-      vertical-align: middle;
     }
 
     .yn-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 10px;
+      gap: 8px;
     }
 
     .yn-btn {
-      min-height: 50px;
-      border-radius: 12px;
+      min-height: 46px;
+      border-radius: 10px;
       border: 2px solid var(--slate-200);
       background: var(--white);
       color: var(--slate-600);
-      font-size: 15px;
+      font-size: 14.5px;
       font-weight: 800;
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
       gap: 6px;
-      transition: all 0.12s ease;
-      user-select: none;
+      transition: all 0.12s;
     }
 
-    .yn-btn:active {
-      transform: scale(0.98);
-    }
-
-    .yn-btn.yes-active {
-      background: var(--green);
-      border-color: var(--green);
-      color: var(--white);
-      box-shadow: 0 3px 8px rgba(16, 185, 129, 0.3);
-    }
-
-    .yn-btn.no-active {
-      background: var(--red);
-      border-color: var(--red);
-      color: var(--white);
-      box-shadow: 0 3px 8px rgba(239, 68, 68, 0.3);
-    }
-
-    /* Accordion Note */
-    .accordion-btn {
-      width: 100%;
-      min-height: 48px;
-      background: var(--white);
-      border: 1.5px dashed var(--slate-300);
-      border-radius: var(--radius);
-      color: var(--slate-600);
-      font-size: 14px;
-      font-weight: 700;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      margin-bottom: 16px;
-    }
-
-    .accordion-content {
-      margin-top: -8px;
-      margin-bottom: 16px;
-    }
+    .yn-btn.yes-active { background: var(--green); border-color: var(--green); color: var(--white); }
+    .yn-btn.no-active { background: var(--red); border-color: var(--red); color: var(--white); }
 
     .note-textarea {
       width: 100%;
-      padding: 12px;
+      padding: 11px;
       border: 1.5px solid var(--slate-300);
-      border-radius: 12px;
+      border-radius: 10px;
       font-family: inherit;
-      font-size: 14px;
+      font-size: 13.5px;
       resize: vertical;
-      min-height: 76px;
+      min-height: 70px;
     }
 
     /* Sticky Bottom Bar */
@@ -472,150 +585,163 @@
       bottom: 0;
       left: 0;
       right: 0;
-      background: rgba(255, 255, 255, 0.96);
+      background: rgba(255, 255, 255, 0.97);
       backdrop-filter: blur(8px);
       border-top: 1px solid var(--slate-200);
-      box-shadow: 0 -4px 16px rgba(15, 23, 42, 0.08);
+      box-shadow: 0 -4px 16px rgba(15, 23, 42, 0.09);
       z-index: 50;
-      padding: 12px 16px;
+      padding: 9px 14px;
     }
 
     .sticky-inner {
-      max-width: 900px;
+      max-width: 960px;
       margin: 0 auto;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-    }
-
-    .live-score-box {
-      display: flex;
-      flex-direction: column;
-    }
-
-    .live-score-label {
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--slate-500);
-      text-transform: uppercase;
-    }
-
-    .live-score-val {
-      font-size: 22px;
-      font-weight: 900;
-      color: var(--petrol);
-      line-height: 1.1;
-    }
-
-    .btn-primary {
-      min-height: 50px;
-      padding: 0 20px;
-      background: var(--petrol);
-      color: var(--white);
-      border: none;
-      border-radius: 12px;
-      font-size: 15px;
-      font-weight: 800;
-      cursor: pointer;
-      box-shadow: 0 3px 10px rgba(15, 76, 92, 0.3);
-      transition: background 0.15s;
-    }
-
-    .btn-primary:hover {
-      background: var(--petrol-dark);
-    }
-
-    .btn-secondary {
-      min-height: 48px;
-      padding: 0 16px;
-      background: var(--slate-100);
-      color: var(--slate-800);
-      border: 1px solid var(--slate-300);
-      border-radius: 12px;
-      font-size: 14px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    /* Result View */
-    .gauge-wrap {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      text-align: center;
-      padding: 10px 0;
-    }
-
-    .gauge-svg {
-      width: 170px;
-      height: 170px;
-    }
-
-    .verdict-pill {
-      display: inline-block;
-      margin-top: 10px;
-      padding: 8px 18px;
-      border-radius: 999px;
-      font-size: 15px;
-      font-weight: 800;
-    }
-
-    .bar-row {
-      margin-bottom: 12px;
-    }
-
-    .bar-row-top {
-      display: flex;
-      justify-content: space-between;
-      font-size: 13px;
-      font-weight: 700;
-      margin-bottom: 5px;
-    }
-
-    .bar-track {
-      width: 100%;
-      height: 12px;
-      background: var(--slate-100);
-      border-radius: 999px;
-      overflow: hidden;
-    }
-
-    .bar-fill {
-      height: 100%;
-      border-radius: 999px;
-      transition: width 0.4s ease;
-    }
-
-    .kpi-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
       gap: 10px;
     }
 
-    .kpi-card {
-      padding: 12px;
-      border-radius: 12px;
-      border: 1px solid var(--slate-200);
-      background: var(--bg);
+    .live-metrics {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
     }
 
-    .kpi-title {
-      font-size: 11px;
-      font-weight: 700;
-      text-transform: uppercase;
-      color: var(--slate-500);
-    }
+    .live-block { display: flex; flex-direction: column; }
+    .live-lbl { font-size: 9.5px; font-weight: 800; color: var(--slate-500); text-transform: uppercase; }
+    .live-val { font-size: 14px; font-weight: 900; line-height: 1.2; }
 
-    .kpi-val {
-      font-size: 16px;
+    .btn-primary {
+      min-height: 48px;
+      padding: 0 16px;
+      background: var(--petrol);
+      color: var(--white);
+      border: none;
+      border-radius: 11px;
+      font-size: 14px;
       font-weight: 800;
-      margin: 4px 0 2px 0;
+      cursor: pointer;
+      box-shadow: 0 3px 10px rgba(15, 76, 92, 0.25);
+      flex-shrink: 0;
     }
 
-    .kpi-hint {
+    .btn-secondary {
+      min-height: 42px;
+      padding: 0 12px;
+      background: var(--slate-100);
+      color: var(--slate-800);
+      border: 1px solid var(--slate-300);
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-small {
+      min-height: 34px;
+      padding: 0 10px;
+      background: var(--petrol-light);
+      color: var(--petrol);
+      border: 1px solid #b8dce5;
+      border-radius: 8px;
       font-size: 12px;
-      color: var(--slate-600);
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* TAB 2: AUSWERTUNG */
+    .deal-banner {
+      border-radius: var(--radius);
+      padding: 18px;
+      margin-bottom: 14px;
+      color: var(--white);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.14);
+    }
+
+    .deal-very-good { background: linear-gradient(135deg, #047857, #10b981); }
+    .deal-good { background: linear-gradient(135deg, #0f4c5c, #0d9488); }
+    .deal-borderline { background: linear-gradient(135deg, #b45309, #f59e0b); }
+    .deal-bad { background: linear-gradient(135deg, #991b1b, #ef4444); }
+
+    .deal-kicker { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; opacity: 0.9; }
+    .deal-title { font-size: 22px; font-weight: 900; margin: 3px 0; letter-spacing: -0.01em; }
+    .deal-sub { font-size: 13px; opacity: 0.92; }
+
+    .deal-score-circle {
+      width: 76px;
+      height: 76px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.18);
+      border: 3px solid rgba(255, 255, 255, 0.7);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .deal-score-num { font-size: 24px; font-weight: 900; line-height: 1; }
+    .deal-score-lbl { font-size: 10px; font-weight: 700; opacity: 0.9; }
+
+    /* BWA Waterfall Table */
+    .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    .bwa-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.5px;
+      min-width: 340px;
+    }
+    .bwa-table th {
+      background: var(--slate-100);
+      color: var(--slate-700);
+      font-weight: 800;
+      text-align: left;
+      padding: 8px 9px;
+      border-bottom: 2px solid var(--slate-200);
+    }
+    .bwa-table th.num, .bwa-table td.num { text-align: right; white-space: nowrap; }
+    .bwa-table td {
+      padding: 8px 9px;
+      border-bottom: 1px solid var(--slate-100);
+    }
+    .bwa-table tr.row-highlight {
+      background: var(--petrol-light);
+      font-weight: 800;
+      color: var(--slate-900);
+    }
+    .bwa-table tr.row-net {
+      background: var(--green-bg);
+      font-weight: 900;
+      color: var(--green-dark);
+    }
+    .bwa-table tr.row-neg {
+      background: var(--red-bg);
+      font-weight: 900;
+      color: var(--red-dark);
+    }
+
+    /* Insights & Red Flags */
+    .red-flag-box {
+      background: var(--red-bg);
+      border: 2px solid var(--red);
+      border-radius: var(--radius);
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+
+    .red-flag-title {
+      font-size: 13.5px;
+      font-weight: 900;
+      color: var(--red-dark);
+      text-transform: uppercase;
+      margin: 0 0 6px 0;
     }
 
     .insight-list {
@@ -624,158 +750,84 @@
       margin: 0;
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 7px;
     }
 
     .insight-item {
-      padding: 10px 12px;
-      border-radius: 10px;
-      font-size: 13px;
+      padding: 9px 11px;
+      border-radius: 9px;
+      font-size: 12.5px;
+      line-height: 1.4;
     }
 
-    .insight-good {
-      background: var(--green-bg);
-      border: 1px solid #a7f3d0;
-      color: #065f46;
-    }
+    .insight-good { background: var(--green-bg); border: 1px solid var(--green-border); color: #065f46; }
+    .insight-risk { background: var(--red-bg); border: 1px solid var(--red-border); color: #991b1b; }
+    .insight-info { background: var(--amber-bg); border: 1px solid var(--amber-border); color: #92400e; }
 
-    .insight-risk {
-      background: var(--red-bg);
-      border: 1px solid #fecaca;
-      color: #991b1b;
+    /* Gauge & Bars */
+    .gauge-row {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+      justify-content: center;
     }
+    .gauge-svg { width: 136px; height: 136px; flex-shrink: 0; }
+    .bars-col { flex: 1; min-width: 220px; }
+    .bar-row { margin-bottom: 10px; }
+    .bar-row-top { display: flex; justify-content: space-between; font-size: 12.5px; font-weight: 700; margin-bottom: 4px; }
+    .bar-track { width: 100%; height: 10px; background: var(--slate-100); border-radius: 999px; overflow: hidden; }
+    .bar-fill { height: 100%; border-radius: 999px; transition: width 0.35s ease; }
 
-    .result-actions {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin-top: 16px;
-    }
-
-    /* Comparison View */
+    /* TAB 3: COMPARE */
     .compare-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-      gap: 14px;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
     }
 
     .compare-card {
       background: var(--white);
       border: 1px solid var(--slate-200);
       border-radius: var(--radius);
-      padding: 16px;
+      padding: 14px;
       box-shadow: var(--shadow);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
     }
 
-    .compare-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 8px;
-      margin-bottom: 12px;
-    }
-
-    .compare-score {
-      font-size: 22px;
-      font-weight: 900;
-      padding: 4px 10px;
-      border-radius: 10px;
-      flex-shrink: 0;
-    }
-
-    .compare-metrics {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      margin-bottom: 12px;
-      font-size: 12px;
-    }
-
-    .metric-pill {
-      background: var(--bg);
-      padding: 8px;
-      border-radius: 8px;
-      border: 1px solid var(--slate-200);
-    }
-
-    .metric-pill span {
-      display: block;
-      color: var(--slate-500);
-      font-size: 11px;
-    }
-
-    .metric-pill strong {
-      color: var(--slate-900);
-      font-size: 13px;
-    }
-
-    .compare-risks {
-      font-size: 12px;
-      color: var(--red-dark);
-      background: var(--red-bg);
-      padding: 8px 10px;
-      border-radius: 8px;
-      margin-bottom: 12px;
-    }
-
-    .compare-actions {
-      display: flex;
-      gap: 8px;
-    }
-
-    .compare-actions button {
-      flex: 1;
-      min-height: 42px;
-      border-radius: 8px;
-      font-size: 13px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .btn-open {
-      background: var(--petrol-light);
-      color: var(--petrol);
-      border: 1px solid #b8dce5;
-    }
-
-    .btn-del {
-      background: var(--white);
-      color: var(--red-dark);
-      border: 1px solid #fecaca;
-    }
+    .compare-actions { display: flex; gap: 8px; margin-top: 10px; }
+    .compare-actions button { flex: 1; min-height: 40px; border-radius: 9px; font-size: 12.5px; font-weight: 700; cursor: pointer; }
+    .btn-open { background: var(--petrol-light); color: var(--petrol); border: 1px solid #b8dce5; }
+    .btn-del { background: var(--white); color: var(--red-dark); border: 1px solid var(--red-border); }
 
     /* Toast */
     .toast {
       position: fixed;
-      top: 76px;
+      top: 72px;
       left: 50%;
       transform: translateX(-50%);
       background: var(--slate-900);
       color: var(--white);
-      padding: 10px 18px;
+      padding: 9px 16px;
       border-radius: 999px;
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 700;
       z-index: 100;
-      box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.22);
       opacity: 0;
       pointer-events: none;
-      transition: opacity 0.25s;
+      transition: opacity 0.2s;
+      white-space: nowrap;
     }
+    .toast.show { opacity: 1; }
 
-    .toast.show {
-      opacity: 1;
-    }
-
-    /* Print CSS */
     @media print {
       body { background: #fff; padding: 0; }
       .app-header, .sticky-bottom, .no-print { display: none !important; }
-      .card { box-shadow: none; border: 1px solid #cbd5e1; break-inside: avoid; }
-      .container { max-width: 100%; padding: 0; }
+      .card, .deal-banner, .red-flag-box { box-shadow: none; break-inside: avoid; }
     }
   </style>
 </head>
@@ -783,345 +835,600 @@
 
   <div id="toast" class="toast">Gespeichert</div>
 
-  <!-- Header -->
+  <!-- Header & 3 Tabs -->
   <header class="app-header">
     <div class="header-inner">
       <div class="header-top">
         <div>
-          <div class="brand-kicker">Raum St. Ingbert · 2-Minuten-Bewertung</div>
+          <div class="brand-kicker">Raum St. Ingbert · BWA &amp; InvestMonitor 2024</div>
           <h1 class="brand-title">Praxis-Quick-Check</h1>
         </div>
       </div>
       <nav class="tabs">
-        <button id="tabCheck" class="tab-btn active" onclick="switchTab('check')">Neuer Check</button>
-        <button id="tabCompare" class="tab-btn" onclick="switchTab('compare')">
-          Gespeicherte Praxen <span id="savedCountBadge" class="tab-badge">0</span>
-        </button>
+        <button id="tab1" class="tab-btn active" onclick="switchTab(1)">1. Check &amp; BWA</button>
+        <button id="tab2" class="tab-btn" onclick="switchTab(2)">2. Auswertung</button>
+        <button id="tab3" class="tab-btn" onclick="switchTab(3)">3. Vergleich <span id="savedCountBadge" class="tab-badge">0</span></button>
       </nav>
     </div>
   </header>
 
   <main class="container">
 
-    <!-- VIEW 1: QUICK-CHECK FORM -->
-    <div id="viewCheck">
+    <!-- ==================== TAB 1: CHECK & BWA ==================== -->
+    <div id="view1">
 
-      <!-- Basisdaten -->
+      <!-- 1. Basisdaten & Einstiegsform -->
       <section class="card">
         <div class="card-header">
-          <h2 class="card-title"><span class="title-accent"></span>Basisdaten (minimaler Aufwand)</h2>
+          <h2 class="card-title"><span class="title-accent"></span>1. Basisdaten &amp; Einstiegsform</h2>
         </div>
 
-        <div class="input-group">
-          <label class="input-label" for="inputName">Praxis-Kürzel / Ort (optional)</label>
-          <input id="inputName" class="text-input" type="text" placeholder="z. B. Praxis #1 (wird automatisch benannt)" />
+        <div class="grid-2">
+          <div>
+            <label class="input-label" for="inputName">Praxisname / Kürzel (optional)</label>
+            <input id="inputName" class="text-input" type="text" placeholder="z. B. Praxis #1 (automatisch benannt)" />
+          </div>
+          <div>
+            <label class="input-label" for="inputDate">Besichtigungsdatum</label>
+            <input id="inputDate" class="text-input" type="date" />
+          </div>
         </div>
 
-        <label class="input-label">Art des Vorhabens</label>
-        <div class="toggle-grid">
-          <button type="button" class="toggle-btn active" data-type="Übernahme" onclick="setType('Übernahme')">Übernahme</button>
-          <button type="button" class="toggle-btn" data-type="Neugründung" onclick="setType('Neugründung')">Neugründung</button>
-          <button type="button" class="toggle-btn" data-type="Einstieg" onclick="setType('Einstieg')">Einstieg</button>
+        <label class="input-label">Einstiegsform</label>
+        <div class="form-grid">
+          <button type="button" class="toggle-btn active" data-form="Einzelpraxis-Übernahme" onclick="setForm('Einzelpraxis-Übernahme', 100)">
+            Einzelpraxis-Übernahme<small>Standard 100 %</small>
+          </button>
+          <button type="button" class="toggle-btn" data-form="BAG-Übernahme" onclick="setForm('BAG-Übernahme', 50)">
+            BAG-Übernahme<small>Standard 50 %</small>
+          </button>
+          <button type="button" class="toggle-btn" data-form="BAG-Einstieg" onclick="setForm('BAG-Einstieg', 50)">
+            BAG-Einstieg<small>Standard 50 %</small>
+          </button>
+          <button type="button" class="toggle-btn" data-form="Einzelpraxis-Neugründung" onclick="setForm('Einzelpraxis-Neugründung', 100)">
+            Einzelpraxis-Neugründung<small>Standard 100 %</small>
+          </button>
+          <button type="button" class="toggle-btn" data-form="BAG-Neugründung" onclick="setForm('BAG-Neugründung', 50)">
+            BAG-Neugründung<small>Standard 50 %</small>
+          </button>
+        </div>
+
+        <!-- Übernahmeanteil -->
+        <div class="stepper-box">
+          <div class="stepper-top">
+            <div class="stepper-label">Übernahme- / Beteiligungsanteil (%)</div>
+          </div>
+          <div class="stepper-sub">Wichtig: Unter 50 % gilt als Red Flag (eingeschränkte Durchsetzbarkeit)</div>
+          <div class="stepper-controls">
+            <button type="button" class="step-btn" onclick="stepVal('numShare', -5, 1, 100)">−</button>
+            <input id="numShare" class="step-input" type="number" min="1" max="100" value="100" oninput="updateLive()" />
+            <button type="button" class="step-btn" onclick="stepVal('numShare', 5, 1, 100)">+</button>
+          </div>
+          <div class="quick-pills">
+            <button type="button" class="pill-btn" data-share="25" onclick="setVal('numShare', 25)">25 %</button>
+            <button type="button" class="pill-btn" data-share="33" onclick="setVal('numShare', 33)">33 %</button>
+            <button type="button" class="pill-btn" data-share="50" onclick="setVal('numShare', 50)">50 %</button>
+            <button type="button" class="pill-btn active" data-share="100" onclick="setVal('numShare', 100)">100 %</button>
+          </div>
+        </div>
+
+        <div id="shareBadge" class="status-bar badge-green">
+          <span>Mehrheit / Alleinentscheidung gesichert (100 %)</span><span>✓</span>
+        </div>
+      </section>
+
+      <!-- 2. Investition, Kaufpreis & Modernität -->
+      <section class="card">
+        <div class="card-header">
+          <h2 class="card-title"><span class="title-accent"></span>2. Investition, Kaufpreis &amp; Modernität</h2>
+        </div>
+
+        <label class="input-label">Modernitätsgrad der Praxis</label>
+        <div class="toggle-grid-3">
+          <button type="button" class="toggle-btn mod-modern" data-mod="Modern" onclick="setModernity('Modern')">
+            Modern / Digital<small>kaum Stau</small>
+          </button>
+          <button type="button" class="toggle-btn mod-solid active" data-mod="Solide" onclick="setModernity('Solide')">
+            Solide / Teilmodern<small>mittlerer Bedarf</small>
+          </button>
+          <button type="button" class="toggle-btn mod-old" data-mod="Veraltet" onclick="setModernity('Veraltet')">
+            Veraltet / Sanierungsstau<small>hoher Bedarf</small>
+          </button>
         </div>
 
         <div class="stepper-grid">
           <div class="stepper-box">
-            <div>
-              <div class="stepper-label">Behandlungszimmer</div>
-              <div class="stepper-sub">Ziel: 2–3 Zimmer</div>
+            <div id="lblPrice" class="stepper-label">Kaufpreis (Ihr Anteil, T€)</div>
+            <div id="subPrice" class="stepper-sub">Substanzwert + Goodwill</div>
+            <div class="stepper-controls">
+              <button type="button" class="step-btn" onclick="stepVal('numPrice', -10, 0, 3000)">−</button>
+              <input id="numPrice" class="step-input" type="number" min="0" max="3000" value="190" oninput="updateLive()" />
+              <button type="button" class="step-btn" onclick="stepVal('numPrice', 10, 0, 3000)">+</button>
             </div>
+          </div>
+
+          <div class="stepper-box">
+            <div id="lblModCost" class="stepper-label">Modernisierung &amp; Geräte (T€)</div>
+            <div id="subModCost" class="stepper-sub">Umbau, IOS, IT, Geräte</div>
+            <div class="stepper-controls">
+              <button type="button" class="step-btn" onclick="stepVal('numModCost', -10, 0, 2000, true)">−</button>
+              <input id="numModCost" class="step-input" type="number" min="0" max="2000" value="80" oninput="modCostTouched=true; updateLive()" />
+              <button type="button" class="step-btn" onclick="stepVal('numModCost', 10, 0, 2000, true)">+</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="imLiveBox" class="preview-box"></div>
+      </section>
+
+      <!-- 3. BWA-Kernpunkte & Finanzierung -->
+      <section class="card">
+        <div class="card-header">
+          <h2 class="card-title"><span class="title-accent"></span>3. BWA-Kernpunkte &amp; Finanzierung</h2>
+          <button id="btnLoadPlanBwa" type="button" class="btn-small hidden" onclick="loadPlanBwaDefaults()">Typische Zielwerte laden</button>
+        </div>
+
+        <div id="bwaHintBanner" class="status-bar badge-teal" style="margin-top:0;margin-bottom:12px;">
+          <span>Ist-Werte aus BWA (Gesamtpraxis) – Ihr Anteil wird automatisch berechnet.</span>
+        </div>
+
+        <div class="stepper-grid">
+          <div class="stepper-box">
+            <div class="stepper-label">Jahresumsatz Praxis (T€)</div>
+            <div id="subShareRev" class="stepper-sub">Anteiliger Umsatz: 680 T€</div>
+            <div class="stepper-controls">
+              <button type="button" class="step-btn" onclick="stepVal('numRevenue', -25, 0, 6000)">−</button>
+              <input id="numRevenue" class="step-input" type="number" min="0" max="6000" value="680" oninput="updateLive()" />
+              <button type="button" class="step-btn" onclick="stepVal('numRevenue', 25, 0, 6000)">+</button>
+            </div>
+          </div>
+
+          <div class="stepper-box">
+            <div class="stepper-label">Privat- &amp; Zuzahlungsanteil (%)</div>
+            <div class="stepper-sub">Anteil am Gesamtumsatz</div>
+            <div class="stepper-controls">
+              <button type="button" class="step-btn" onclick="stepVal('numPrivShare', -5, 0, 100)">−</button>
+              <input id="numPrivShare" class="step-input" type="number" min="0" max="100" value="35" oninput="updateLive()" />
+              <button type="button" class="step-btn" onclick="stepVal('numPrivShare', 5, 0, 100)">+</button>
+            </div>
+            <div class="quick-pills">
+              <button type="button" class="pill-btn" onclick="setVal('numPrivShare', 15)">15%</button>
+              <button type="button" class="pill-btn" onclick="setVal('numPrivShare', 30)">30%</button>
+              <button type="button" class="pill-btn" onclick="setVal('numPrivShare', 45)">45%</button>
+              <button type="button" class="pill-btn" onclick="setVal('numPrivShare', 60)">60%</button>
+            </div>
+          </div>
+
+          <div class="stepper-box">
+            <div class="stepper-top">
+              <div class="stepper-label">Personalkosten (%)</div>
+              <span id="ampPers" class="ampel-dot badge-green">Ziel</span>
+            </div>
+            <div class="stepper-sub">Ziel 20–25 % · krit. &gt; 32 %</div>
+            <div class="stepper-controls">
+              <button type="button" class="step-btn" onclick="stepVal('numQPers', -1, 0, 80)">−</button>
+              <input id="numQPers" class="step-input" type="number" min="0" max="80" value="26" oninput="updateLive()" />
+              <button type="button" class="step-btn" onclick="stepVal('numQPers', 1, 0, 80)">+</button>
+            </div>
+            <div class="quick-pills">
+              <button type="button" class="pill-btn" onclick="setVal('numQPers', 22)">22%</button>
+              <button type="button" class="pill-btn" onclick="setVal('numQPers', 26)">26%</button>
+              <button type="button" class="pill-btn" onclick="setVal('numQPers', 30)">30%</button>
+              <button type="button" class="pill-btn" onclick="setVal('numQPers', 35)">35%</button>
+            </div>
+          </div>
+
+          <div class="stepper-box">
+            <div class="stepper-top">
+              <div class="stepper-label">Material &amp; Fremdlabor (%)</div>
+              <span id="ampMat" class="ampel-dot badge-green">OK</span>
+            </div>
+            <div class="stepper-sub">Typisch 18–25 % · krit. &gt; 30 %</div>
+            <div class="stepper-controls">
+              <button type="button" class="step-btn" onclick="stepVal('numQMat', -1, 0, 80)">−</button>
+              <input id="numQMat" class="step-input" type="number" min="0" max="80" value="22" oninput="updateLive()" />
+              <button type="button" class="step-btn" onclick="stepVal('numQMat', 1, 0, 80)">+</button>
+            </div>
+            <div class="quick-pills">
+              <button type="button" class="pill-btn" onclick="setVal('numQMat', 18)">18%</button>
+              <button type="button" class="pill-btn" onclick="setVal('numQMat', 22)">22%</button>
+              <button type="button" class="pill-btn" onclick="setVal('numQMat', 26)">26%</button>
+              <button type="button" class="pill-btn" onclick="setVal('numQMat', 32)">32%</button>
+            </div>
+          </div>
+
+          <div class="stepper-box">
+            <div class="stepper-top">
+              <div class="stepper-label">Raumkosten (Miete+NK, %)</div>
+              <span id="ampRoom" class="ampel-dot badge-green">OK</span>
+            </div>
+            <div class="stepper-sub">Typisch 4–8 % · krit. &gt; 10 %</div>
+            <div class="stepper-controls">
+              <button type="button" class="step-btn" onclick="stepVal('numQRoom', -1, 0, 40)">−</button>
+              <input id="numQRoom" class="step-input" type="number" min="0" max="40" value="6" oninput="updateLive()" />
+              <button type="button" class="step-btn" onclick="stepVal('numQRoom', 1, 0, 40)">+</button>
+            </div>
+            <div class="quick-pills">
+              <button type="button" class="pill-btn" onclick="setVal('numQRoom', 4)">4%</button>
+              <button type="button" class="pill-btn" onclick="setVal('numQRoom', 6)">6%</button>
+              <button type="button" class="pill-btn" onclick="setVal('numQRoom', 8)">8%</button>
+              <button type="button" class="pill-btn" onclick="setVal('numQRoom', 11)">11%</button>
+            </div>
+          </div>
+
+          <div class="stepper-box">
+            <div class="stepper-top">
+              <div class="stepper-label">Sonstige Kosten (%)</div>
+              <span id="ampOther" class="ampel-dot badge-green">OK</span>
+            </div>
+            <div class="stepper-sub">AfA, IT, Wartung · krit. &gt; 22 %</div>
+            <div class="stepper-controls">
+              <button type="button" class="step-btn" onclick="stepVal('numQOther', -1, 0, 50)">−</button>
+              <input id="numQOther" class="step-input" type="number" min="0" max="50" value="14" oninput="updateLive()" />
+              <button type="button" class="step-btn" onclick="stepVal('numQOther', 1, 0, 50)">+</button>
+            </div>
+            <div class="quick-pills">
+              <button type="button" class="pill-btn" onclick="setVal('numQOther', 12)">12%</button>
+              <button type="button" class="pill-btn" onclick="setVal('numQOther', 15)">15%</button>
+              <button type="button" class="pill-btn" onclick="setVal('numQOther', 18)">18%</button>
+              <button type="button" class="pill-btn" onclick="setVal('numQOther', 23)">23%</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Live BWA Preview -->
+        <div id="bwaLiveBox" class="preview-box"></div>
+
+        <!-- Financing & BWL Parameters Accordion -->
+        <button type="button" class="accordion-btn" onclick="toggleAcc('finAccBody', 'finAccIcon')">
+          <span id="finAccIcon">+</span> Finanzierung &amp; BWL-Parameter anpassen (Defaults: 4,5 % · 10 J. · 120 T€ Lohn)
+        </button>
+        <div id="finAccBody" class="accordion-body hidden">
+          <div class="stepper-grid">
+            <div class="stepper-box">
+              <div class="stepper-label">Kreditzinssatz (% p.a.)</div>
+              <div class="stepper-controls">
+                <button type="button" class="step-btn" onclick="stepFloat('numInterest', -0.25, 0, 15)">−</button>
+                <input id="numInterest" class="step-input" type="number" step="0.1" min="0" max="15" value="4.5" oninput="updateLive()" />
+                <button type="button" class="step-btn" onclick="stepFloat('numInterest', 0.25, 0, 15)">+</button>
+              </div>
+            </div>
+            <div class="stepper-box">
+              <div class="stepper-label">Kreditlaufzeit (Jahre)</div>
+              <div class="stepper-controls">
+                <button type="button" class="step-btn" onclick="stepVal('numYears', -1, 1, 25)">−</button>
+                <input id="numYears" class="step-input" type="number" min="1" max="25" value="10" oninput="updateLive()" />
+                <button type="button" class="step-btn" onclick="stepVal('numYears', 1, 1, 25)">+</button>
+              </div>
+            </div>
+            <div class="stepper-box">
+              <div class="stepper-label">Eigenkapital (T€)</div>
+              <div class="stepper-controls">
+                <button type="button" class="step-btn" onclick="stepVal('numEquity', -10, 0, 1000)">−</button>
+                <input id="numEquity" class="step-input" type="number" min="0" max="1000" value="0" oninput="updateLive()" />
+                <button type="button" class="step-btn" onclick="stepVal('numEquity', 10, 0, 1000)">+</button>
+              </div>
+            </div>
+            <div class="stepper-box">
+              <div class="stepper-label">Kalk. Unternehmerlohn (T€)</div>
+              <div class="stepper-controls">
+                <button type="button" class="step-btn" onclick="stepVal('numSalary', -10, 40, 250)">−</button>
+                <input id="numSalary" class="step-input" type="number" min="40" max="250" value="120" oninput="updateLive()" />
+                <button type="button" class="step-btn" onclick="stepVal('numSalary', 10, 40, 250)">+</button>
+              </div>
+            </div>
+            <div class="stepper-box">
+              <div class="stepper-label">Steuersatz + Vorsorge (%)</div>
+              <div class="stepper-controls">
+                <button type="button" class="step-btn" onclick="stepVal('numTax', -2, 15, 60)">−</button>
+                <input id="numTax" class="step-input" type="number" min="15" max="60" value="40" oninput="updateLive()" />
+                <button type="button" class="step-btn" onclick="stepVal('numTax', 2, 15, 60)">+</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. Konzept-Fit-Check (4 Keystones) -->
+      <div class="progress-wrap">
+        <div class="progress-top">
+          <span>4. Konzept-Fit-Check (Die 4 Keystones)</span>
+          <span id="progressText">0 / 11 beantwortet</span>
+        </div>
+        <div class="progress-track">
+          <div id="progressFill" class="progress-fill" style="width:0%"></div>
+        </div>
+      </div>
+
+      <!-- Keystone 1 -->
+      <section class="card">
+        <div class="card-header">
+          <h2 class="card-title"><span class="title-accent"></span>1. Schlank &amp; Räumlichkeiten</h2>
+        </div>
+        <div class="stepper-grid" style="margin-bottom:6px;">
+          <div class="stepper-box">
+            <div class="stepper-label">Behandlungszimmer</div>
+            <div class="stepper-sub">Ziel: 2–3 Zimmer</div>
             <div class="stepper-controls">
               <button type="button" class="step-btn" onclick="stepVal('numTreat', -1, 0, 15)">−</button>
               <input id="numTreat" class="step-input" type="number" min="0" max="15" value="3" oninput="updateLive()" />
               <button type="button" class="step-btn" onclick="stepVal('numTreat', 1, 0, 15)">+</button>
             </div>
           </div>
-
           <div class="stepper-box">
-            <div>
-              <div class="stepper-label">PZR- / Reservezimmer</div>
-              <div class="stepper-sub">Ziel: 1–2 Zimmer</div>
-            </div>
+            <div class="stepper-label">PZR-Zimmer</div>
+            <div class="stepper-sub">Ziel: 1–2 Zimmer</div>
             <div class="stepper-controls">
               <button type="button" class="step-btn" onclick="stepVal('numPzr', -1, 0, 10)">−</button>
               <input id="numPzr" class="step-input" type="number" min="0" max="10" value="2" oninput="updateLive()" />
               <button type="button" class="step-btn" onclick="stepVal('numPzr', 1, 0, 10)">+</button>
             </div>
           </div>
-
-          <div class="stepper-box">
-            <div>
-              <div class="stepper-label">Praxisfläche (m²)</div>
-              <div class="stepper-sub">Ca.-Angabe</div>
-            </div>
-            <div class="stepper-controls">
-              <button type="button" class="step-btn" onclick="stepVal('numArea', -10, 0, 1000)">−</button>
-              <input id="numArea" class="step-input" type="number" min="0" max="1000" value="160" oninput="updateLive()" />
-              <button type="button" class="step-btn" onclick="stepVal('numArea', 10, 0, 1000)">+</button>
-            </div>
-          </div>
-
-          <div class="stepper-box">
-            <div>
-              <div class="stepper-label">Personal (Köpfe)</div>
-              <div class="stepper-sub">Ziel Start: 3–5</div>
-            </div>
-            <div class="stepper-controls">
-              <button type="button" class="step-btn" onclick="stepVal('numStaff', -1, 0, 50)">−</button>
-              <input id="numStaff" class="step-input" type="number" min="0" max="50" value="4" oninput="updateLive()" />
-              <button type="button" class="step-btn" onclick="stepVal('numStaff', 1, 0, 50)">+</button>
-            </div>
-          </div>
-
-          <div class="stepper-box">
-            <div>
-              <div class="stepper-label">Personalquote (%)</div>
-              <div class="stepper-sub">Optional · Ziel 20–25 %</div>
-            </div>
-            <div class="stepper-controls">
-              <button type="button" class="step-btn" onclick="stepVal('numQuote', -1, 0, 80)">−</button>
-              <input id="numQuote" class="step-input" type="number" min="0" max="80" placeholder="–" oninput="updateLive()" />
-              <button type="button" class="step-btn" onclick="stepVal('numQuote', 1, 0, 80)">+</button>
-            </div>
-          </div>
-
-          <div class="stepper-box">
-            <div>
-              <div class="stepper-label">Kaufpreis / Invest (T€)</div>
-              <div class="stepper-sub">Optional · in Tausend €</div>
-            </div>
-            <div class="stepper-controls">
-              <button type="button" class="step-btn" onclick="stepVal('numPrice', -10, 0, 5000)">−</button>
-              <input id="numPrice" class="step-input" type="number" min="0" max="5000" placeholder="–" oninput="updateLive()" />
-              <button type="button" class="step-btn" onclick="stepVal('numPrice', 10, 0, 5000)">+</button>
-            </div>
-          </div>
-
-          <div class="stepper-box">
-            <div>
-              <div class="stepper-label">Jahresumsatz (T€)</div>
-              <div class="stepper-sub">Optional · in Tausend €</div>
-            </div>
-            <div class="stepper-controls">
-              <button type="button" class="step-btn" onclick="stepVal('numRevenue', -25, 0, 5000)">−</button>
-              <input id="numRevenue" class="step-input" type="number" min="0" max="5000" placeholder="–" oninput="updateLive()" />
-              <button type="button" class="step-btn" onclick="stepVal('numRevenue', 25, 0, 5000)">+</button>
-            </div>
-          </div>
         </div>
-
-        <!-- Live 3+2 Room Check -->
-        <div id="roomCheckBadge" class="room-badge-bar badge-green">
-          <span>3+2 Konzept-Check: Optimal (5 Zimmer gesamt)</span>
-          <span>✓</span>
+        <div id="roomCheckBadge" class="status-bar badge-green" style="margin-bottom:8px;">
+          <span>3+2 Konzept-Check: Optimal (5 Zimmer)</span><span>✓</span>
         </div>
+        <div id="k1Questions"></div>
       </section>
 
-      <!-- Progress Bar -->
-      <div class="progress-wrap">
-        <div class="progress-top">
-          <span>Schnell-Fragebogen</span>
-          <span id="progressText">0 / 18 beantwortet</span>
-        </div>
-        <div class="progress-track">
-          <div id="progressFill" class="progress-fill"></div>
-        </div>
-      </div>
+      <!-- Keystones 2, 3, 4 -->
+      <div id="otherKeystonesContainer"></div>
 
-      <!-- 4 Question Sections -->
-      <div id="sectionsContainer"></div>
-
-      <!-- Optional Accordion Note -->
-      <button type="button" class="accordion-btn" onclick="toggleNoteAccordion()">
-        <span id="noteAccIcon">+</span> Optionale Kurznotiz (nur bei Bedarf)
+      <!-- Kurznotiz -->
+      <button type="button" class="accordion-btn" style="background:var(--white);margin-bottom:14px;" onclick="toggleAcc('noteAccBody', 'noteAccIcon')">
+        <span id="noteAccIcon">+</span> Optionale Kurznotiz hinzufügen
       </button>
-      <div id="noteAccordionBody" class="accordion-content hidden">
-        <textarea id="inputNote" class="note-textarea" placeholder="Max. 1–2 Sätze (z. B. Vermieter sehr kooperativ, Renovierung nötig)..."></textarea>
+      <div id="noteAccBody" class="hidden" style="margin-top:-6px;margin-bottom:16px;">
+        <textarea id="inputNote" class="note-textarea" placeholder="Kurze Eindrücke zur Besichtigung (z. B. Vermieter, Lage, Teamstimmung)..."></textarea>
       </div>
-
     </div>
 
-    <!-- VIEW 2: RESULT VIEW -->
-    <div id="viewResult" class="hidden">
+    <!-- ==================== TAB 2: AUSWERTUNG ==================== -->
+    <div id="view2" class="hidden">
+
+      <!-- HAUPTBLOCK A: WIRTSCHAFTLICHES DEAL-URTEIL -->
+      <div id="dealBanner" class="deal-banner deal-good">
+        <div>
+          <div id="resMetaLine" class="deal-kicker">Einzelpraxis-Übernahme · 100 % · Demo</div>
+          <div id="dealVerdictTitle" class="deal-title">GUTER / SOLIDER DEAL</div>
+          <div id="dealVerdictSub" class="deal-sub">Rein wirtschaftliches Urteil auf Basis von BWA, Kaufpreis &amp; Finanzierung</div>
+        </div>
+        <div class="deal-score-circle">
+          <div id="dealScoreNum" class="deal-score-num">78</div>
+          <div class="deal-score-lbl">/ 100 Pkt</div>
+        </div>
+      </div>
+
+      <!-- BWL Kennzahlen-Übersicht -->
       <section class="card">
         <div class="card-header">
-          <div>
-            <div style="font-size:12px;font-weight:700;color:var(--petrol);text-transform:uppercase;">Ergebnis-Auswertung</div>
-            <h2 id="resTitle" class="card-title" style="font-size:20px;margin-top:2px;">Praxis #1</h2>
-          </div>
-          <span id="resMetaTag" style="font-size:12px;font-weight:700;background:var(--slate-100);padding:6px 10px;border-radius:8px;color:var(--slate-700);">Übernahme</span>
+          <h2 class="card-title"><span class="title-accent"></span>A. Betriebswirtschaftliche Kernkennzahlen (BWA &amp; Liquidität)</h2>
         </div>
+        <div id="resBwlGrid" class="kpi-grid" style="margin-bottom:12px;"></div>
+        <div id="resFairPriceBox" class="status-bar badge-teal" style="margin-top:0;"></div>
+      </section>
 
-        <div class="gauge-wrap">
-          <svg class="gauge-svg" viewBox="0 0 120 120">
-            <circle cx="60" cy="60" r="50" fill="none" stroke="#e2e8f0" stroke-width="12" />
-            <circle id="gaugeArc" cx="60" cy="60" r="50" fill="none" stroke="#10b981" stroke-width="12"
-              stroke-linecap="round" stroke-dasharray="314.16" stroke-dashoffset="314.16"
-              transform="rotate(-90 60 60)" style="transition: stroke-dashoffset 0.6s ease;" />
-            <text id="gaugeText" x="60" y="64" text-anchor="middle" font-size="26" font-weight="900" fill="#0f172a">0%</text>
-            <text x="60" y="80" text-anchor="middle" font-size="9" font-weight="700" fill="#64748b">KONZEPT-FIT</text>
-          </svg>
-          <div id="resVerdict" class="verdict-pill badge-green">Starker Konzept-Fit</div>
+      <!-- BWA Wasserfall-Tabelle -->
+      <section class="card">
+        <div class="card-header">
+          <h2 class="card-title"><span class="title-accent"></span>BWA-Wasserfall (Gesamtpraxis vs. Ihr Anteil)</h2>
+        </div>
+        <div class="table-wrap">
+          <table class="bwa-table">
+            <thead>
+              <tr>
+                <th>Position</th>
+                <th class="num">%</th>
+                <th class="num">Gesamt (T€)</th>
+                <th class="num">Ihr Anteil (T€)</th>
+              </tr>
+            </thead>
+            <tbody id="bwaWaterfallBody"></tbody>
+          </table>
         </div>
       </section>
 
-      <!-- 4 Keystones Bar Chart -->
+      <!-- Wirtschaftliche Begründung -->
       <section class="card">
         <div class="card-header">
-          <h3 class="card-title"><span class="title-accent"></span>Fit nach Keystones</h3>
+          <h2 class="card-title"><span class="title-accent"></span>Wirtschaftliche Bewertung &amp; Verhandlungshebel</h2>
         </div>
-        <div id="resBars"></div>
-      </section>
-
-      <!-- Kennzahlen-Bewertung -->
-      <section class="card">
-        <div class="card-header">
-          <h3 class="card-title"><span class="title-accent"></span>Automatische Kennzahlen-Bewertung</h3>
-        </div>
-        <div id="resKpis" class="kpi-grid"></div>
-      </section>
-
-      <!-- Stärken & Handlungsbedarf -->
-      <section class="card">
-        <div class="card-header">
-          <h3 class="card-title"><span class="title-accent"></span>Stärken &amp; Handlungsbedarf</h3>
-        </div>
-        <div style="margin-bottom:14px;">
-          <div style="font-size:12px;font-weight:800;color:var(--red-dark);text-transform:uppercase;margin-bottom:8px;">Handlungsbedarf / Risiken (aus „Nein“-Antworten &amp; Kennzahlen)</div>
-          <ul id="resRisks" class="insight-list"></ul>
+        <div style="margin-bottom:12px;">
+          <div style="font-size:11.5px;font-weight:800;color:var(--green-dark);text-transform:uppercase;margin-bottom:6px;">Wirtschaftliche Pluspunkte</div>
+          <ul id="resEconPros" class="insight-list"></ul>
         </div>
         <div>
-          <div style="font-size:12px;font-weight:800;color:var(--green-dark);text-transform:uppercase;margin-bottom:8px;">Stärken (aus „Ja“-Antworten)</div>
-          <ul id="resStrengths" class="insight-list"></ul>
+          <div style="font-size:11.5px;font-weight:800;color:var(--red-dark);text-transform:uppercase;margin-bottom:6px;">Wirtschaftliche Risiken &amp; Verhandlungshebel</div>
+          <ul id="resEconCons" class="insight-list"></ul>
         </div>
-        <div id="resNoteBox" class="hidden" style="margin-top:14px;padding:10px 12px;background:var(--bg);border-radius:10px;border:1px solid var(--slate-200);font-size:13px;">
+      </section>
+
+      <!-- HAUPTBLOCK B: KONZEPT-FIT & STRATEGIE -->
+      <section id="resShareRedFlag" class="red-flag-box hidden">
+        <h3 class="red-flag-title">⚠ Strategische Red Flag: Minderheitsbeteiligung unter 50 %</h3>
+        <div id="resShareRedFlagText" style="font-size:13px;color:#7f1d1d;"></div>
+      </section>
+
+      <section class="card">
+        <div class="card-header">
+          <h2 class="card-title"><span class="title-accent"></span>B. Konzept-Fit &amp; Strategie (Raum St. Ingbert)</h2>
+        </div>
+        <div class="gauge-row" style="margin-bottom:14px;">
+          <svg class="gauge-svg" viewBox="0 0 120 120">
+            <circle cx="60" cy="60" r="50" fill="none" stroke="#e2e8f0" stroke-width="11" />
+            <circle id="gaugeArc" cx="60" cy="60" r="50" fill="none" stroke="#10b981" stroke-width="11"
+              stroke-linecap="round" stroke-dasharray="314.16" stroke-dashoffset="314.16"
+              transform="rotate(-90 60 60)" style="transition: stroke-dashoffset 0.5s ease;" />
+            <text id="gaugeText" x="60" y="64" text-anchor="middle" font-size="25" font-weight="900" fill="#0f172a">0%</text>
+            <text x="60" y="79" text-anchor="middle" font-size="8.5" font-weight="700" fill="#64748b">KONZEPT-FIT</text>
+          </svg>
+          <div id="resBars" class="bars-col"></div>
+        </div>
+        <div style="font-size:11.5px;font-weight:800;color:var(--slate-600);text-transform:uppercase;margin-bottom:6px;">Handlungsempfehlungen für „Nein“-Punkte</div>
+        <ul id="resConceptTips" class="insight-list"></ul>
+        <div id="resNoteBox" class="hidden" style="margin-top:12px;padding:10px;background:var(--bg);border-radius:9px;border:1px solid var(--slate-200);font-size:12.5px;">
           <strong>Notiz:</strong> <span id="resNoteText"></span>
         </div>
       </section>
 
-      <div class="result-actions no-print">
-        <button type="button" class="btn-secondary" onclick="window.print()">Als Druck / PDF</button>
-        <button type="button" class="btn-primary" onclick="startNewPractice()">+ Neue Praxis erfassen</button>
+      <div class="no-print" style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px;">
+        <button type="button" class="btn-secondary" onclick="window.print()">Drucken / PDF</button>
+        <button type="button" class="btn-primary" onclick="startNewPractice()">+ Neue Praxis</button>
       </div>
-      <div style="margin-top:10px;" class="no-print">
-        <button type="button" class="btn-secondary" style="width:100%;" onclick="editCurrentFromResult()">Antworten bearbeiten</button>
-      </div>
+      <button type="button" class="btn-secondary no-print" style="width:100%;" onclick="switchTab(1)">Eingaben bearbeiten</button>
     </div>
 
-    <!-- VIEW 3: COMPARISON TAB -->
-    <div id="viewCompare" class="hidden">
-      <div class="card" style="padding:14px 18px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
-        <div>
-          <h2 class="card-title"><span class="title-accent"></span>Gespeicherte Praxen im Vergleich</h2>
-          <div style="font-size:12px;color:var(--slate-500);margin-top:2px;">Tippe auf „Öffnen“, um Details zu sehen oder Werte anzupassen.</div>
+    <!-- ==================== TAB 3: VERGLEICH ==================== -->
+    <div id="view3" class="hidden">
+      <div class="card" style="padding:14px 16px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+          <div>
+            <h2 class="card-title"><span class="title-accent"></span>Gespeicherte Praxen im Vergleich</h2>
+            <div style="font-size:12px;color:var(--slate-500);margin-top:2px;">100 % lokal auf Ihrem Gerät · inkl. JSON-Backup.</div>
+          </div>
+          <button type="button" class="btn-primary" style="min-height:40px;font-size:13px;" onclick="startNewPractice()">+ Neuer Check</button>
         </div>
-        <button type="button" class="btn-primary" style="min-height:42px;font-size:13px;" onclick="startNewPractice()">+ Neuer Check</button>
+        <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;">
+          <button type="button" class="btn-secondary" style="min-height:36px;font-size:12px;" onclick="exportJSON()">JSON-Backup exportieren</button>
+          <button type="button" class="btn-secondary" style="min-height:36px;font-size:12px;" onclick="document.getElementById('importFile').click()">JSON importieren</button>
+          <input id="importFile" type="file" accept="application/json" class="hidden" onchange="importJSON(event)" />
+        </div>
       </div>
+
+      <!-- Kompakte Vergleichstabelle -->
+      <section id="compareTableCard" class="card hidden">
+        <div class="card-header" style="margin-bottom:8px;">
+          <h3 class="card-title"><span class="title-accent"></span>Direktvergleich (Wirtschaft &amp; Konzept)</h3>
+        </div>
+        <div class="table-wrap">
+          <table class="bwa-table">
+            <thead>
+              <tr>
+                <th>Praxis</th>
+                <th>Deal-Urteil</th>
+                <th class="num">Anteil</th>
+                <th class="num">Gewinn/J.</th>
+                <th class="num">Netto/Mt.</th>
+                <th class="num">Invest</th>
+                <th class="num">Konzept</th>
+              </tr>
+            </thead>
+            <tbody id="compareTableBody"></tbody>
+          </table>
+        </div>
+      </section>
+
       <div id="compareGrid" class="compare-grid"></div>
     </div>
 
   </main>
 
-  <!-- Sticky Bottom Bar (Only in Check View) -->
+  <!-- Fixierte Live-Leiste unten (Tab 1) -->
   <div id="stickyBar" class="sticky-bottom no-print">
     <div class="sticky-inner">
-      <div class="live-score-box">
-        <span class="live-score-label">Aktueller Fit</span>
-        <span id="liveScoreVal" class="live-score-val">– %</span>
+      <div class="live-metrics">
+        <div class="live-block">
+          <span class="live-lbl">Wirtschafts-Deal</span>
+          <span id="liveDealVal" class="live-val" style="color:var(--green-dark);">Guter Deal · 78 Pkt</span>
+        </div>
+        <div class="live-block">
+          <span class="live-lbl">Konzept-Fit</span>
+          <span id="liveFitVal" class="live-val" style="color:var(--petrol);">– %</span>
+        </div>
       </div>
       <button type="button" class="btn-primary" onclick="evaluateAndSave()">Auswerten &amp; Speichern</button>
     </div>
   </div>
 
   <script>
-    const SECTIONS = [
+    // InvestMonitor Zahnarztpraxis 2024 (IDZ/apoBank)
+    const INVEST_BENCHMARKS = {
+      'Einzelpraxis-Übernahme':   { median: 420, mean: 450, isNew: false, label: 'Einzelpraxis-Übernahme' },
+      'BAG-Übernahme':            { median: 375, mean: 429, isNew: false, label: 'BAG-Übernahme (je Inhaber)' },
+      'BAG-Einstieg':             { median: 247, mean: 293, isNew: false, label: 'BAG-Einstieg (je Inhaber)' },
+      'Einzelpraxis-Neugründung': { median: 690, mean: 853, isNew: true,  label: 'Einzelpraxis-Neugründung' },
+      'BAG-Neugründung':          { median: 740, mean: 736, isNew: true,  label: 'BAG-Neugründung (je Inhaber)' }
+    };
+
+    const KEYSTONES = [
       {
-        id: 'A',
-        title: 'Sektion A: Schlank & Räume (3+2 & Skalierbarkeit)',
-        shortTitle: 'Schlank & Räume',
+        id: 'K1', title: '1. Schlank & Räumlichkeiten', short: '1. Schlank',
         questions: [
-          { id: 'A1', text: 'Raumaufteilung ermöglicht 2-Schichtsystem mit Mittagsüberlappung?', tip: 'Grundriss prüfen: Getrennte Sozial-/Pausenbereiche oder klare Raumtaktung für Schichtwechsel einplanen.' },
-          { id: 'A2', text: 'Perspektive für 2. Behandler (in 2–3 Jahren) räumlich gegeben?', tip: 'Ohne Ausbauoption auf 2 Behandler ist das mittelfristige Wachstum gedeckelt – Mietfläche/Erweiterung prüfen.' },
-          { id: 'A3', text: 'Platz für kleines Eigenlabor (Gips/Polier & später 3D-Druck) vorhanden?', tip: '3D-Druck extern vergeben oder kleinen Technikraum/Umbau für Modell- & Schienen-Workflow einplanen.' },
-          { id: 'A4', text: 'Steri-Raum normgerecht & ausreichend für 2-Zimmer-Taktung?', tip: 'Steri-Engpass droht im 2-Zimmer-Betrieb: RKI-Konformität & Investitionsbedarf für Aufbereitung kalkulieren.' },
-          { id: 'A5', text: 'Gute Erreichbarkeit / Parkplätze (wichtig für Stammpatienten)?', tip: 'Parkplatzsituation und Barrierefreiheit (besonders für ältere ZE-Patienten) im Standort-Vergleich gewichten.' }
+          { id: 'K1_1', text: 'Platz für rudimentäres Eigenlabor / 3D-Druck-Workflow vorhanden?', tip: 'Nebenraum für Gips/Politur & 3D-Druck einplanen, um Schienen/Modelle schlank intern abzudecken.' },
+          { id: 'K1_2', text: 'Personalstruktur & Ausfallsicherheit (20–25 % Quote) darstellbar?', tip: 'Altverträge prüfen und kleine Springer-/Abrechnungsreserve (z. B. DentalOrg) für 2-Zimmer-Betrieb einplanen.' }
         ]
       },
       {
-        id: 'B',
-        title: 'Sektion B: Team & Ausfallsicherheit',
-        shortTitle: 'Team & Ausfallsicherheit',
+        id: 'K2', title: '2. Digital', short: '2. Digital',
         questions: [
-          { id: 'B1', text: 'Team vorhanden & übernahmebereit (bzw. gute Bewerberlage)?', tip: 'Frühzeitig Recruiting-Kampagne im Raum St. Ingbert starten und Einarbeitungszeit einplanen.' },
-          { id: 'B2', text: 'PZR-Kraft (ZMP/ZFA mit Schein, mind. 0,5 VZÄ) ab Tag 1 abdeckbar?', tip: 'PZR ist das laufende Standbein ab Tag 1: Gezielt ZMP rekrutieren oder ZFA kurzfristig fortbilden.' },
-          { id: 'B3', text: 'Abrechnungskompetenz intern vorhanden (sonst extern z. B. DentalOrg)?', tip: 'Externe Abrechnung via DentalOrg ab Tag 1 einplanen, um Honorarverluste zu vermeiden und die Anmeldung zu entlasten.' },
-          { id: 'B4', text: 'Ausfallsicherheit für 2-Zimmer-Betrieb realistisch (Springer/Reserve)?', tip: 'Flexible Minijob-Kraft oder Springer-Lösung aufbauen, damit ein Krankheitsfall die 2-Zimmer-Taktung nicht kippt.' }
+          { id: 'K2_1', text: 'Intraoralscanner (IOS) & digitaler Workflow vorhanden oder integrierbar?', tip: 'IOS-Investition (ca. 15–25 T€) direkt im Modernisierungsbudget verankern.' },
+          { id: 'K2_2', text: 'Digitale Anamnese & Aufklärung (Athena / Thieme / eConsent) umsetzbar?', tip: 'IT-Infrastruktur und Tablets am Empfang für papierlose Anamnese einplanen.' },
+          { id: 'K2_3', text: 'Online-Terminbuchung (PZR/01/Erstvorst., ohne Füllung) & hybride Telefonlösung realistisch?', tip: 'Feste persönliche Telefonzeiten neben KI-Telefonie definieren, um Stammpatienten abzuholen.' }
         ]
       },
       {
-        id: 'C',
-        title: 'Sektion C: Digital & Prozesse',
-        shortTitle: 'Digital & Prozesse',
+        id: 'K3', title: '3. Prozessorientiert', short: '3. Prozesse',
         questions: [
-          { id: 'C1', text: 'IT & Netzwerk bereit für IOS, digitale Aufklärung (Athena/eConsent) & Doctolib?', tip: 'IT-Modernisierung (Netzwerk, Tablets, Schnittstellen) als festes Startbudget in die Finanzierung aufnehmen.' },
-          { id: 'C2', text: 'Intraoralscanner (IOS) vorhanden oder nahtlos integrierbar?', tip: 'IOS-Anschaffung (ca. 15–25 T€) direkt einkalkulieren, um ab Tag 1 konventionelle Abformungen zu vermeiden.' },
-          { id: 'C3', text: 'Digitales Röntgen (inkl. OPG) auf aktuellem Stand?', tip: 'Austausch-/Umrüstungskosten für digitales OPG & Zahnfilm im Kaufpreis gegenrechnen.' },
-          { id: 'C4', text: 'Behandlungseinheiten technisch solide (kein sofortiger Kompletttausch)?', tip: 'Zustand der Einheiten von Techniker prüfen lassen; Ersatzinvestition (ca. 35–50 T€/Stuhl) einpreisen.' },
-          { id: 'C5', text: 'Anmeldung geeignet für zentrale Terminvergabe & hybriden Telefon/KI-Workflow?', tip: 'Empfang akustisch/räumlich optimieren und feste persönliche Rückrufzeiten neben KI-Telefonie definieren.' }
+          { id: 'K3_1', text: 'Klare Trennung Anmeldung / Behandlungszimmer (Termine nur am Empfang)?', tip: 'Räumliche/akustische Trennung am Empfang schaffen, damit Terminvergabe & Abrechnung ruhig laufen.' },
+          { id: 'K3_2', text: '2-Zimmer-Taktung & Pufferzeiten (15–20 Min. vor-/nachmittags) umsetzbar?', tip: 'Kurze Wege zwischen Behandlungszimmern und Steri prüfen.' },
+          { id: 'K3_3', text: 'Vorlagen-Dokumentation (BEMA/GOZ/BEB) & externes Qualitätslabor integrierbar?', tip: 'Team frühzeitig auf Vorlagen-Doku schulen und Laborpartner (z. B. Uniq Dental / Ost) anbinden.' }
         ]
       },
       {
-        id: 'D',
-        title: 'Sektion D: Ertrag & Positionierung',
-        shortTitle: 'Ertrag & Positionierung',
+        id: 'K4', title: '4. Ertragsstark', short: '4. Ertragsstark',
         questions: [
-          { id: 'D1', text: 'Solide GKV-Basis mit realistischem Zuzahlungspotenzial?', tip: 'Patientenstruktur über BWA/Scheinzahl prüfen und systematische Aufklärungskonzepte von Beginn an schulen.' },
-          { id: 'D2', text: 'PZR- & Recall-System bereits etabliert oder leicht startbar?', tip: 'Recall-System ab Tag 1 über PVS/Doctolib aktivieren und bei jeder 01-Kontrolle konsequent ansprechen.' },
-          { id: 'D3', text: 'Patientenklientel passt zu Prothetik, Ästhetik & Implantologie?', tip: 'Außenwahrnehmung (Website, Google-Profil, Aufklärungsmaterial) gezielt auf Prothetik & Ästhetik ausrichten.' },
-          { id: 'D4', text: 'Standort attraktiv für Endo-Zuweiser & regionale Labore (z. B. Uniq / Ost)?', tip: 'Persönliche Vorstellung bei umliegenden Kollegen mit klarer Rücküberweisungsgarantie für Endo-Fälle planen.' }
+          { id: 'K4_1', text: 'Starke GKV-Basis + Zuzahlungspotenzial im Umfeld (Raum St. Ingbert)?', tip: 'Scheinzahl und bisherigen Privat-/Zuzahlungsanteil genau analysieren.' },
+          { id: 'K4_2', text: 'PZR-Recall ab Tag 1 aufbaubar (eigenes PZR-Zimmer)?', tip: 'Prophylaxe-Fachkraft (ZMP/ZFA mit Schein) und automatisches Recall-System ab Tag 1 starten.' },
+          { id: 'K4_3', text: 'Raum/Potenzial für Ästhetik, Endo-Pricing & schrittweise Implantologie?', tip: 'Kooperation mit lokalem Oralchirurgen für Startphase der Implantologie sichern.' }
         ]
       }
     ];
 
-    const STORAGE_KEY = 'praxisQuickCheck_stIngbert_v1';
-
+    const STORAGE_KEY = 'praxisQuickCheck_bwa_v3';
     let currentId = null;
-    let currentType = 'Übernahme';
-    let answers = {}; // { A1: true | false }
+    let currentForm = 'Einzelpraxis-Übernahme';
+    let currentMod = 'Solide';
+    let modCostTouched = false;
+    let answers = {};
     let savedList = [];
+
+    function todayISO() { return new Date().toISOString().slice(0, 10); }
 
     function initStorage() {
       const raw = localStorage.getItem(STORAGE_KEY);
       if (raw) {
-        try {
-          savedList = JSON.parse(raw);
-        } catch (e) {
-          savedList = [];
-        }
+        try { savedList = JSON.parse(raw); } catch (e) { savedList = []; }
       } else {
-        // Seed 1 realistic demo practice
-        savedList = [
-          {
-            id: 'demo_st_ingbert_nord',
-            name: 'Demo: Praxis St. Ingbert Nord',
-            type: 'Übernahme',
-            treatRooms: 3,
-            pzrRooms: 1,
-            area: 155,
-            staff: 4,
-            quote: 24,
-            price: 210,
-            revenue: 680,
-            note: 'Sehr gepflegte 4-Zimmer-Praxis mit guter Parkplatzlage, Steri sollte mittelfristig optimiert werden.',
-            answers: {
-              A1: true, A2: true, A3: true, A4: false, A5: true,
-              B1: true, B2: true, B3: false, B4: true,
-              C1: true, C2: false, C3: true, C4: true, C5: true,
-              D1: true, D2: true, D3: true, D4: true
-            },
-            updatedAt: new Date().toLocaleDateString('de-DE')
+        savedList = [{
+          id: 'demo_st_ingbert_nord',
+          name: 'Demo: Praxis St. Ingbert Nord',
+          date: todayISO(),
+          form: 'Einzelpraxis-Übernahme',
+          share: 100,
+          modernity: 'Solide',
+          price: 190,
+          modCost: 80,
+          revenue: 680,
+          privShare: 35,
+          qPers: 26,
+          qMat: 22,
+          qRoom: 6,
+          qOther: 14,
+          interest: 4.5,
+          years: 10,
+          equity: 0,
+          salary: 120,
+          taxRate: 40,
+          treatRooms: 3,
+          pzrRooms: 2,
+          note: 'Solide 5-Zimmer-Praxis im Raum St. Ingbert. Gute GKV-Basis, IOS wird nachgerüstet.',
+          answers: {
+            K1_1: true, K1_2: true,
+            K2_1: false, K2_2: true, K2_3: true,
+            K3_1: true, K3_2: true, K3_3: true,
+            K4_1: true, K4_2: true, K4_3: true
           }
-        ];
+        }];
         localStorage.setItem(STORAGE_KEY, JSON.stringify(savedList));
       }
       updateSavedBadge();
@@ -1134,417 +1441,562 @@
       setTimeout(() => t.classList.remove('show'), 2200);
     }
 
-    function renderSections() {
-      const container = document.getElementById('sectionsContainer');
-      container.innerHTML = '';
-      SECTIONS.forEach(sec => {
-        const card = document.createElement('section');
-        card.className = 'card';
-        const qHtml = sec.questions.map(q => {
-          const val = answers[q.id];
-          return `
-            <div class="q-item">
-              <div class="q-text"><span class="q-code">${q.id}</span>${q.text}</div>
-              <div class="yn-grid">
-                <button type="button" class="yn-btn ${val === true ? 'yes-active' : ''}" onclick="setAnswer('${q.id}', true)">✓ Ja</button>
-                <button type="button" class="yn-btn ${val === false ? 'no-active' : ''}" onclick="setAnswer('${q.id}', false)">✕ Nein</button>
-              </div>
-            </div>
-          `;
-        }).join('');
-        card.innerHTML = `
-          <div class="card-header">
-            <h2 class="card-title"><span class="title-accent"></span>${sec.title}</h2>
-          </div>
-          <div>${qHtml}</div>
-        `;
-        container.appendChild(card);
-      });
+    function toggleAcc(bodyId, iconId) {
+      const hidden = document.getElementById(bodyId).classList.toggle('hidden');
+      document.getElementById(iconId).textContent = hidden ? '+' : '−';
     }
 
-    function setType(type) {
-      currentType = type;
-      document.querySelectorAll('.toggle-btn').forEach(btn => {
-        btn.classList.toggle('active', btn.dataset.type === type);
-      });
+    function setVal(id, val) {
+      document.getElementById(id).value = val;
+      updateLive();
     }
 
-    function stepVal(id, delta, min, max) {
+    function stepVal(id, delta, min, max, isMod = false) {
+      if (isMod) modCostTouched = true;
       const el = document.getElementById(id);
-      let val = el.value === '' ? (delta > 0 ? 0 : min) : parseInt(el.value, 10);
-      if (isNaN(val)) val = 0;
-      val = Math.max(min, Math.min(max, val + delta));
-      el.value = val;
+      let v = parseInt(el.value, 10);
+      if (isNaN(v)) v = 0;
+      el.value = Math.max(min, Math.min(max, v + delta));
       updateLive();
     }
 
-    function setAnswer(qId, boolVal) {
-      if (answers[qId] === boolVal) {
-        delete answers[qId];
-      } else {
-        answers[qId] = boolVal;
+    function stepFloat(id, delta, min, max) {
+      const el = document.getElementById(id);
+      let v = parseFloat(el.value);
+      if (isNaN(v)) v = 0;
+      el.value = Math.max(min, Math.min(max, +(v + delta).toFixed(2)));
+      updateLive();
+    }
+
+    function setForm(form, defaultShare) {
+      currentForm = form;
+      document.querySelectorAll('[data-form]').forEach(b => b.classList.toggle('active', b.dataset.form === form));
+      document.getElementById('numShare').value = defaultShare;
+      const isNew = INVEST_BENCHMARKS[form].isNew;
+      document.getElementById('lblPrice').textContent = isNew ? 'Geplante Gesamtinvestition (Ihr Anteil, T€)' : 'Kaufpreis (Ihr Anteil, T€)';
+      document.getElementById('subPrice').textContent = isNew ? 'Ausbau, Geräte, IT, Einrichtung' : 'Substanzwert + Goodwill';
+      document.getElementById('lblModCost').textContent = isNew ? 'Betriebsmittel- / Anlaufpuffer (T€)' : 'Modernisierung & Geräte (T€)';
+      document.getElementById('subModCost').textContent = isNew ? 'Liquiditätsreserve für Startphase' : 'Umbau, IOS, IT, Geräte';
+      document.getElementById('bwaHintBanner').innerHTML = isNew
+        ? '<span>Plan-BWA (Zielwerte Jahr 2–3) – Nutzen Sie ggf. „Typische Zielwerte laden“.</span>'
+        : '<span>Ist-Werte aus BWA (Gesamtpraxis) – Ihr Anteil wird automatisch berechnet.</span>';
+      document.getElementById('btnLoadPlanBwa').classList.toggle('hidden', !isNew);
+      if (isNew && !modCostTouched) {
+        document.getElementById('numPrice').value = form === 'BAG-Neugründung' ? 550 : 650;
+        document.getElementById('numModCost').value = 80;
       }
-      renderSections();
       updateLive();
     }
 
-    function toggleNoteAccordion() {
-      const body = document.getElementById('noteAccordionBody');
-      const icon = document.getElementById('noteAccIcon');
-      const isHidden = body.classList.toggle('hidden');
-      icon.textContent = isHidden ? '+' : '−';
+    function setModernity(mod) {
+      currentMod = mod;
+      document.querySelectorAll('[data-mod]').forEach(b => b.classList.toggle('active', b.dataset.mod === mod));
+      if (!modCostTouched && !INVEST_BENCHMARKS[currentForm].isNew) {
+        const defs = { Modern: 30, Solide: 80, Veraltet: 200 };
+        document.getElementById('numModCost').value = defs[mod];
+      }
+      updateLive();
     }
 
-    function getFormData() {
-      const numOrNull = (id) => {
-        const v = document.getElementById(id).value;
-        return v === '' ? null : parseInt(v, 10);
-      };
+    function loadPlanBwaDefaults() {
+      document.getElementById('numRevenue').value = currentForm === 'BAG-Neugründung' ? 1200 : 650;
+      document.getElementById('numPrivShare').value = 40;
+      document.getElementById('numQPers').value = 24;
+      document.getElementById('numQMat').value = 21;
+      document.getElementById('numQRoom').value = 7;
+      document.getElementById('numQOther').value = 15;
+      updateLive();
+      showToast('Typische Zielwerte (Jahr 2–3) geladen');
+    }
+
+    function renderQuestions() {
+      document.getElementById('k1Questions').innerHTML = KEYSTONES[0].questions.map(renderQ).join('');
+      document.getElementById('otherKeystonesContainer').innerHTML = KEYSTONES.slice(1).map(sec => `
+        <section class="card">
+          <div class="card-header"><h2 class="card-title"><span class="title-accent"></span>${sec.title}</h2></div>
+          <div>${sec.questions.map(renderQ).join('')}</div>
+        </section>
+      `).join('');
+    }
+
+    function renderQ(q) {
+      const v = answers[q.id];
+      return `
+        <div class="q-item">
+          <div class="q-text"><span class="q-code">${q.id.replace('_', '.')}</span>${q.text}</div>
+          <div class="yn-grid">
+            <button type="button" class="yn-btn ${v === true ? 'yes-active' : ''}" onclick="setAns('${q.id}', true)">✓ Ja</button>
+            <button type="button" class="yn-btn ${v === false ? 'no-active' : ''}" onclick="setAns('${q.id}', false)">✕ Nein</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function setAns(id, val) {
+      if (answers[id] === val) delete answers[id];
+      else answers[id] = val;
+      renderQuestions();
+      updateLive();
+    }
+
+    function readForm() {
+      const nInt = (id, fb = 0) => { const v = parseInt(document.getElementById(id).value, 10); return isNaN(v) ? fb : v; };
+      const nFlt = (id, fb = 0) => { const v = parseFloat(document.getElementById(id).value); return isNaN(v) ? fb : v; };
       let name = document.getElementById('inputName').value.trim();
-      if (!name) {
-        const nextNum = savedList.length + 1;
-        name = `Praxis #${nextNum}`;
-      }
+      if (!name) name = `Praxis #${savedList.length + 1}`;
       return {
         id: currentId || ('p_' + Date.now()),
         name,
-        type: currentType,
-        treatRooms: numOrNull('numTreat') || 0,
-        pzrRooms: numOrNull('numPzr') || 0,
-        area: numOrNull('numArea'),
-        staff: numOrNull('numStaff'),
-        quote: numOrNull('numQuote'),
-        price: numOrNull('numPrice'),
-        revenue: numOrNull('numRevenue'),
+        date: document.getElementById('inputDate').value || todayISO(),
+        form: currentForm,
+        share: Math.max(1, Math.min(100, nInt('numShare', 100))),
+        modernity: currentMod,
+        price: nInt('numPrice', 0),
+        modCost: nInt('numModCost', 0),
+        revenue: nInt('numRevenue', 0),
+        privShare: nInt('numPrivShare', 35),
+        qPers: nInt('numQPers', 25),
+        qMat: nInt('numQMat', 22),
+        qRoom: nInt('numQRoom', 6),
+        qOther: nInt('numQOther', 14),
+        interest: nFlt('numInterest', 4.5),
+        years: Math.max(1, nInt('numYears', 10)),
+        equity: nInt('numEquity', 0),
+        salary: nInt('numSalary', 120),
+        taxRate: nInt('numTax', 40),
+        treatRooms: nInt('numTreat', 3),
+        pzrRooms: nInt('numPzr', 2),
         note: document.getElementById('inputNote').value.trim(),
-        answers: { ...answers },
-        updatedAt: new Date().toLocaleDateString('de-DE')
+        answers: { ...answers }
       };
     }
 
-    function calculateMetrics(data) {
-      const totalQ = 18;
-      let answered = 0;
-      let yesCount = 0;
-      const sectionScores = {};
+    function getPurePricePercentile(price) {
+      if (price < 100) return 'Unter den günstigsten 21 % (< 100 T€)';
+      if (price < 200) return '100–199 T€ (29 %; unter/am Median von 200 T€)';
+      if (price < 300) return '200–299 T€ (23 %; über Median 200 T€)';
+      if (price < 400) return '300–399 T€ (14 %; oberes Drittel)';
+      if (price < 500) return '400–499 T€ (7 %; sehr hoch)';
+      return '≥ 500 T€ (6 %; Spitzenbereich)';
+    }
 
-      SECTIONS.forEach(sec => {
-        let sAns = 0;
-        let sYes = 0;
-        sec.questions.forEach(q => {
-          if (data.answers[q.id] !== undefined) {
-            answered++;
-            sAns++;
-            if (data.answers[q.id] === true) {
-              yesCount++;
-              sYes++;
-            }
-          }
-        });
-        sectionScores[sec.id] = sAns > 0 ? Math.round((sYes / sAns) * 100) : 0;
-      });
+    // CORE BWL & KONZEPT ENGINE
+    function analyzePractice(d) {
+      const bm = INVEST_BENCHMARKS[d.form] || INVEST_BENCHMARKS['Einzelpraxis-Übernahme'];
+      const isNew = bm.isNew;
+      const shareFactor = d.share / 100;
 
-      const totalRooms = (data.treatRooms || 0) + (data.pzrRooms || 0);
-      let score = answered > 0 ? Math.round((yesCount / answered) * 100) : 0;
+      // 1. BWA Math
+      const totalCostQ = d.qPers + d.qMat + d.qRoom + d.qOther;
+      const margin = 100 - totalCostQ;
+      const shareRev = d.revenue * shareFactor;
+      const totalProfit = d.revenue * (margin / 100);
+      const shareProfit = shareRev * (margin / 100);
 
-      // Subtle room bonus/penalty if answered > 0
-      if (answered > 0) {
-        if (totalRooms <= 3) score = Math.max(0, score - 8);
-        if (data.quote !== null && data.quote > 28) score = Math.max(0, score - 5);
+      const persTotal = d.revenue * (d.qPers / 100);
+      const matTotal = d.revenue * (d.qMat / 100);
+      const roomTotal = d.revenue * (d.qRoom / 100);
+      const otherTotal = d.revenue * (d.qOther / 100);
+
+      // 2. Invest & Financing
+      const totalInvest = d.price + d.modCost; // Bei Neugründung: Invest + Anlaufpuffer
+      const loanAmount = Math.max(0, totalInvest - d.equity);
+      const r = d.interest / 100;
+      let debtService = 0;
+      if (loanAmount > 0) {
+        if (r > 0) {
+          const pow = Math.pow(1 + r, d.years);
+          debtService = loanAmount * ((r * pow) / (pow - 1));
+        } else {
+          debtService = loanAmount / d.years;
+        }
       }
 
-      return { answered, totalQ, yesCount, score, sectionScores, totalRooms };
+      const preTaxAfterDebt = shareProfit - debtService;
+      const netAnnual = preTaxAfterDebt > 0 ? preTaxAfterDebt * (1 - d.taxRate / 100) : preTaxAfterDebt;
+      const netMonthly = netAnnual / 12;
+      const debtRatio = shareProfit > 0 ? (debtService / shareProfit) * 100 : (debtService > 0 ? 999 : 0);
+
+      // 3. Übergewinn & Orientierungswert fairer Kaufpreis
+      const overProfit = shareProfit - d.salary;
+      const substBase = d.modernity === 'Modern' ? 130 : d.modernity === 'Solide' ? 75 : 25;
+      const fairLow = Math.round(Math.max(0, overProfit) * 2.0 + substBase * shareFactor);
+      const fairHigh = Math.round(Math.max(0, overProfit) * 3.0 + substBase * shareFactor);
+
+      const priceRevMultiple = shareRev > 0 ? d.price / shareRev : 0;
+      const priceProfitMultiple = shareProfit > 0 ? d.price / shareProfit : 99;
+
+      // Break-even (Neugründung)
+      const fixedShare = shareRev * ((d.qPers + d.qRoom + d.qOther) / 100) + debtService + 80; // 80 T€ Mindestentnahme
+      const cmRatio = Math.max(0.1, 1 - d.qMat / 100);
+      const breakEvenRev = fixedShare / cmRatio;
+      const breakEvenPct = shareRev > 0 ? (breakEvenRev / shareRev) * 100 : 999;
+
+      // 4. Rein wirtschaftliches Scoring (0 - 100 Punkte)
+      let econScore = 0;
+      const pros = [];
+      const cons = [];
+
+      // (a) Gewinnmarge (max 25 Pkt)
+      if (margin >= 35) { econScore += 25; pros.push(`Starke Gewinnmarge von ${margin.toFixed(0)} % (deutlich über Schnitt).`); }
+      else if (margin >= 28) { econScore += 20; pros.push(`Gute, gesunde Gewinnmarge von ${margin.toFixed(0)} %.`); }
+      else if (margin >= 22) { econScore += 12; cons.push(`Gewinnmarge mit ${margin.toFixed(0)} % nur durchschnittlich – Kostenquoten prüfen.`); }
+      else { econScore += 3; cons.push(`Kritische Gewinnmarge (${margin.toFixed(0)} %): Kostenstruktur zu hoch (Ziel ≥ 28 %).`); }
+
+      // (b) Nachhaltiger Übergewinn nach kalk. Unternehmerlohn (max 25 Pkt)
+      if (overProfit >= 60) { econScore += 25; pros.push(`Hoher nachhaltiger Übergewinn von +${Math.round(overProfit)} T€ nach ${d.salary} T€ kalk. Unternehmerlohn.`); }
+      else if (overProfit >= 25) { econScore += 18; pros.push(`Positiver Übergewinn (+${Math.round(overProfit)} T€) nach kalk. Unternehmerlohn.`); }
+      else if (overProfit >= 0) { econScore += 10; cons.push(`Geringer Übergewinn (+${Math.round(overProfit)} T€) – kaum Puffer über reinem Zahnarztgehalt.`); }
+      else { econScore += 0; cons.push(`Negativer Übergewinn (${Math.round(overProfit)} T€): Praxis erwirtschaftet aktuell nicht einmal den kalk. Unternehmerlohn (${d.salary} T€).`); }
+
+      // (c) Kaufpreis- & Investitionsrelation (max 25 Pkt)
+      if (!isNew) {
+        let pPts = 0;
+        const maxRevMult = d.modernity === 'Veraltet' ? 0.25 : d.modernity === 'Solide' ? 0.40 : 0.55;
+        if (priceRevMultiple <= maxRevMult) { pPts += 10; pros.push(`Kaufpreis/Umsatz-Faktor (${priceRevMultiple.toFixed(2)}x) ist für Zustand „${d.modernity}“ attraktiv (Max. ${maxRevMult}x).`); }
+        else if (priceRevMultiple <= maxRevMult + 0.12) { pPts += 5; cons.push(`Kaufpreis/Umsatz-Faktor (${priceRevMultiple.toFixed(2)}x) leicht erhöht für Zustand „${d.modernity}“.`); }
+        else { cons.push(`Kaufpreis im Verhältnis zum anteiligen Umsatz (${priceRevMultiple.toFixed(2)}x) zu hoch für Zustand „${d.modernity}“ (Richtwert ≤ ${maxRevMult}x).`); }
+
+        if (priceProfitMultiple <= 1.0) { pPts += 10; pros.push(`Sehr günstiges Kaufpreis/Gewinn-Verhältnis (${priceProfitMultiple.toFixed(2)}x).`); }
+        else if (priceProfitMultiple <= 1.6) { pPts += 7; pros.push(`Faires Kaufpreis/Gewinn-Verhältnis (${priceProfitMultiple.toFixed(2)}x).`); }
+        else if (priceProfitMultiple <= 2.2) { pPts += 3; cons.push(`Hoher Kaufpreis-Multiplikator (${priceProfitMultiple.toFixed(2)}x Gewinn) – Nachverhandlung empfohlen.`); }
+        else { cons.push(`Kaufpreis deutlich überteuert (${priceProfitMultiple.toFixed(2)}x Gewinn) – Richtwert liegt bei ${fairLow}–${fairHigh} T€.`); }
+
+        if (totalInvest <= bm.median) { pPts += 5; pros.push(`Gesamtinvestition (${totalInvest} T€) liegt unter/am InvestMonitor-2024-Median (${bm.median} T€).`); }
+        else if (totalInvest <= bm.mean * 1.1) { pPts += 2; }
+        else { cons.push(`Gesamtinvestition (${totalInvest} T€) deutlich über InvestMonitor-Median (${bm.median} T€).`); }
+
+        econScore += pPts;
+      } else {
+        let nPts = 0;
+        if (totalInvest <= bm.median) { nPts += 13; pros.push(`Geplante Gesamtinvestition (${totalInvest} T€) liegt unter/am InvestMonitor-Median (${bm.median} T€).`); }
+        else if (totalInvest <= bm.mean) { nPts += 8; }
+        else { nPts += 2; cons.push(`Gesamtinvestition (${totalInvest} T€) übersteigt den InvestMonitor-Mittelwert (${bm.mean} T€).`); }
+
+        if (d.modCost >= 60) { nPts += 6; pros.push(`Solider Betriebsmittel-/Anlaufpuffer (${d.modCost} T€) eingeplant.`); }
+        else { nPts += 2; cons.push(`Anlaufpuffer (${d.modCost} T€) knapp bemessen – mind. 60–80 T€ für Startmonate einplanen.`); }
+
+        if (breakEvenPct <= 75) { nPts += 6; pros.push(`Günstiger Break-even bei ${Math.round(breakEvenPct)} % des Planumsatzes.`); }
+        else if (breakEvenPct <= 90) { nPts += 3; cons.push(`Break-even bei ${Math.round(breakEvenPct)} % des Planumsatzes – wenig Spielraum bei langsamerem Anlauf.`); }
+        else { cons.push(`Kritischer Break-even (${Math.round(breakEvenPct)} % des Planumsatzes) – Fixkosten oder Investition senken.`); }
+
+        econScore += nPts;
+      }
+
+      // (d) Kapitaldienst & Liquidität (max 25 Pkt)
+      if (debtRatio <= 25 && netMonthly >= 6.5) {
+        econScore += 25;
+        pros.push(`Sehr sichere Kapitaldienstquote (${Math.round(debtRatio)} % vom Gewinn) und starker Netto-Cashflow (~${netMonthly.toFixed(1)} T€/Monat).`);
+      } else if (debtRatio <= 40 && netMonthly >= 4.5) {
+        econScore += 18;
+        pros.push(`Tragbarer Kapitaldienst (${Math.round(debtRatio)} % vom Gewinn), gesch. Netto ~${netMonthly.toFixed(1)} T€/Monat.`);
+      } else if (debtRatio <= 45 && netMonthly >= 3.0) {
+        econScore += 9;
+        cons.push(`Erhöhte Kapitaldienstquote (${Math.round(debtRatio)} % vom Gewinn) – Liquiditätspuffer eng.`);
+      } else {
+        econScore += 2;
+        cons.push(`Kritische Kapitaldienstbelastung (${debtRatio > 200 ? '>200' : Math.round(debtRatio)} % vom Gewinn) / zu geringer Netto-Cashflow (${netMonthly.toFixed(1)} T€/Monat).`);
+      }
+
+      // Einzelne Kostenquoten-Hinweise
+      if (d.qPers > 32) cons.push(`Personalkostenquote (${d.qPers} %) deutlich über Zielkorridor (20–25 %).`);
+      if (d.qMat > 30) cons.push(`Material-/Fremdlaborquote (${d.qMat} %) auffällig hoch (> 30 %).`);
+      if (d.qRoom > 10) cons.push(`Raumkostenquote (${d.qRoom} %) über Richtwert (4–8 %).`);
+
+      econScore = Math.max(0, Math.min(100, Math.round(econScore)));
+
+      let dealLabel = 'SCHLECHTER DEAL – ABRATEN';
+      let dealShort = 'Schlechter Deal';
+      let dealClass = 'deal-bad';
+      let badgeClass = 'badge-red';
+      if (econScore >= 75) { dealLabel = 'SEHR GUTER DEAL'; dealShort = 'Sehr guter Deal'; dealClass = 'deal-very-good'; badgeClass = 'badge-green'; }
+      else if (econScore >= 58) { dealLabel = 'GUTER / SOLIDER DEAL'; dealShort = 'Guter Deal'; dealClass = 'deal-good'; badgeClass = 'badge-teal'; }
+      else if (econScore >= 42) { dealLabel = 'GRENZWERTIG – NACHVERHANDELN'; dealShort = 'Grenzwertig'; dealClass = 'deal-borderline'; badgeClass = 'badge-amber'; }
+
+      // 5. Konzept-Fit Score
+      const totalQ = 11;
+      let answered = 0, yesCount = 0;
+      const ksScores = {};
+      KEYSTONES.forEach(ks => {
+        let sA = 0, sY = 0;
+        ks.questions.forEach(q => {
+          if (d.answers[q.id] !== undefined) {
+            answered++; sA++;
+            if (d.answers[q.id] === true) { yesCount++; sY++; }
+          }
+        });
+        ksScores[ks.id] = sA > 0 ? Math.round((sY / sA) * 100) : 0;
+      });
+      const totalRooms = d.treatRooms + d.pzrRooms;
+      let conceptFit = answered > 0 ? Math.round((yesCount / answered) * 100) : 0;
+      if (d.share < 50 && answered > 0) conceptFit = Math.max(0, conceptFit - 15);
+      if (totalRooms <= 3 && answered > 0) conceptFit = Math.max(0, conceptFit - 10);
+
+      return {
+        bm, isNew, totalCostQ, margin, shareRev, totalProfit, shareProfit,
+        persTotal, matTotal, roomTotal, otherTotal,
+        totalInvest, loanAmount, debtService, preTaxAfterDebt, netAnnual, netMonthly, debtRatio,
+        overProfit, fairLow, fairHigh, priceRevMultiple, priceProfitMultiple,
+        breakEvenRev, breakEvenPct,
+        econScore, dealLabel, dealShort, dealClass, badgeClass, pros, cons,
+        answered, totalQ, conceptFit, ksScores, totalRooms
+      };
+    }
+
+    function setAmpel(id, val, greenMax, amberMax) {
+      const el = document.getElementById(id);
+      if (val <= greenMax) { el.className = 'ampel-dot badge-green'; el.textContent = 'Gut'; }
+      else if (val <= amberMax) { el.className = 'ampel-dot badge-amber'; el.textContent = 'Mittel'; }
+      else { el.className = 'ampel-dot badge-red'; el.textContent = 'Kritisch'; }
     }
 
     function updateLive() {
-      const treat = parseInt(document.getElementById('numTreat').value, 10) || 0;
-      const pzr = parseInt(document.getElementById('numPzr').value, 10) || 0;
-      const totalRooms = treat + pzr;
-      const badge = document.getElementById('roomCheckBadge');
+      const d = readForm();
+      const a = analyzePractice(d);
 
-      if (totalRooms >= 5 || (treat >= 3 && pzr >= 2)) {
-        badge.className = 'room-badge-bar badge-green';
-        badge.innerHTML = `<span>3+2 Konzept-Check: Optimal (${totalRooms} Zimmer: ${treat} Beh. + ${pzr} PZR)</span><span>✓</span>`;
-      } else if (totalRooms === 4) {
-        badge.className = 'room-badge-bar badge-amber';
-        badge.innerHTML = `<span>3+2 Konzept-Check: Machbar (${totalRooms} Zimmer – Wachstum prüfen)</span><span>!</span>`;
+      // Share Pills & Warning
+      document.querySelectorAll('[data-share]').forEach(p => p.classList.toggle('active', parseInt(p.dataset.share, 10) === d.share));
+      const sb = document.getElementById('shareBadge');
+      if (d.share < 50) {
+        sb.className = 'status-bar badge-red';
+        sb.innerHTML = `<span>Red Flag: Minderheitsbeteiligung unter 50 % (${d.share} %) – eingeschränkte Durchsetzbarkeit Ihres Konzepts</span><span>⚠</span>`;
+      } else if (d.share === 50) {
+        sb.className = 'status-bar badge-amber';
+        sb.innerHTML = `<span>50/50-Parität – Gesellschaftsvertrag &amp; Stimmrechte genau prüfen</span><span>!</span>`;
       } else {
-        badge.className = 'room-badge-bar badge-red';
-        badge.innerHTML = `<span>3+2 Konzept-Check: Zu eng (${totalRooms} Zimmer – unter Zielgröße)</span><span>✕</span>`;
+        sb.className = 'status-bar badge-green';
+        sb.innerHTML = `<span>Mehrheit / Alleinentscheidung gesichert (${d.share} %)</span><span>✓</span>`;
       }
 
-      const data = {
-        treatRooms: treat,
-        pzrRooms: pzr,
-        quote: document.getElementById('numQuote').value === '' ? null : parseInt(document.getElementById('numQuote').value, 10),
-        answers
-      };
-      const m = calculateMetrics(data);
-      document.getElementById('progressText').textContent = `${m.answered} / ${m.totalQ} beantwortet`;
-      document.getElementById('progressFill').style.width = `${Math.round((m.answered / m.totalQ) * 100)}%`;
+      // InvestMonitor Live Box
+      const imCls = a.totalInvest <= a.bm.median ? 'badge-green' : a.totalInvest <= a.bm.mean ? 'badge-amber' : 'badge-red';
+      const pureLine = d.form === 'Einzelpraxis-Übernahme'
+        ? `<div class="kpi-cell" style="grid-column:1/-1;"><div class="kpi-label">Kaufpreis-Perzentil (Einzelpraxis · Median 200 T€ / Ø 226 T€)</div><div class="kpi-sub" style="color:var(--slate-900);font-weight:700;">${getPurePricePercentile(d.price)}</div></div>`
+        : '';
+      document.getElementById('imLiveBox').innerHTML = `
+        <div class="preview-header">
+          <span class="preview-title">InvestMonitor 2024 Benchmark (IDZ/apoBank)</span>
+          <span class="ampel-dot ${imCls}">${a.totalInvest} T€ Gesamtinvest</span>
+        </div>
+        <div class="kpi-grid">
+          <div class="kpi-cell">
+            <div class="kpi-label">Gesamtinvest (Ihr Anteil)</div>
+            <div class="kpi-val">${a.totalInvest} T€</div>
+            <div class="kpi-sub">Median ${a.bm.label}: <strong>${a.bm.median} T€</strong> (Ø ${a.bm.mean} T€)</div>
+          </div>
+          <div class="kpi-cell">
+            <div class="kpi-label">Kapitaldienst (p.a.)</div>
+            <div class="kpi-val">${Math.round(a.debtService)} T€</div>
+            <div class="kpi-sub">Kredit: ${a.loanAmount} T€ (${d.interest}% / ${d.years} J.)</div>
+          </div>
+          ${pureLine}
+        </div>
+      `;
 
-      const liveEl = document.getElementById('liveScoreVal');
-      if (m.answered === 0) {
-        liveEl.textContent = '– %';
-        liveEl.style.color = 'var(--slate-500)';
-      } else {
-        liveEl.textContent = `${m.score} %`;
-        liveEl.style.color = m.score >= 75 ? 'var(--green-dark)' : m.score >= 50 ? 'var(--amber-dark)' : 'var(--red-dark)';
-      }
+      // BWA Live & Ampeln
+      document.getElementById('subShareRev').textContent = `Anteiliger Umsatz (${d.share} %): ${Math.round(a.shareRev)} T€`;
+      setAmpel('ampPers', d.qPers, 25, 32);
+      setAmpel('ampMat', d.qMat, 25, 30);
+      setAmpel('ampRoom', d.qRoom, 8, 10);
+      setAmpel('ampOther', d.qOther, 18, 22);
+
+      const mCls = a.margin >= 28 ? 'badge-green' : a.margin >= 22 ? 'badge-amber' : 'badge-red';
+      document.getElementById('bwaLiveBox').innerHTML = `
+        <div class="preview-header">
+          <span class="preview-title">Live-BWA-Vorschau</span>
+          <span class="ampel-dot ${mCls}">Gewinnmarge: ${a.margin} %</span>
+        </div>
+        <div class="kpi-grid">
+          <div class="kpi-cell"><div class="kpi-label">Kostenquote gesamt</div><div class="kpi-val">${a.totalCostQ} %</div></div>
+          <div class="kpi-cell"><div class="kpi-label">Praxisgewinn gesamt</div><div class="kpi-val">${Math.round(a.totalProfit)} T€</div></div>
+          <div class="kpi-cell"><div class="kpi-label">Ihr Gewinn (vor St.)</div><div class="kpi-val" style="color:var(--petrol);">${Math.round(a.shareProfit)} T€</div></div>
+          <div class="kpi-cell"><div class="kpi-label">Gesch. Netto / Monat</div><div class="kpi-val" style="color:${a.netMonthly >= 4.5 ? 'var(--green-dark)' : 'var(--red-dark)'};">${a.netMonthly.toFixed(1)} T€</div></div>
+        </div>
+      `;
+
+      // Room Check
+      const rb = document.getElementById('roomCheckBadge');
+      if (a.totalRooms >= 5) { rb.className = 'status-bar badge-green'; rb.innerHTML = `<span>3+2 Konzept-Check: Optimal (${d.treatRooms} Beh. + ${d.pzrRooms} PZR = ${a.totalRooms} Zimmer)</span><span>✓</span>`; }
+      else if (a.totalRooms === 4) { rb.className = 'status-bar badge-amber'; rb.innerHTML = `<span>3+2 Konzept-Check: Machbar (${a.totalRooms} Zimmer – Wachstum eng)</span><span>!</span>`; }
+      else { rb.className = 'status-bar badge-red'; rb.innerHTML = `<span>3+2 Konzept-Check: Kritisch (${a.totalRooms} Zimmer – unter Zielgröße)</span><span>✕</span>`; }
+
+      // Progress & Sticky Bottom Bar
+      document.getElementById('progressText').textContent = `${a.answered} / ${a.totalQ} beantwortet`;
+      document.getElementById('progressFill').style.width = `${Math.round((a.answered / a.totalQ) * 100)}%`;
+
+      const ld = document.getElementById('liveDealVal');
+      ld.textContent = `${a.dealShort} · ${a.econScore} Pkt`;
+      ld.style.color = a.econScore >= 75 ? 'var(--green-dark)' : a.econScore >= 58 ? 'var(--petrol)' : a.econScore >= 42 ? 'var(--amber-dark)' : 'var(--red-dark)';
+
+      const lf = document.getElementById('liveFitVal');
+      lf.textContent = a.answered > 0 ? `${a.conceptFit} %` : '– %';
     }
 
     function evaluateAndSave() {
-      const data = getFormData();
-      currentId = data.id;
-      const idx = savedList.findIndex(item => item.id === data.id);
-      if (idx >= 0) {
-        savedList[idx] = data;
-      } else {
-        savedList.unshift(data);
-      }
+      const d = readForm();
+      currentId = d.id;
+      const idx = savedList.findIndex(x => x.id === d.id);
+      if (idx >= 0) savedList[idx] = d;
+      else savedList.unshift(d);
       localStorage.setItem(STORAGE_KEY, JSON.stringify(savedList));
       updateSavedBadge();
-      showToast('Praxis gespeichert & ausgewertet');
-      renderResultView(data);
+      showToast('Ausgewertet & lokal gespeichert');
+      renderResult(d);
+      switchTab(2);
     }
 
-    function renderResultView(data) {
-      const m = calculateMetrics(data);
+    function renderResult(d) {
+      const a = analyzePractice(d);
 
-      document.getElementById('viewCheck').classList.add('hidden');
-      document.getElementById('viewCompare').classList.add('hidden');
-      document.getElementById('stickyBar').classList.add('hidden');
-      document.getElementById('viewResult').classList.remove('hidden');
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      // Deal Banner
+      const banner = document.getElementById('dealBanner');
+      banner.className = `deal-banner ${a.dealClass}`;
+      document.getElementById('resMetaLine').textContent = `${d.name} · ${d.form} (${d.share} %) · ${d.date}`;
+      document.getElementById('dealVerdictTitle').textContent = a.dealLabel;
+      document.getElementById('dealScoreNum').textContent = a.econScore;
 
-      document.getElementById('resTitle').textContent = data.name;
-      document.getElementById('resMetaTag').textContent = `${data.type} · ${data.updatedAt}`;
+      // BWL Grid
+      document.getElementById('resBwlGrid').innerHTML = `
+        <div class="kpi-cell">
+          <div class="kpi-label">Gewinnmarge (EBT)</div>
+          <div class="kpi-val">${a.margin} %</div>
+          <div class="kpi-sub">Privatanteil: ${d.privShare} %</div>
+        </div>
+        <div class="kpi-cell">
+          <div class="kpi-label">Übergewinn (nach Lohn)</div>
+          <div class="kpi-val" style="color:${a.overProfit >= 0 ? 'var(--green-dark)' : 'var(--red-dark)'};">${a.overProfit >= 0 ? '+' : ''}${Math.round(a.overProfit)} T€</div>
+          <div class="kpi-sub">nach ${d.salary} T€ kalk. Lohn</div>
+        </div>
+        <div class="kpi-cell">
+          <div class="kpi-label">Kapitaldienst / Jahr</div>
+          <div class="kpi-val">${Math.round(a.debtService)} T€</div>
+          <div class="kpi-sub">${a.debtRatio > 200 ? '>200' : Math.round(a.debtRatio)} % vom anteil. Gewinn</div>
+        </div>
+        <div class="kpi-cell">
+          <div class="kpi-label">Gesch. Netto / Monat</div>
+          <div class="kpi-val" style="color:${a.netMonthly >= 4.5 ? 'var(--green-dark)' : 'var(--red-dark)'};">${a.netMonthly.toFixed(1)} T€</div>
+          <div class="kpi-sub">nach Kapitaldienst &amp; ${d.taxRate} % St.</div>
+        </div>
+      `;
 
-      // Gauge
-      const circumference = 314.16;
-      const offset = circumference - (m.score / 100) * circumference;
-      const arc = document.getElementById('gaugeArc');
-      arc.style.strokeDashoffset = offset;
-      document.getElementById('gaugeText').textContent = `${m.score}%`;
-
-      const verdictEl = document.getElementById('resVerdict');
-      if (m.score >= 75) {
-        arc.style.stroke = '#10b981';
-        verdictEl.className = 'verdict-pill badge-green';
-        verdictEl.textContent = 'Starker Konzept-Fit';
-      } else if (m.score >= 50) {
-        arc.style.stroke = '#f59e0b';
-        verdictEl.className = 'verdict-pill badge-amber';
-        verdictEl.textContent = 'Machbar mit Anpassungen';
+      // Fair Price / Break-even Box
+      const fBox = document.getElementById('resFairPriceBox');
+      if (!a.isNew) {
+        fBox.className = 'status-bar badge-teal';
+        fBox.innerHTML = `<span><strong>Richtwert fairer Kaufpreis (Verhandlung):</strong> ca. ${a.fairLow}–${a.fairHigh} T€ (2–3× Übergewinn + Substanz „${d.modernity}“) · Aktuell: ${d.price} T€ (${a.priceProfitMultiple.toFixed(2)}× Gewinn)</span>`;
       } else {
-        arc.style.stroke = '#ef4444';
-        verdictEl.className = 'verdict-pill badge-red';
-        verdictEl.textContent = 'Kritisch – genau prüfen';
+        fBox.className = `status-bar ${a.breakEvenPct <= 80 ? 'badge-green' : 'badge-amber'}`;
+        fBox.innerHTML = `<span><strong>Break-even-Umsatz (Ihr Anteil):</strong> ca. ${Math.round(a.breakEvenRev)} T€ (${Math.round(a.breakEvenPct)} % des Planumsatzes) · Anlaufpuffer: ${d.modCost} T€</span>`;
       }
 
-      // 4 Keystone Bars
-      const barsEl = document.getElementById('resBars');
-      barsEl.innerHTML = SECTIONS.map(sec => {
-        const s = m.sectionScores[sec.id];
-        const color = s >= 75 ? 'var(--green)' : s >= 50 ? 'var(--amber)' : 'var(--red)';
+      // BWA Waterfall Table
+      const sf = d.share / 100;
+      const fmt = v => Math.round(v).toLocaleString('de-DE');
+      document.getElementById('bwaWaterfallBody').innerHTML = `
+        <tr><td><strong>Umsatz / Gesamtleistung</strong></td><td class="num">100 %</td><td class="num"><strong>${fmt(d.revenue)}</strong></td><td class="num"><strong>${fmt(a.shareRev)}</strong></td></tr>
+        <tr><td>− Personalkosten</td><td class="num">${d.qPers} %</td><td class="num">−${fmt(a.persTotal)}</td><td class="num">−${fmt(a.persTotal * sf)}</td></tr>
+        <tr><td>− Material &amp; Fremdlabor</td><td class="num">${d.qMat} %</td><td class="num">−${fmt(a.matTotal)}</td><td class="num">−${fmt(a.matTotal * sf)}</td></tr>
+        <tr><td>− Raumkosten (Miete + NK)</td><td class="num">${d.qRoom} %</td><td class="num">−${fmt(a.roomTotal)}</td><td class="num">−${fmt(a.roomTotal * sf)}</td></tr>
+        <tr><td>− Sonstige betriebl. Kosten</td><td class="num">${d.qOther} %</td><td class="num">−${fmt(a.otherTotal)}</td><td class="num">−${fmt(a.otherTotal * sf)}</td></tr>
+        <tr class="row-highlight"><td>= Praxisgewinn vor Steuern (EBT)</td><td class="num">${a.margin} %</td><td class="num">${fmt(a.totalProfit)}</td><td class="num">${fmt(a.shareProfit)}</td></tr>
+        <tr><td>− Kapitaldienst (Zins + Tilgung)</td><td class="num">–</td><td class="num">–</td><td class="num">−${fmt(a.debtService)}</td></tr>
+        <tr><td><strong>= Überschuss nach Kapitaldienst (v. St.)</strong></td><td class="num">–</td><td class="num">–</td><td class="num"><strong>${fmt(a.preTaxAfterDebt)}</strong></td></tr>
+        <tr class="${a.netMonthly >= 0 ? 'row-net' : 'row-neg'}"><td>= Gesch. Netto-Cashflow / Monat (nach ${d.taxRate} % St.)</td><td class="num">–</td><td class="num">–</td><td class="num">${a.netMonthly.toFixed(1)} T€ / Mt.</td></tr>
+      `;
+
+      // Pros & Cons
+      document.getElementById('resEconPros').innerHTML = a.pros.length
+        ? a.pros.map(p => `<li class="insight-item insight-good">✓ ${p}</li>`).join('')
+        : '<li class="insight-item" style="background:var(--bg);color:var(--slate-500);">Keine ausgeprägten wirtschaftlichen Stärken identifiziert.</li>';
+      document.getElementById('resEconCons').innerHTML = a.cons.length
+        ? a.cons.map(c => `<li class="insight-item insight-risk">✕ ${c}</li>`).join('')
+        : '<li class="insight-item insight-good">Keine gravierenden wirtschaftlichen Risiken erkannt.</li>';
+
+      // Share Red Flag
+      const rf = document.getElementById('resShareRedFlag');
+      if (d.share < 50) {
+        rf.classList.remove('hidden');
+        document.getElementById('resShareRedFlagText').textContent = `Bei einem Anteil von ${d.share} % besitzen Sie keine Mehrheit. Strategische Entscheidungen (Digitalisierung, Personalquote, PZR-Ausbau, Investitionen) können überstimmt werden.`;
+      } else {
+        rf.classList.add('hidden');
+      }
+
+      // Konzept-Fit Gauge & Bars
+      const circ = 314.16;
+      const arc = document.getElementById('gaugeArc');
+      arc.style.strokeDashoffset = circ - (a.conceptFit / 100) * circ;
+      arc.style.stroke = a.conceptFit >= 75 ? '#10b981' : a.conceptFit >= 50 ? '#f59e0b' : '#ef4444';
+      document.getElementById('gaugeText').textContent = `${a.conceptFit}%`;
+
+      document.getElementById('resBars').innerHTML = KEYSTONES.map(ks => {
+        const s = a.ksScores[ks.id];
+        const col = s >= 75 ? 'var(--green)' : s >= 50 ? 'var(--amber)' : 'var(--red)';
+        return `<div class="bar-row"><div class="bar-row-top"><span>${ks.short}</span><span>${s} %</span></div><div class="bar-track"><div class="bar-fill" style="width:${s}%;background:${col};"></div></div></div>`;
+      }).join('');
+
+      const tips = [];
+      KEYSTONES.forEach(ks => ks.questions.forEach(q => {
+        if (d.answers[q.id] === false) tips.push(`<strong>${q.id.replace('_', '.')}:</strong> ${q.tip}`);
+      }));
+      document.getElementById('resConceptTips').innerHTML = tips.length
+        ? tips.map(t => `<li class="insight-item insight-info">→ ${t}</li>`).join('')
+        : '<li class="insight-item insight-good">✓ Alle bewerteten Konzept-Kriterien erfüllt.</li>';
+
+      if (d.note) {
+        document.getElementById('resNoteBox').classList.remove('hidden');
+        document.getElementById('resNoteText').textContent = d.note;
+      } else {
+        document.getElementById('resNoteBox').classList.add('hidden');
+      }
+    }
+
+    function renderCompare() {
+      const grid = document.getElementById('compareGrid');
+      const tblCard = document.getElementById('compareTableCard');
+      if (!savedList.length) {
+        tblCard.classList.add('hidden');
+        grid.innerHTML = '<div class="card" style="grid-column:1/-1;text-align:center;color:var(--slate-500);">Noch keine Praxen gespeichert.</div>';
+        return;
+      }
+      tblCard.classList.remove('hidden');
+
+      document.getElementById('compareTableBody').innerHTML = savedList.map(p => {
+        const a = analyzePractice(p);
         return `
-          <div class="bar-row">
-            <div class="bar-row-top">
-              <span>${sec.shortTitle}</span>
-              <span>${s} %</span>
-            </div>
-            <div class="bar-track">
-              <div class="bar-fill" style="width:${s}%;background:${color};"></div>
-            </div>
-          </div>
+          <tr onclick="openSaved('${p.id}')" style="cursor:pointer;">
+            <td><strong>${p.name}</strong><br/><span style="font-size:10.5px;color:var(--slate-500);">${p.form}</span></td>
+            <td><span class="ampel-dot ${a.badgeClass}">${a.dealShort} (${a.econScore})</span></td>
+            <td class="num">${p.share}%</td>
+            <td class="num">${Math.round(a.shareProfit)} T€</td>
+            <td class="num"><strong>${a.netMonthly.toFixed(1)} T€</strong></td>
+            <td class="num">${a.totalInvest} T€</td>
+            <td class="num">${a.conceptFit}%</td>
+          </tr>
         `;
       }).join('');
 
-      // KPI Cards
-      const kpis = [];
-      // 1. Rooms
-      const roomStatus = m.totalRooms >= 5 ? 'Optimal für 3+2 & Wachstum' : m.totalRooms === 4 ? 'Solide, 2. Behandler eng' : 'Unter Zielgröße (3+2)';
-      const roomColor = m.totalRooms >= 5 ? 'var(--green-dark)' : m.totalRooms === 4 ? 'var(--amber-dark)' : 'var(--red-dark)';
-      kpis.push(`
-        <div class="kpi-card">
-          <div class="kpi-title">Zimmer-Fit (3+2)</div>
-          <div class="kpi-val" style="color:${roomColor};">${data.treatRooms} + ${data.pzrRooms} = ${m.totalRooms} Zimmer</div>
-          <div class="kpi-hint">${roomStatus}${data.area ? ` · ${data.area} m²` : ''}</div>
-        </div>
-      `);
-
-      // 2. Personalquote
-      if (data.quote !== null) {
-        const qColor = data.quote <= 25 ? 'var(--green-dark)' : data.quote <= 30 ? 'var(--amber-dark)' : 'var(--red-dark)';
-        const qHint = data.quote <= 25 ? 'Im Zielkorridor (20–25 %)' : 'Über Zielwert – Personalstruktur prüfen';
-        kpis.push(`
-          <div class="kpi-card">
-            <div class="kpi-title">Personalquote</div>
-            <div class="kpi-val" style="color:${qColor};">${data.quote} %</div>
-            <div class="kpi-hint">${qHint}${data.staff ? ` (${data.staff} Köpfe)` : ''}</div>
-          </div>
-        `);
-      } else {
-        kpis.push(`
-          <div class="kpi-card">
-            <div class="kpi-title">Personal</div>
-            <div class="kpi-val">${data.staff !== null ? data.staff + ' Köpfe' : 'Keine Angabe'}</div>
-            <div class="kpi-hint">Quote über BWA nachfordern (Ziel 20–25 %)</div>
-          </div>
-        `);
-      }
-
-      // 3. Kaufpreis / Umsatz
-      if (data.price !== null && data.revenue !== null && data.revenue > 0) {
-        const ratio = Math.round((data.price / data.revenue) * 100);
-        const rColor = ratio <= 45 ? 'var(--green-dark)' : ratio <= 70 ? 'var(--amber-dark)' : 'var(--red-dark)';
-        kpis.push(`
-          <div class="kpi-card">
-            <div class="kpi-title">Kaufpreis / Umsatz</div>
-            <div class="kpi-val" style="color:${rColor};">${ratio} % (${data.price} T€ / ${data.revenue} T€)</div>
-            <div class="kpi-hint">${ratio <= 45 ? 'Attraktive Bewertung' : ratio <= 70 ? 'Marktüblich – Substanz prüfen' : 'Ambitioniert – genau verhandeln'}</div>
-          </div>
-        `);
-      } else if (data.price !== null) {
-        kpis.push(`
-          <div class="kpi-card">
-            <div class="kpi-title">Kaufpreis / Investition</div>
-            <div class="kpi-val">${data.price} T€</div>
-            <div class="kpi-hint">Jahresumsatz für Faktor-Check ergänzen</div>
-          </div>
-        `);
-      }
-      document.getElementById('resKpis').innerHTML = kpis.join('');
-
-      // Risks & Strengths
-      const risks = [];
-      const strengths = [];
-
-      if (data.quote !== null && data.quote > 25) {
-        risks.push(`<strong>Personalquote (${data.quote} %):</strong> Liegt über dem Zielkorridor von 20–25 %. Personalstruktur und Altverträge vor Übernahme genau prüfen.`);
-      }
-      if (m.totalRooms <= 3) {
-        risks.push(`<strong>Zimmeranzahl (${m.totalRooms}):</strong> Zu klein für das 3+2 Konzept. Ausbauoption oder alternative Fläche prüfen.`);
-      }
-
-      SECTIONS.forEach(sec => {
-        sec.questions.forEach(q => {
-          if (data.answers[q.id] === false) {
-            risks.push(`<strong>${q.id} – ${q.text}</strong><br/>→ ${q.tip}`);
-          } else if (data.answers[q.id] === true) {
-            strengths.push(`<strong>${q.id}:</strong> ${q.text}`);
-          }
-        });
-      });
-
-      document.getElementById('resRisks').innerHTML = risks.length
-        ? risks.map(r => `<li class="insight-item insight-risk">${r}</li>`).join('')
-        : '<li class="insight-item insight-good">Keine kritischen „Nein“-Punkte erfasst – sehr rundes Profil!</li>';
-
-      document.getElementById('resStrengths').innerHTML = strengths.length
-        ? strengths.map(s => `<li class="insight-item insight-good">✓ ${s}</li>`).join('')
-        : '<li class="insight-item" style="background:var(--bg);color:var(--slate-500);">Noch keine „Ja“-Antworten erfasst.</li>';
-
-      const noteBox = document.getElementById('resNoteBox');
-      if (data.note) {
-        noteBox.classList.remove('hidden');
-        document.getElementById('resNoteText').textContent = data.note;
-      } else {
-        noteBox.classList.add('hidden');
-      }
-    }
-
-    function editCurrentFromResult() {
-      document.getElementById('viewResult').classList.add('hidden');
-      document.getElementById('viewCheck').classList.remove('hidden');
-      document.getElementById('stickyBar').classList.remove('hidden');
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-
-    function startNewPractice() {
-      currentId = null;
-      currentType = 'Übernahme';
-      answers = {};
-      document.getElementById('inputName').value = '';
-      document.getElementById('numTreat').value = 3;
-      document.getElementById('numPzr').value = 2;
-      document.getElementById('numArea').value = 160;
-      document.getElementById('numStaff').value = 4;
-      document.getElementById('numQuote').value = '';
-      document.getElementById('numPrice').value = '';
-      document.getElementById('numRevenue').value = '';
-      document.getElementById('inputNote').value = '';
-      document.getElementById('noteAccordionBody').classList.add('hidden');
-      document.getElementById('noteAccIcon').textContent = '+';
-      setType('Übernahme');
-      renderSections();
-      updateLive();
-      switchTab('check');
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-
-    function switchTab(tab) {
-      document.getElementById('tabCheck').classList.toggle('active', tab === 'check');
-      document.getElementById('tabCompare').classList.toggle('active', tab === 'compare');
-
-      if (tab === 'check') {
-        document.getElementById('viewCheck').classList.remove('hidden');
-        document.getElementById('stickyBar').classList.remove('hidden');
-        document.getElementById('viewResult').classList.add('hidden');
-        document.getElementById('viewCompare').classList.add('hidden');
-      } else {
-        document.getElementById('viewCheck').classList.add('hidden');
-        document.getElementById('stickyBar').classList.add('hidden');
-        document.getElementById('viewResult').classList.add('hidden');
-        document.getElementById('viewCompare').classList.remove('hidden');
-        renderCompareView();
-      }
-    }
-
-    function updateSavedBadge() {
-      document.getElementById('savedCountBadge').textContent = savedList.length;
-    }
-
-    function renderCompareView() {
-      const grid = document.getElementById('compareGrid');
-      if (savedList.length === 0) {
-        grid.innerHTML = '<div class="card" style="grid-column:1/-1;text-align:center;color:var(--slate-500);">Noch keine Praxen gespeichert. Starte einen neuen Quick-Check!</div>';
-        return;
-      }
-
       grid.innerHTML = savedList.map(p => {
-        const m = calculateMetrics(p);
-        const badgeCls = m.score >= 75 ? 'badge-green' : m.score >= 50 ? 'badge-amber' : 'badge-red';
-
-        const topRisks = [];
-        SECTIONS.forEach(sec => sec.questions.forEach(q => {
-          if (p.answers[q.id] === false) topRisks.push(q.id);
-        }));
-
+        const a = analyzePractice(p);
         return `
           <div class="compare-card">
             <div>
-              <div class="compare-top">
+              <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:8px;">
                 <div>
-                  <div style="font-size:15px;font-weight:800;color:var(--slate-900);">${p.name}</div>
-                  <div style="font-size:12px;color:var(--slate-500);">${p.type} · ${p.updatedAt}</div>
+                  <div style="font-size:14.5px;font-weight:800;color:var(--slate-900);">${p.name}</div>
+                  <div style="font-size:11.5px;color:var(--slate-500);">${p.form} · <strong>${p.share} %</strong> · ${p.date || ''}</div>
                 </div>
-                <div class="compare-score ${badgeCls}">${m.score}%</div>
+                <span class="ampel-dot ${a.badgeClass}" style="font-size:11.5px;padding:4px 9px;">${a.econScore} Pkt</span>
               </div>
-
-              <div class="compare-metrics">
-                <div class="metric-pill"><span>Zimmer (3+2)</span><strong>${p.treatRooms}+${p.pzrRooms} (${m.totalRooms})</strong></div>
-                <div class="metric-pill"><span>Fläche</span><strong>${p.area ? p.area + ' m²' : '–'}</strong></div>
-                <div class="metric-pill"><span>Personalquote</span><strong>${p.quote !== null ? p.quote + ' %' : '–'}</strong></div>
-                <div class="metric-pill"><span>Kaufpreis</span><strong>${p.price !== null ? p.price + ' T€' : '–'}</strong></div>
+              <div class="status-bar ${a.badgeClass}" style="margin-top:0;margin-bottom:10px;padding:6px 10px;font-size:12px;">
+                <span>${a.dealLabel}</span>
               </div>
-
-              ${topRisks.length > 0
-                ? `<div class="compare-risks"><strong>Risiken (${topRisks.length}):</strong> ${topRisks.slice(0, 5).join(', ')}${topRisks.length > 5 ? ' …' : ''}</div>`
-                : `<div class="compare-risks" style="background:var(--green-bg);color:var(--green-dark);">Keine „Nein“-Risiken</div>`
-              }
+              <div class="kpi-grid">
+                <div class="kpi-cell"><div class="kpi-label">Anteil. Gewinn</div><div class="kpi-val">${Math.round(a.shareProfit)} T€</div></div>
+                <div class="kpi-cell"><div class="kpi-label">Netto / Monat</div><div class="kpi-val">${a.netMonthly.toFixed(1)} T€</div></div>
+                <div class="kpi-cell"><div class="kpi-label">Gesamtinvest</div><div class="kpi-val">${a.totalInvest} T€</div></div>
+                <div class="kpi-cell"><div class="kpi-label">Konzept-Fit</div><div class="kpi-val">${a.conceptFit} %</div></div>
+              </div>
             </div>
-
             <div class="compare-actions">
               <button type="button" class="btn-open" onclick="openSaved('${p.id}')">Öffnen / Bearbeiten</button>
               <button type="button" class="btn-del" onclick="deleteSaved('${p.id}')">Löschen</button>
@@ -1558,21 +2010,40 @@
       const p = savedList.find(x => x.id === id);
       if (!p) return;
       currentId = p.id;
-      currentType = p.type || 'Übernahme';
+      currentForm = p.form || 'Einzelpraxis-Übernahme';
+      currentMod = p.modernity || 'Solide';
+      modCostTouched = true;
       answers = { ...(p.answers || {}) };
+
       document.getElementById('inputName').value = p.name || '';
+      document.getElementById('inputDate').value = p.date || todayISO();
+      document.getElementById('numShare').value = p.share ?? 100;
+      document.getElementById('numPrice').value = p.price ?? 0;
+      document.getElementById('numModCost').value = p.modCost ?? 0;
+      document.getElementById('numRevenue').value = p.revenue ?? 0;
+      document.getElementById('numPrivShare').value = p.privShare ?? 35;
+      document.getElementById('numQPers').value = p.qPers ?? 26;
+      document.getElementById('numQMat').value = p.qMat ?? 22;
+      document.getElementById('numQRoom').value = p.qRoom ?? 6;
+      document.getElementById('numQOther').value = p.qOther ?? 14;
+      document.getElementById('numInterest').value = p.interest ?? 4.5;
+      document.getElementById('numYears').value = p.years ?? 10;
+      document.getElementById('numEquity').value = p.equity ?? 0;
+      document.getElementById('numSalary').value = p.salary ?? 120;
+      document.getElementById('numTax').value = p.taxRate ?? 40;
       document.getElementById('numTreat').value = p.treatRooms ?? 3;
       document.getElementById('numPzr').value = p.pzrRooms ?? 2;
-      document.getElementById('numArea').value = p.area ?? '';
-      document.getElementById('numStaff').value = p.staff ?? '';
-      document.getElementById('numQuote').value = p.quote ?? '';
-      document.getElementById('numPrice').value = p.price ?? '';
-      document.getElementById('numRevenue').value = p.revenue ?? '';
       document.getElementById('inputNote').value = p.note || '';
-      setType(currentType);
-      renderSections();
+
+      document.querySelectorAll('[data-form]').forEach(b => b.classList.toggle('active', b.dataset.form === currentForm));
+      document.querySelectorAll('[data-mod]').forEach(b => b.classList.toggle('active', b.dataset.mod === currentMod));
+      const isNew = INVEST_BENCHMARKS[currentForm].isNew;
+      document.getElementById('btnLoadPlanBwa').classList.toggle('hidden', !isNew);
+
+      renderQuestions();
       updateLive();
-      renderResultView(p);
+      renderResult(p);
+      switchTab(2);
     }
 
     function deleteSaved(id) {
@@ -1580,13 +2051,90 @@
       if (currentId === id) currentId = null;
       localStorage.setItem(STORAGE_KEY, JSON.stringify(savedList));
       updateSavedBadge();
-      renderCompareView();
+      renderCompare();
       showToast('Praxis gelöscht');
     }
 
-    // Boot
+    function startNewPractice() {
+      currentId = null;
+      modCostTouched = false;
+      answers = {};
+      document.getElementById('inputName').value = '';
+      document.getElementById('inputDate').value = todayISO();
+      setForm('Einzelpraxis-Übernahme', 100);
+      setModernity('Solide');
+      document.getElementById('numPrice').value = 190;
+      document.getElementById('numModCost').value = 80;
+      document.getElementById('numRevenue').value = 680;
+      document.getElementById('numPrivShare').value = 35;
+      document.getElementById('numQPers').value = 26;
+      document.getElementById('numQMat').value = 22;
+      document.getElementById('numQRoom').value = 6;
+      document.getElementById('numQOther').value = 14;
+      document.getElementById('numInterest').value = 4.5;
+      document.getElementById('numYears').value = 10;
+      document.getElementById('numEquity').value = 0;
+      document.getElementById('numSalary').value = 120;
+      document.getElementById('numTax').value = 40;
+      document.getElementById('numTreat').value = 3;
+      document.getElementById('numPzr').value = 2;
+      document.getElementById('inputNote').value = '';
+      renderQuestions();
+      updateLive();
+      switchTab(1);
+    }
+
+    function switchTab(n) {
+      [1, 2, 3].forEach(i => {
+        document.getElementById('tab' + i).classList.toggle('active', i === n);
+        document.getElementById('view' + i).classList.toggle('hidden', i !== n);
+      });
+      document.getElementById('stickyBar').classList.toggle('hidden', n !== 1);
+      if (n === 2) renderResult(readForm());
+      if (n === 3) renderCompare();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function updateSavedBadge() {
+      document.getElementById('savedCountBadge').textContent = savedList.length;
+    }
+
+    function exportJSON() {
+      const blob = new Blob([JSON.stringify(savedList, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `praxis-quick-check-bwa-${todayISO()}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('JSON-Backup exportiert');
+    }
+
+    function importJSON(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = ev => {
+        try {
+          const parsed = JSON.parse(ev.target.result);
+          if (!Array.isArray(parsed)) throw new Error('Invalid');
+          savedList = parsed;
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(savedList));
+          updateSavedBadge();
+          renderCompare();
+          showToast(`${savedList.length} Praxen importiert`);
+        } catch (err) {
+          showToast('Fehlerhafte JSON-Datei');
+        }
+        e.target.value = '';
+      };
+      reader.readAsText(file);
+    }
+
+    // Init
+    document.getElementById('inputDate').value = todayISO();
     initStorage();
-    renderSections();
+    renderQuestions();
     updateLive();
   </script>
 </body>
