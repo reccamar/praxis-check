@@ -80,6 +80,19 @@
     .pr-box summary { cursor: pointer; font-weight: 700; color: var(--primary); }
     .pr-box ul { margin: 6px 0 0; padding-left: 18px; }
 
+    .inc-head { background: linear-gradient(135deg, #0f766e, #0e7490); color: #fff; border-radius: var(--radius-sm); padding: 14px; margin-top: 12px; }
+    .inc-head .big { font-size: 26px; font-weight: 800; line-height: 1.1; }
+    .inc-head .sub { font-size: 12px; opacity: .9; margin-top: 4px; }
+    .inc-row { display: flex; align-items: center; gap: 8px; font-size: 12px; margin: 4px 0; }
+    .inc-row > b { width: 54px; flex: none; }
+    .inc-row > em { width: 78px; flex: none; text-align: right; font-style: normal; font-weight: 700; }
+    .inc-bar { flex: 1; height: 10px; background: #e2e8f0; border-radius: 5px; overflow: hidden; }
+    .inc-bar i { display: block; height: 100%; background: #14b8a6; }
+    .inc-bar i.neg { background: #f87171; }
+    .inc-tbl { width: 100%; border-collapse: collapse; font-size: 12px; margin-top: 6px; }
+    .inc-tbl td { padding: 3px 0; border-bottom: 1px solid var(--border); }
+    .inc-tbl td:not(:first-child) { text-align: right; white-space: nowrap; }
+
     :focus-visible { outline: 3px solid #38bdf8; outline-offset: 2px; }
 
     @media (prefers-reduced-motion: reduce) {
@@ -1200,6 +1213,7 @@
 
         <div id="investLiveBox" class="preview-box"></div>
         <div id="priceRangeLive"></div>
+        <div id="incomeLive"></div>
       </section>
 
       <!-- SEKTION B: 100-%-BWA / GEWINNERMITTLUNG + MANUELLER GEWINN -->
@@ -1419,6 +1433,21 @@
       <section class="card">
         <div class="card-header"><h2 class="card-title"><span class="section-pill">€</span> Kaufpreis-Spanne nach Umsatz</h2></div>
         <div id="priceRangeEval"></div>
+      </section>
+
+      <section class="card">
+        <div class="card-header"><h2 class="card-title"><span class="section-pill">€</span> Monatliches Einkommen nach Abzügen</h2></div>
+        <div id="incomeEval"></div>
+        <details class="pr-box">
+          <summary>Private Annahmen (gelten für alle Praxen)</summary>
+          <div class="grid-2" style="margin-top:8px;">
+            <div><label class="field-label" for="privKv">Kranken-/Pflegeversicherung p.a. (€)</label><input id="privKv" class="text-input" inputmode="decimal" oninput="updatePriv()" /></div>
+            <div><label class="field-label" for="privVw">Versorgungswerk p.a. (€)</label><input id="privVw" class="text-input" inputmode="decimal" oninput="updatePriv()" /></div>
+            <div><label class="field-label" for="privSv">Sonstige Versicherungen/Beiträge p.a. (€)</label><input id="privSv" class="text-input" inputmode="decimal" oninput="updatePriv()" /></div>
+            <div><label class="field-label" for="privSa">Sonderausgaben (steuerl. abziehbar) p.a. (€)</label><input id="privSa" class="text-input" inputmode="decimal" oninput="updatePriv()" /></div>
+            <div><label class="field-label" for="privTf">Tilgungsfreie Jahre</label><input id="privTf" class="text-input" inputmode="numeric" oninput="updatePriv()" /></div>
+          </div>
+        </details>
       </section>
 
       <!-- HAUPTBLOCK B: KONZEPT-FIT & STRATEGIE -->
@@ -2147,7 +2176,7 @@
         qPers, qMatLab, qRoom, qOther, qAfa,
         autoProfit100, autoMarginPct, isManualProfit, activeProfit100, stbDiff100, stbDiffPct,
         profitMarginPct, ebitda100, ebitdaMarginPct,
-        myRev, myProfit, myEbitda,
+        myRev, myProfit, myEbitda, loan, years, totalInvest, interestRate: r,
         totalInvest, loan, annuity, monthlyAnnuity, dscr, preTaxCashYear, preTaxCashMonth, estNetMonth,
         modMaxPct, modWarnPct, priceToMyRevPct, fairPriceGuide, fairByProfit, gEnd, aEnd, revG, revA, ertG, ertA, uebergewinn, gBind, substanz, breakEvenRev,
         dealScore, dealTitle, dealColor, pros, cons, redFlags,
@@ -2222,6 +2251,91 @@
       const notes = FORM_NOTES[d.form];
       if (!notes) return '';
       return `<div class="pr-box"><div class="pr-title">Einschätzung Einstiegsform: ${esc(d.form)}</div><ul style="margin:0;padding-left:18px;font-size:12.5px;">${notes.map(n => `<li style="margin-bottom:4px;">${n}</li>`).join('')}</ul><p class="pr-note">Orientierungshilfe auf Basis IDZ/apoBank 2024 – keine Rechts-, Steuer- oder Finanzberatung.</p></div>`;
+    }
+
+    // ===== Liquiditätsrechnung (nach Vorbild Projektmappe: Cashflow − Zinsen − Tilgung − Steuern − Vorsorge) =====
+    const PRIV_KEY = STORAGE_KEY + '_priv';
+    const PRIV_DEFAULTS = { kv: 10680, vw: 26500, sv: 3500, sa: 20000, tf: 1 };
+    const AFA_JAHRE = 10; // Abschreibung des Kaufpreises/der Investition über 10 Jahre (wie in der Projektmappe)
+    let priv = { ...PRIV_DEFAULTS };
+    const PRIV_IDS = { kv: 'privKv', vw: 'privVw', sv: 'privSv', sa: 'privSa', tf: 'privTf' };
+    const pn = (v, fb) => { const n = parseFloat(String(v).replace(/\./g, '').replace(',', '.')); return Number.isFinite(n) ? n : fb; };
+
+    function loadPriv() {
+      try { const o = JSON.parse(localStorage.getItem(PRIV_KEY) || 'null'); if (o) Object.keys(PRIV_DEFAULTS).forEach(k => priv[k] = num(o[k], PRIV_DEFAULTS[k], 0, 1e6)); } catch (e) {}
+      Object.entries(PRIV_IDS).forEach(([k, id]) => { const el = document.getElementById(id); if (el) el.value = priv[k]; });
+    }
+    function updatePriv() {
+      Object.entries(PRIV_IDS).forEach(([k, id]) => priv[k] = Math.max(0, pn(document.getElementById(id).value, PRIV_DEFAULTS[k])));
+      try { localStorage.setItem(PRIV_KEY, JSON.stringify(priv)); } catch (e) {}
+      document.getElementById('incomeEval').innerHTML = incomeHTML(analyzePractice(collectCurrentData()), false);
+      updateLive();
+    }
+
+    // Einkommensteuer-Grundtarif (§ 32a EStG, Tarif 2025 – entspricht der Steuerhochrechnung der Projektmappe)
+    function estTarif(x) {
+      x = Math.floor(Math.max(0, x));
+      let t;
+      if (x <= 12096) t = 0;
+      else if (x <= 17443) { const y = (x - 12096) / 1e4; t = (932.30 * y + 1400) * y; }
+      else if (x <= 68480) { const z = (x - 17443) / 1e4; t = (176.64 * z + 2397) * z + 1015.13; }
+      else if (x <= 277825) t = 0.42 * x - 10911.92;
+      else t = 0.45 * x - 19246.67;
+      return Math.floor(t);
+    }
+
+    function liquidityPlan(a) {
+      const n = Math.max(1, a.years), r = (a.interestRate || 0);
+      const tf = Math.min(Math.round(priv.tf), n - 1);
+      const afa = a.totalInvest / AFA_JAHRE;
+      const rows = [];
+      let bal = a.loan;
+      for (let t = 1; t <= Math.min(n + 1, 31); t++) {
+        const interest = bal * r;
+        const repay = (t > tf && t <= n && a.loan > 0) ? Math.min(bal, a.loan / (n - tf)) : 0;
+        const gewinn = a.myEbitda - interest - (t <= AFA_JAHRE ? afa : 0);
+        const est = estTarif(gewinn - priv.sa);
+        const tax = est * 1.055; // inkl. 5,5 % Soli
+        const free = a.myEbitda - interest - repay - tax - priv.kv - priv.vw - priv.sv;
+        rows.push({ t, interest, repay, tax, free, month: free / 12 });
+        bal -= repay;
+      }
+      return rows;
+    }
+
+    function incomeHTML(a, compact) {
+      if (a.myEbitda <= 0) return `<div class="pr-box"><div class="pr-title">Monatliches Einkommen</div><p class="pr-note">Trage Umsatz und Kosten (bzw. den Gewinn lt. Gewinnermittlung) ein, dann erscheint hier dein voraussichtliches Monatseinkommen.</p></div>`;
+      const rows = liquidityPlan(a);
+      const rep = rows.filter(x => x.repay > 0);
+      const avg = (rep.length ? rep : rows).reduce((s, x) => s + x.month, 0) / (rep.length || rows.length);
+      const first = rows[0].month, last = rows[rows.length - 1].month;
+      const minM = Math.min(...rows.map(x => x.month));
+      const head = `<div class="inc-head"><div class="big">≈ ${fmtEur(Math.round(avg))} / Monat</div><div class="sub">frei verfügbar nach Steuern, Zins, Tilgung, Kranken- und Altersvorsorge (Ø in der Tilgungsphase)</div><div class="sub">Jahr 1: ${fmtEur(Math.round(first))} · Tiefpunkt: ${fmtEur(Math.round(minM))} · nach Schuldenfreiheit: ${fmtEur(Math.round(last))}</div></div>`;
+      const warn = minM < 0 ? `<p class="pr-note" style="color:#b91c1c;font-weight:700;">Achtung: In einzelnen Jahren reicht die Liquidität nicht (Tiefpunkt ${fmtEur(Math.round(minM))}/Monat). Finanzierung, Preis oder Tilgungsdauer überdenken.</p>` : '';
+      if (compact) return `<div class="pr-box" style="padding:0 0 10px;border:0;">${head}${warn}</div>`;
+      const maxV = Math.max(...rows.map(x => Math.abs(x.month)), 1);
+      const show = rows.filter(x => x.t <= 8 || x.t === rows.length);
+      const bars = show.map(x => `<div class="inc-row"><b>Jahr ${x.t}</b><div class="inc-bar"><i class="${x.month < 0 ? 'neg' : ''}" style="width:${Math.min(100, Math.abs(x.month) / maxV * 100)}%"></i></div><em>${fmtEur(Math.round(x.month))}</em></div>`).join('');
+      const k = rows.find(x => x.repay > 0) || rows[0];
+      const line = (l, v) => `<tr><td>${l}</td><td>${fmtEur(Math.round(v))}</td><td>${fmtEur(Math.round(v / 12))}</td></tr>`;
+      return `
+        <div class="pr-box" style="border:0;padding:0;">
+          ${head}${warn}
+          <div style="margin-top:12px;font-size:12px;font-weight:800;color:var(--primary);">Monatlich frei verfügbar pro Jahr</div>
+          ${bars}
+          <div style="margin-top:12px;font-size:12px;font-weight:800;color:var(--primary);">Zusammensetzung Jahr ${k.t} (pro Jahr · pro Monat)</div>
+          <table class="inc-tbl">
+            ${line('Cashflow (Gewinn + Abschr., dein Anteil)', a.myEbitda)}
+            ${line('– Zinsen', -k.interest)}
+            ${line('– Tilgung', -k.repay)}
+            ${line('– Einkommensteuer inkl. Soli', -k.tax)}
+            ${line('– Kranken-/Pflegeversicherung', -priv.kv)}
+            ${line('– Versorgungswerk', -priv.vw)}
+            ${line('– Sonstige Versicherungen', -priv.sv)}
+            <tr><td><b>= frei verfügbar</b></td><td><b>${fmtEur(Math.round(k.free))}</b></td><td><b>${fmtEur(Math.round(k.free / 12))}</b></td></tr>
+          </table>
+          <p class="pr-note">Vereinfachte Annahmen: Gewinn bleibt konstant (kein Hochlauf), Tilgung linear mit ${Math.min(Math.round(priv.tf), Math.max(1, a.years) - 1)} tilgungsfreiem Jahr, Investition über ${AFA_JAHRE} Jahre abgeschrieben, Einkommensteuer Grundtarif 2025 + 5,5 % Soli; es werden keine Altdarlehen übernommen. Betriebsmittelkredit und Kontokorrent sind nicht enthalten. Orientierung, keine Steuerberatung.</p>
+        </div>`;
     }
 
     let liveRaf = 0;
@@ -2304,6 +2418,7 @@
         ${pctNote}
       `;
       document.getElementById('priceRangeLive').innerHTML = priceRangeHTML(a);
+      document.getElementById('incomeLive').innerHTML = incomeHTML(a, true);
 
       // Manueller Gewinn lt. StB UI
       document.getElementById('autoProfitText').textContent = `${fmtEur(a.autoProfit100)} (${fmtPct(a.autoMarginPct)})`;
@@ -2564,6 +2679,7 @@
       `;
 
       document.getElementById('priceRangeEval').innerHTML = priceRangeHTML(a) + formAssessmentHTML(d);
+      document.getElementById('incomeEval').innerHTML = incomeHTML(a, false);
 
       // Hauptblock B: SVG Donut Chart
       const r = 46;
@@ -2909,6 +3025,7 @@
         persistPractices();
       }
 
+      loadPriv();
       let draft = null;
       try { draft = sanitizePractice(JSON.parse(localStorage.getItem(DRAFT_KEY) || 'null')); } catch (e) {}
       if (draft) { fillForm(draft, 1); showToast('Letzter Entwurf wiederhergestellt'); }
