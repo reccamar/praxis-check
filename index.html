@@ -83,6 +83,13 @@
     .inc-head { background: linear-gradient(135deg, #0f766e, #0e7490); color: #fff; border-radius: var(--radius-sm); padding: 14px; margin-top: 12px; }
     .inc-head .big { font-size: 26px; font-weight: 800; line-height: 1.1; }
     .inc-head .sub { font-size: 12px; opacity: .9; margin-top: 4px; }
+    .inc-tiles { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-top: 12px; }
+    @media (min-width: 640px) { .inc-tiles { grid-template-columns: repeat(4, 1fr); } }
+    .inc-tile { background: #0f766e; color: #fff; border-radius: var(--radius-sm); padding: 10px 12px; }
+    .inc-tile.end { background: #0e7490; }
+    .inc-tile .lbl { font-size: 11.5px; font-weight: 700; opacity: .9; }
+    .inc-tile .val { font-size: 20px; font-weight: 800; line-height: 1.15; margin-top: 2px; }
+    .inc-tile .sub { font-size: 11px; opacity: .9; margin-top: 3px; line-height: 1.3; }
     .inc-row { display: flex; align-items: center; gap: 8px; font-size: 12px; margin: 4px 0; }
     .inc-row > b { width: 54px; flex: none; }
     .inc-row > em { width: 78px; flex: none; text-align: right; font-style: normal; font-weight: 700; }
@@ -1216,6 +1223,17 @@
         <div id="incomeLive"></div>
       </section>
 
+      <section class="card">
+        <div class="card-header"><h2 class="card-title"><span class="section-pill">€</span> Mein Umsatz-Szenario &amp; PZR</h2></div>
+        <div class="grid-2">
+          <div><label class="field-label" for="inScnRev">Erwarteter Praxisumsatz pro Monat (100 %, ohne PZR)</label><input id="inScnRev" class="text-input" inputmode="decimal" placeholder="z. B. 90.000" oninput="updateLive()" /></div>
+          <div><label class="field-label" for="inScnPzr">PZR-Kräfte (Vollzeit, auch 0,5)</label><input id="inScnPzr" class="text-input" type="number" min="0" max="20" step="0.5" inputmode="decimal" value="0" oninput="updateLive()" /></div>
+          <div><label class="field-label" for="privPzrRev">Umsatz je Vollzeit-PZR p.a. (€)</label><input id="privPzrRev" class="text-input" inputmode="decimal" oninput="updatePriv()" /></div>
+          <div><label class="field-label" for="privPzrCost">Kosten je Vollzeit-PZR p.a. (€)</label><input id="privPzrCost" class="text-input" inputmode="decimal" oninput="updatePriv()" /></div>
+        </div>
+        <div id="scnLive"></div>
+      </section>
+
       <!-- SEKTION B: 100-%-BWA / GEWINNERMITTLUNG + MANUELLER GEWINN -->
       <section class="card">
         <div class="card-header">
@@ -1697,9 +1715,10 @@
         interest: num(p.interest, 4.5, 0, 15),
         treatRooms: Math.round(num(p.treatRooms, 3, 0, 15)),
         pzrRooms: Math.round(num(p.pzrRooms, 2, 0, 10)),
+        scnPzr: num(p.scnPzr, 0, 0, 20),
         answers: {}
       };
-      ['fPrice', 'fMod', 'fEquity', 'fYears', 'fRev', 'fPers', 'fMatLab', 'fRoom', 'fOther', 'fAfa', 'fManualProfit'].forEach(k => out[k] = str(p[k], 80));
+      ['fPrice', 'fMod', 'fEquity', 'fYears', 'fRev', 'fPers', 'fMatLab', 'fRoom', 'fOther', 'fAfa', 'fManualProfit', 'fScnRev'].forEach(k => out[k] = str(p[k], 80));
       if (p.answers && typeof p.answers === 'object') {
         KEYSTONES.forEach(ks => ks.questions.forEach(q => { if (typeof p.answers[q.id] === 'boolean') out.answers[q.id] = p.answers[q.id]; }));
       }
@@ -1865,6 +1884,8 @@
         fManualProfit: document.getElementById('inManualProfit').value,
         treatRooms: Math.max(0, parseInt(document.getElementById('inTreat').value, 10) || 0),
         pzrRooms: Math.max(0, parseInt(document.getElementById('inPzr').value, 10) || 0),
+        fScnRev: document.getElementById('inScnRev').value,
+        scnPzr: Math.min(20, Math.max(0, parseFloat(document.getElementById('inScnPzr').value) || 0)),
         answers: { ...answers }
       };
     }
@@ -1942,6 +1963,21 @@
       const myRev = rev100 * shareFactor;
       const myProfit = activeProfit100 * shareFactor;
       const myEbitda = ebitda100 * shareFactor;
+
+      // Umsatz-Szenario: erwarteter Praxisumsatz/Monat (ohne PZR) + PZR-Kräfte
+      const scnMonthly = Math.max(0, parseSmartFormula(d.fScnRev || '').value || 0);
+      const scnPzr = Math.min(20, Math.max(0, +d.scnPzr || 0));
+      let scn = null;
+      if (scnMonthly > 0 || scnPzr > 0) {
+        const behRev = scnMonthly * 12;
+        const hasCosts = rev100 > 0 && sumCosts100 > 0;
+        const varQ = hasCosts ? (pers100 + matLab100 + other100) / rev100 : 0; // Personal, Material/Labor, Sonstiges wachsen mit dem Umsatz
+        const behProfit = hasCosts ? behRev * (1 - varQ) - room100 - afa100 : behRev * Math.max(0, profitMarginPct) / 100;
+        const pzrRev = scnPzr * priv.pzrRev, pzrCost = scnPzr * priv.pzrCost;
+        const profit100 = behProfit + pzrRev - pzrCost;
+        const ebitdaS = profit100 + afa100;
+        scn = { behRev, pzrRev, pzrCost, pzrCount: scnPzr, pzrRooms: d.pzrRooms, rev100: behRev + pzrRev, istRev: rev100, profit100, myProfit: profit100 * shareFactor, myEbitda: ebitdaS * shareFactor, hasCosts };
+      }
 
       // Investition & Finanzierung
       const totalInvest = price + modCost;
@@ -2176,7 +2212,7 @@
         qPers, qMatLab, qRoom, qOther, qAfa,
         autoProfit100, autoMarginPct, isManualProfit, activeProfit100, stbDiff100, stbDiffPct,
         profitMarginPct, ebitda100, ebitdaMarginPct,
-        myRev, myProfit, myEbitda, loan, years, totalInvest, interestRate: r,
+        myRev, myProfit, myEbitda, loan, years, totalInvest, interestRate: r, scn,
         totalInvest, loan, annuity, monthlyAnnuity, dscr, preTaxCashYear, preTaxCashMonth, estNetMonth,
         modMaxPct, modWarnPct, priceToMyRevPct, fairPriceGuide, fairByProfit, gEnd, aEnd, revG, revA, ertG, ertA, uebergewinn, gBind, substanz, breakEvenRev,
         dealScore, dealTitle, dealColor, pros, cons, redFlags,
@@ -2255,10 +2291,11 @@
 
     // ===== Liquiditätsrechnung (nach Vorbild Projektmappe: Cashflow − Zinsen − Tilgung − Steuern − Vorsorge) =====
     const PRIV_KEY = STORAGE_KEY + '_priv';
-    const PRIV_DEFAULTS = { kv: 10680, vw: 26500, sv: 3500, sa: 20000, tf: 1 };
+    const PRIV_DEFAULTS = { kv: 10680, vw: 26500, sv: 3500, sa: 20000, tf: 1, pzrRev: 120000, pzrCost: 55000 };
+    const PZR_SESSION_PRICE = 85, PZR_MAX_SESSIONS = 1540; // Ø Honorar je PZR-Sitzung / max. Sitzungen je Vollzeitkraft und Jahr (IWW)
     const AFA_JAHRE = 10; // Abschreibung des Kaufpreises/der Investition über 10 Jahre (wie in der Projektmappe)
     let priv = { ...PRIV_DEFAULTS };
-    const PRIV_IDS = { kv: 'privKv', vw: 'privVw', sv: 'privSv', sa: 'privSa', tf: 'privTf' };
+    const PRIV_IDS = { kv: 'privKv', vw: 'privVw', sv: 'privSv', sa: 'privSa', tf: 'privTf', pzrRev: 'privPzrRev', pzrCost: 'privPzrCost' };
     const pn = (v, fb) => { const n = parseFloat(String(v).replace(/\./g, '').replace(',', '.')); return Number.isFinite(n) ? n : fb; };
 
     function loadPriv() {
@@ -2290,51 +2327,90 @@
       const afa = a.totalInvest / AFA_JAHRE;
       const rows = [];
       let bal = a.loan;
-      for (let t = 1; t <= Math.min(n + 1, 31); t++) {
+      for (let t = 1; t <= Math.min(Math.max(n + 1, 3), 31); t++) {
         const interest = bal * r;
         const repay = (t > tf && t <= n && a.loan > 0) ? Math.min(bal, a.loan / (n - tf)) : 0;
         const gewinn = a.myEbitda - interest - (t <= AFA_JAHRE ? afa : 0);
         const est = estTarif(gewinn - priv.sa);
         const tax = est * 1.055; // inkl. 5,5 % Soli
         const free = a.myEbitda - interest - repay - tax - priv.kv - priv.vw - priv.sv;
-        rows.push({ t, interest, repay, tax, free, month: free / 12 });
+        rows.push({ t, interest, repay, tax, free, gewinn, month: free / 12 });
         bal -= repay;
       }
       return rows;
     }
 
-    function incomeHTML(a, compact) {
+    function incomeHTML(a0, compact) {
+      const a = a0.scn ? { ...a0, myEbitda: a0.scn.myEbitda } : a0;
+      const basis = a0.scn ? 'Basis: dein Umsatz-Szenario' : 'Basis: Gewinnermittlung';
       if (a.myEbitda <= 0) return `<div class="pr-box"><div class="pr-title">Monatliches Einkommen</div><p class="pr-note">Trage Umsatz und Kosten (bzw. den Gewinn lt. Gewinnermittlung) ein, dann erscheint hier dein voraussichtliches Monatseinkommen.</p></div>`;
       const rows = liquidityPlan(a);
-      const rep = rows.filter(x => x.repay > 0);
-      const avg = (rep.length ? rep : rows).reduce((s, x) => s + x.month, 0) / (rep.length || rows.length);
-      const first = rows[0].month, last = rows[rows.length - 1].month;
-      const minM = Math.min(...rows.map(x => x.month));
-      const head = `<div class="inc-head"><div class="big">≈ ${fmtEur(Math.round(avg))} / Monat</div><div class="sub">frei verfügbar nach Steuern, Zins, Tilgung, Kranken- und Altersvorsorge (Ø in der Tilgungsphase)</div><div class="sub">Jahr 1: ${fmtEur(Math.round(first))} · Tiefpunkt: ${fmtEur(Math.round(minM))} · nach Schuldenfreiheit: ${fmtEur(Math.round(last))}</div></div>`;
-      const warn = minM < 0 ? `<p class="pr-note" style="color:#b91c1c;font-weight:700;">Achtung: In einzelnen Jahren reicht die Liquidität nicht (Tiefpunkt ${fmtEur(Math.round(minM))}/Monat). Finanzierung, Preis oder Tilgungsdauer überdenken.</p>` : '';
-      if (compact) return `<div class="pr-box" style="padding:0 0 10px;border:0;">${head}${warn}</div>`;
-      const maxV = Math.max(...rows.map(x => Math.abs(x.month)), 1);
-      const show = rows.filter(x => x.t <= 8 || x.t === rows.length);
-      const bars = show.map(x => `<div class="inc-row"><b>Jahr ${x.t}</b><div class="inc-bar"><i class="${x.month < 0 ? 'neg' : ''}" style="width:${Math.min(100, Math.abs(x.month) / maxV * 100)}%"></i></div><em>${fmtEur(Math.round(x.month))}</em></div>`).join('');
-      const k = rows.find(x => x.repay > 0) || rows[0];
-      const line = (l, v) => `<tr><td>${l}</td><td>${fmtEur(Math.round(v))}</td><td>${fmtEur(Math.round(v / 12))}</td></tr>`;
+      const endRow = rows.find(x => x.t === Math.max(1, a.years) + 1) || rows[rows.length - 1];
+      const cols = [rows[0], rows[1], rows[2], endRow];
+      const names = ['Jahr 1', 'Jahr 2', 'Jahr 3', 'Nach Tilgung'];
+      const eur = v => fmtEur(Math.round(v));
+      const minM = Math.min(...cols.map(x => x.month));
+      const tiles = `<div class="inc-tiles">${cols.map((x, i) => `
+        <div class="inc-tile ${i === 3 ? 'end' : ''}">
+          <div class="lbl">${names[i]}${i === 3 ? ` (ab Jahr ${x.t})` : ''}</div>
+          <div class="val">${eur(x.month)}</div>
+          <div class="sub">pro Monat verfügbar<br>Gewinn vor Steuer: ${eur(x.gewinn / 12)}</div>
+        </div>`).join('')}</div>`;
+      const warn = minM < 0 ? `<p class="pr-note" style="color:#b91c1c;font-weight:700;">Achtung: In einem dieser Jahre reicht die Liquidität nicht (${eur(minM)}/Monat). Finanzierung, Preis oder Tilgungsdauer überdenken.</p>` : '';
+      if (compact) return `<div class="pr-box" style="padding:0 0 10px;border:0;"><div style="margin-top:12px;font-size:13px;font-weight:800;color:var(--primary);">Monatlich verfügbares Einkommen (Ø) · ${basis}</div>${tiles}${warn}</div>`;
+      const line = (l, f, bold) => `<tr><td>${bold ? '<b>' + l + '</b>' : l}</td>${cols.map(x => `<td>${bold ? '<b>' + eur(f(x) / 12) + '</b>' : eur(f(x) / 12)}</td>`).join('')}</tr>`;
       return `
         <div class="pr-box" style="border:0;padding:0;">
-          ${head}${warn}
-          <div style="margin-top:12px;font-size:12px;font-weight:800;color:var(--primary);">Monatlich frei verfügbar pro Jahr</div>
-          ${bars}
-          <div style="margin-top:12px;font-size:12px;font-weight:800;color:var(--primary);">Zusammensetzung Jahr ${k.t} (pro Jahr · pro Monat)</div>
+          <div style="margin-top:12px;font-size:13px;font-weight:800;color:var(--primary);">Monatlich verfügbares Einkommen (Ø pro Monat) · ${basis}</div>
+          ${tiles}${warn}
+          <div style="margin-top:14px;font-size:12px;font-weight:800;color:var(--primary);">So setzt es sich pro Monat zusammen</div>
           <table class="inc-tbl">
-            ${line('Cashflow (Gewinn + Abschr., dein Anteil)', a.myEbitda)}
-            ${line('– Zinsen', -k.interest)}
-            ${line('– Tilgung', -k.repay)}
-            ${line('– Einkommensteuer inkl. Soli', -k.tax)}
-            ${line('– Kranken-/Pflegeversicherung', -priv.kv)}
-            ${line('– Versorgungswerk', -priv.vw)}
-            ${line('– Sonstige Versicherungen', -priv.sv)}
-            <tr><td><b>= frei verfügbar</b></td><td><b>${fmtEur(Math.round(k.free))}</b></td><td><b>${fmtEur(Math.round(k.free / 12))}</b></td></tr>
+            <tr><td></td>${names.map(n => `<td><b>${n === 'Nach Tilgung' ? 'Nach Tilg.' : n}</b></td>`).join('')}</tr>
+            ${line('Gewinn vor Steuer', x => x.gewinn)}
+            ${line('Cashflow nach Zinsen', x => a.myEbitda - x.interest)}
+            ${line('– Tilgung', x => -x.repay)}
+            ${line('– Einkommensteuer inkl. Soli', x => -x.tax)}
+            ${line('– Kranken-/Pflegevers.', () => -priv.kv)}
+            ${line('– Versorgungswerk', () => -priv.vw)}
+            ${line('– Sonstige Vers.', () => -priv.sv)}
+            ${line('= verfügbar', x => x.free, true)}
           </table>
-          <p class="pr-note">Vereinfachte Annahmen: Gewinn bleibt konstant (kein Hochlauf), Tilgung linear mit ${Math.min(Math.round(priv.tf), Math.max(1, a.years) - 1)} tilgungsfreiem Jahr, Investition über ${AFA_JAHRE} Jahre abgeschrieben, Einkommensteuer Grundtarif 2025 + 5,5 % Soli; es werden keine Altdarlehen übernommen. Betriebsmittelkredit und Kontokorrent sind nicht enthalten. Orientierung, keine Steuerberatung.</p>
+          <p class="pr-note">Gewinn vor Steuer = Gewinnanteil nach Zinsen und Abschreibung. „Verfügbar“ ist, was nach Steuern, Zins, Tilgung, Kranken- und Altersvorsorge pro Monat bleibt. Vereinfachte Annahmen: Gewinn bleibt konstant (kein Hochlauf), Tilgung linear mit ${Math.min(Math.round(priv.tf), Math.max(1, a.years) - 1)} tilgungsfreiem Jahr, Investition über ${AFA_JAHRE} Jahre abgeschrieben, Einkommensteuer Grundtarif 2025 + 5,5 % Soli; es werden keine Altdarlehen übernommen. Betriebsmittelkredit und Kontokorrent sind nicht enthalten. Orientierung, keine Steuerberatung.</p>
+        </div>`;
+    }
+
+    function scenarioHTML(a) {
+      const s = a.scn;
+      if (!s) return `<p class="pr-note">Trage Monatsumsatz und/oder PZR-Kräfte ein – die Einkommensrechnung nutzt dann dein Szenario statt der Gewinnermittlung.</p>`;
+      const eur = v => fmtEur(Math.round(v));
+      const sessions = priv.pzrRev / PZR_SESSION_PRICE;
+      const util = sessions / PZR_MAX_SESSIONS * 100;
+      const verdict = util > 100 ? ['red', 'über dem Maximum bei 85 € je Sitzung'] : util > 90 ? ['amber', 'ambitioniert, nur bei sehr hoher Auslastung erreichbar'] : util > 75 ? ['green', 'gut erreichbar bei voller Terminbuchung'] : ['green', 'konservativ geplant'];
+      const roomWarn = s.pzrCount > s.pzrRooms ? `<p class="pr-note" style="color:#b91c1c;font-weight:700;">${decFmt.format(s.pzrCount)} PZR-Kräfte, aber nur ${s.pzrRooms} PZR-Zimmer eingetragen – pro Vollzeitkraft wird ein eigenes Zimmer gebraucht.</p>` : '';
+      const diff = s.istRev > 0 ? ` (${s.rev100 >= s.istRev ? '+' : ''}${decFmt.format((s.rev100 / s.istRev - 1) * 100)} % ggü. Gewinnermittlung ${eur(s.istRev)})` : '';
+      return `
+        <div class="pr-box">
+          <div class="pr-title"><span>Szenario-Umsatz ${eur(s.rev100)} / Jahr</span><span class="badge badge-${verdict[0]}">PZR: ${verdict[1]}</span></div>
+          <table class="inc-tbl">
+            <tr><td>Praxisumsatz ohne PZR</td><td>${eur(s.behRev)}</td></tr>
+            <tr><td>PZR-Umsatz (${decFmt.format(s.pzrCount)} × ${eur(priv.pzrRev)})</td><td>${eur(s.pzrRev)}</td></tr>
+            <tr><td>Gesamtumsatz (100 %)${diff}</td><td><b>${eur(s.rev100)}</b></td></tr>
+            <tr><td>Gewinn vor Steuer (100 %)</td><td>${eur(s.profit100)}</td></tr>
+            <tr><td>Dein Gewinnanteil pro Monat (vor neuen Zinsen und Steuer)</td><td>${eur(s.myProfit / 12)}</td></tr>
+          </table>
+          ${roomWarn}
+          <p class="pr-note">Je Vollzeit-PZR bleiben bei ${eur(priv.pzrRev)} Umsatz und ${eur(priv.pzrCost)} Kosten rund ${eur(priv.pzrRev - priv.pzrCost)} Ergebnisbeitrag. Dafür braucht es ca. ${Math.round(sessions)} Sitzungen à ${PZR_SESSION_PRICE} € = ${Math.round(util)} % der max. ${PZR_MAX_SESSIONS} Sitzungen pro Jahr.</p>
+          <details>
+            <summary>Wie realistisch sind 120.000 € je Vollzeit-PZR?</summary>
+            <ul>
+              <li>Laut IWW-Rechenmodell sind je Vollzeitkraft maximal ca. 1.540 Sitzungen/Jahr möglich; bei 85 € ergibt das etwa 130.900 € bei 100 % Auslastung. 120.000 € bedeuten damit ca. 92 % Auslastung.</li>
+              <li>ZWP-Beispiele reichen von ca. 69.000 € (5 Std./Tag à 60 €) bis ca. 161.000 € (7 Std./Tag à 100 €, 46 Wochen).</li>
+              <li>Ein IWW-Praxisbeispiel kommt mit 1.200 Behandlungen à 70 € nur auf 84.000 €.</li>
+              <li><strong>Einschätzung:</strong> 120.000 € sind ambitioniert, aber erreichbar, wenn die Kraft voll gebucht ist und ca. 85–100 € je Sitzung abgerechnet werden. Für die Anfangsjahre sind 80.000–100.000 € vorsichtiger. Teils ältere Quellen, Preise heute eher höher.</li>
+              <li>Die Kosten je PZR-Kraft (${eur(priv.pzrCost)}) sind meine Annahme: Gehalt plus ca. 20–24 % Nebenkosten plus Material. Bitte anpassen.</li>
+            </ul>
+          </details>
+          <p class="pr-note">Rechenweg: Praxisumsatz ohne PZR × (1 − Quote für Personal, Material/Labor, Sonstiges aus deiner Gewinnermittlung) − Raumkosten − Abschreibung + PZR-Ergebnisbeitrag. Anzahl PZR-Kräfte nicht höher als PZR-Zimmer wählen.</p>
         </div>`;
     }
 
@@ -2419,6 +2495,7 @@
       `;
       document.getElementById('priceRangeLive').innerHTML = priceRangeHTML(a);
       document.getElementById('incomeLive').innerHTML = incomeHTML(a, true);
+      document.getElementById('scnLive').innerHTML = scenarioHTML(a);
 
       // Manueller Gewinn lt. StB UI
       document.getElementById('autoProfitText').textContent = `${fmtEur(a.autoProfit100)} (${fmtPct(a.autoMarginPct)})`;
@@ -2791,6 +2868,8 @@
         fManualProfit: '',
         treatRooms: 3,
         pzrRooms: 2,
+        fScnRev: '',
+        scnPzr: 0,
         answers: ans
       };
     }
@@ -2828,6 +2907,8 @@
       document.getElementById('inManualProfit').value = p.fManualProfit ?? '';
       document.getElementById('inTreat').value = p.treatRooms ?? 3;
       document.getElementById('inPzr').value = p.pzrRooms ?? 2;
+      document.getElementById('inScnRev').value = p.fScnRev ?? '';
+      document.getElementById('inScnPzr').value = p.scnPzr ?? 0;
 
       answers = { ...(p.answers || {}) };
       renderKeystoneQuestions();
